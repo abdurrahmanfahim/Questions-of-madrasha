@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="মাখযানুল আসইলাহ">
+  <rect width="512" height="512" rx="112" fill="#14532d" />
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#e5b963" stroke-opacity="0.28" stroke-width="4" />
+  <!-- Open book pages -->
+  <path
+    d="M116 322 C116 310 126 300 138 300 C186 300 226 310 256 334 C286 310 326 300 374 300 C386 300 396 310 396 322 L396 364 C396 372 389 378 381 378 C334 378 294 388 264 406 C259 409 253 409 248 406 C218 388 178 378 131 378 C123 378 116 372 116 364 Z"
+    fill="#f7f4ee"
+  />
+  <path d="M256 334 L256 404" stroke="#14532d" stroke-opacity="0.25" stroke-width="5" stroke-linecap="round" />
+  <!-- Arch vault rising above the book -->
+  <path
+    d="M174 282 L174 214 C174 156 212 116 256 100 C300 116 338 156 338 214 L338 282"
+    fill="none"
+    stroke="#e5b963"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle inner geometric question emblem -->
+  <path
+    d="M226 196 C226 177 240 164 258 164 C276 164 290 176 290 192 C290 207 279 216 268 223 C260 228 256 234 256 244"
+    fill="none"
+    stroke="#f7f4ee"
+    stroke-width="20"
+    stroke-linecap="round"
+  />
+  <circle cx="256" cy="276" r="12" fill="#e5b963" />
+</svg>
