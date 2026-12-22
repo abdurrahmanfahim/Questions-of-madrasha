@@ -36,6 +36,7 @@ import { PdfPreviewModal } from './components/PdfPreviewModal';
 import { ZipProgressModal } from './components/ZipProgressModal';
 import { AppsPromoStrip } from './components/AppsPromoStrip';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
+import { InstallPromptBanner } from './components/PWAInstallButton';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -1591,6 +1592,20 @@ export default function App() {
 
       {/* Fixed 4-Tab Material/iOS Bottom App Bar */}
       <BottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
+
+      {/* Automatic Install Prompt Banner (suppressed when busy or dismissed) */}
+      <InstallPromptBanner
+        suppressed={
+          selectedIds.size > 0 ||
+          searchOpen ||
+          Boolean(previewEntryId) ||
+          appsModalOpen ||
+          mobileFilterOpen ||
+          Boolean(zipState) ||
+          Boolean(toast) ||
+          !isOnline
+        }
+      />
 
       {/* Mobile Filter Bottom Sheet */}
       {mobileFilterOpen && (

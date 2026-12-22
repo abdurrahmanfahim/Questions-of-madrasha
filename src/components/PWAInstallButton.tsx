@@ -1,6 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Smartphone, Share, X, CheckCircle2 } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+
+const DISMISS_STORAGE_KEY = 'makhzanul-install-dismissed-at';
+const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+function wasRecentlyDismissed(): boolean {
+  try {
+    const raw = localStorage.getItem(DISMISS_STORAGE_KEY);
+    if (!raw) return false;
+    const timestamp = Number(raw);
+    if (!Number.isFinite(timestamp)) return false;
+    return Date.now() - timestamp < DISMISS_COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
+
+function recordDismissal(): void {
+  try {
+    localStorage.setItem(DISMISS_STORAGE_KEY, String(Date.now()));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 interface PWAInstallButtonProps {
   variant?: 'card' | 'header';
@@ -16,20 +39,20 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
       <>
         <button
           type="button"
-          onClick={() => (isInstallable ? install() : setShowGuide(true))}
+          onClick={() => (isInstallable ? void install() : setShowGuide(true))}
           aria-label="অ্যাপ ইনস্টল করুন"
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] sm:px-3"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
         >
           <Download className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">ইনস্টল</span>
         </button>
 
-        {showGuide && <IOSInstallModal onClose={() => setShowGuide(false)} />}
+        {showGuide && <IOSInstallModal onClose={() => setShowGuide(false)} isIOS={isIOS} />}
       </>
     );
   }
 
-  // Card variant inside About tab (always helpful & clear)
+  // Card variant inside About tab
   if (isInstalled) {
     return (
       <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-sm text-[var(--accent)]">
@@ -55,8 +78,8 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
         </div>
         <button
           type="button"
-          onClick={() => (isInstallable ? install() : setShowGuide(true))}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+          onClick={() => (isInstallable ? void install() : setShowGuide(true))}
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
         >
           <Download className="h-3.5 w-3.5" />
           <span>{isInstallable ? 'ইনস্টল করুন' : 'ইনস্টল করার নিয়ম'}</span>
@@ -65,6 +88,103 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
 
       {showGuide && <IOSInstallModal onClose={() => setShowGuide(false)} isIOS={isIOS} />}
     </>
+  );
+}
+
+interface InstallPromptBannerProps {
+  /** Suppress the banner when modals, selection bars, or drawers are open */
+  suppressed?: boolean;
+}
+
+export function InstallPromptBanner({ suppressed = false }: InstallPromptBannerProps) {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [dismissed, setDismissed] = useState<boolean>(wasRecentlyDismissed);
+  const [ready, setReady] = useState<boolean>(false);
+  const [showGuide, setShowGuide] = useState<boolean>(false);
+
+  const eligible = !isInstalled && !dismissed && (isInstallable || isIOS);
+
+  useEffect(() => {
+    if (!eligible) {
+      setReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setReady(true), 1800);
+    return () => window.clearTimeout(timer);
+  }, [eligible]);
+
+  const handleDismiss = () => {
+    recordDismissal();
+    setDismissed(true);
+  };
+
+  const handlePrimaryAction = async () => {
+    if (isInstallable) {
+      const outcome = await install();
+      if (outcome === 'dismissed') {
+        recordDismissal();
+        setDismissed(true);
+      }
+    } else if (isIOS) {
+      setShowGuide(true);
+    }
+  };
+
+  if (showGuide) {
+    return (
+      <IOSInstallModal
+        isIOS={isIOS}
+        onClose={() => {
+          setShowGuide(false);
+          recordDismissal();
+          setDismissed(true);
+        }}
+      />
+    );
+  }
+
+  if (!eligible || !ready || suppressed) return null;
+
+  return (
+    <div
+      role="region"
+      aria-label="অ্যাপ ইনস্টল প্রস্তাব"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-3"
+    >
+      <div className="sheet-slide-up pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/95 p-3 shadow-xl backdrop-blur-md">
+        <img
+          src="/pwa-192x192.png"
+          alt=""
+          className="h-11 w-11 shrink-0 rounded-xl object-contain"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold leading-tight text-[var(--ink)]">
+            মাখযানুল অ্যাপ ইনস্টল করুন
+          </p>
+          <p className="mt-0.5 truncate text-xs text-[var(--ink-muted)]">
+            {isInstallable
+              ? 'হোম স্ক্রিন থেকে দ্রুত ও অফলাইনে ব্যবহার করুন'
+              : 'Safari Share থেকে হোম স্ক্রিনে যোগ করুন'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handlePrimaryAction}
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span>{isInstallable ? 'ইনস্টল' : 'নিয়ম'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleDismiss}
+          aria-label="পরে দেখাবেন"
+          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -91,7 +211,7 @@ function IOSInstallModal({ onClose, isIOS = true }: { onClose: () => void; isIOS
             type="button"
             onClick={onClose}
             aria-label="বন্ধ করুন"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)]"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] active:scale-95"
           >
             <X className="h-4 w-4" />
           </button>
@@ -102,7 +222,11 @@ function IOSInstallModal({ onClose, isIOS = true }: { onClose: () => void; isIOS
             <li className="flex items-start gap-2">
               <span className="font-semibold text-[var(--ink)]">১.</span>
               <span>
-                Safari ব্রাউজারের নিচে <strong className="inline-flex items-center gap-1 text-[var(--ink)]"><Share className="h-3.5 w-3.5" /> Share</strong> বাটনে ট্যাপ করুন।
+                Safari ব্রাউজারের নিচে{' '}
+                <strong className="inline-flex items-center gap-1 text-[var(--ink)]">
+                  <Share className="h-3.5 w-3.5" /> Share
+                </strong>{' '}
+                বাটনে ট্যাপ করুন।
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -113,7 +237,9 @@ function IOSInstallModal({ onClose, isIOS = true }: { onClose: () => void; isIOS
             </li>
             <li className="flex items-start gap-2">
               <span className="font-semibold text-[var(--ink)]">৩.</span>
-              <span>উপরে <strong className="text-[var(--ink)]">Add</strong> বাটনে চাপুন।</span>
+              <span>
+                উপরে <strong className="text-[var(--ink)]">Add</strong> বাটনে চাপুন।
+              </span>
             </li>
           </ol>
         ) : (
@@ -135,7 +261,7 @@ function IOSInstallModal({ onClose, isIOS = true }: { onClose: () => void; isIOS
         <button
           type="button"
           onClick={onClose}
-          className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+          className="mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-[0.99]"
         >
           ঠিক আছে
         </button>
