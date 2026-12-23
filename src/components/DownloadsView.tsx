@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, FolderArchive, Calendar, Layers, Bookmark } from 'lucide-react';
+import { Download, FolderArchive, Calendar, Layers, Bookmark, FileText, Loader2 } from 'lucide-react';
 import {
   JAMATS,
   ENTRIES,
@@ -8,6 +8,13 @@ import {
   YEAR_RANGE_LABEL,
   type QuestionEntry,
 } from '../data/catalog';
+import {
+  MARKDOWN_PACKS,
+  TOTAL_MARKDOWN_RECORDS,
+  TOTAL_MARKDOWN_SIZE_LABEL,
+  type MarkdownPack,
+} from '../data/exportResources';
+import { downloadAllMarkdownZip, downloadMarkdownPack } from '../utils/markdownDownloader';
 import { AppsPromoStrip } from './AppsPromoStrip';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
@@ -17,6 +24,7 @@ interface DownloadsViewProps {
   onGoToAllQuestions: () => void;
   onOpenAppsModal: () => void;
   onOpenSubmitModal: () => void;
+  onNotify: (message: string, tone?: 'info' | 'warning') => void;
 }
 
 const ACTIVE_JAMATS = JAMATS.filter((j) => j.entryCount > 0);
@@ -27,9 +35,11 @@ export function DownloadsView({
   onGoToAllQuestions,
   onOpenAppsModal,
   onOpenSubmitModal,
+  onNotify,
 }: DownloadsViewProps) {
   const [selectedYear, setSelectedYear] = useState<string>(ALL_YEARS[0] || '');
   const [selectedJamatSlug, setSelectedJamatSlug] = useState<string>(ACTIVE_JAMATS[0]?.slug || '');
+  const [busyMdId, setBusyMdId] = useState<string | null>(null);
 
   const yearEntries = useMemo(
     () => ENTRIES.filter((e) => e.year === selectedYear),
@@ -51,15 +61,46 @@ export function DownloadsView({
     [bookmarks]
   );
 
+  const handleDownloadMdPack = async (pack: MarkdownPack) => {
+    setBusyMdId(pack.id);
+    const result = await downloadMarkdownPack(pack);
+    setBusyMdId(null);
+    if (result === 'ok') {
+      onNotify(`"${pack.downloadFileName}" ডাউনলোড শুরু হয়েছে।`, 'info');
+    } else {
+      onNotify('মার্কডাউন ফাইলটি পাওয়া যায়নি। পরে আবার চেষ্টা করুন।', 'warning');
+    }
+  };
+
+  const handleDownloadAllMdZip = async () => {
+    setBusyMdId('all-md-zip');
+    const result = await downloadAllMarkdownZip(MARKDOWN_PACKS);
+    setBusyMdId(null);
+    if (result.added > 0) {
+      onNotify(
+        `${result.added}টি মার্কডাউন ফাইল ZIP আকারে ডাউনলোড শুরু হয়েছে।`,
+        'info'
+      );
+    } else {
+      onNotify('মার্কডাউন ফাইলগুলো তৈরি করা যায়নি।', 'warning');
+    }
+  };
+
   return (
     <section aria-labelledby="downloads-heading" className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6">
         <h1 id="downloads-heading" className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
-          ZIP ডাউনলোড
+          ডাউনলোড ও ফরম্যাট
         </h1>
         <p className="mt-1 text-sm text-[var(--ink-muted)]">
-          সব ZIP ফাইল সরাসরি আপনার ব্রাউজারেই তৈরি হয়।
+          সব PDF ZIP ও মার্কডাউন (.md) ফাইল সরাসরি আপনার ব্রাউজারেই তৈরি হয়।
         </p>
+      </div>
+
+      {/* Section 1: PDF ZIP Archives */}
+      <div className="mb-3 flex items-center gap-2">
+        <FolderArchive className="h-4 w-4 text-[var(--accent)]" />
+        <h2 className="text-sm font-bold text-[var(--ink)]">PDF সংকলন (ZIP)</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -70,7 +111,7 @@ export function DownloadsView({
               <FolderArchive className="h-4 w-4" />
               <span>সম্পূর্ণ সংকলন</span>
             </div>
-            <h2 className="mt-2 text-lg font-bold text-[var(--ink)]">সব প্রশ্ন একসাথে</h2>
+            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">সব প্রশ্ন একসাথে</h3>
             <p className="mt-1 text-sm text-[var(--ink-muted)] tabular-nums">
               {ACTIVE_JAMAT_COUNT}টি জামাতের {ENTRIES.length}টি প্রশ্ন ({YEAR_RANGE_LABEL})।
             </p>
@@ -94,7 +135,7 @@ export function DownloadsView({
               <Bookmark className="h-4 w-4" />
               <span>সংরক্ষিত তালিকা</span>
             </div>
-            <h2 className="mt-2 text-lg font-bold text-[var(--ink)]">বুকমার্ককৃত প্রশ্ন</h2>
+            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">বুকমার্ককৃত প্রশ্ন</h3>
             <p className="mt-1 text-sm text-[var(--ink-muted)] tabular-nums">
               {bookmarkedEntries.length > 0
                 ? `আপনার সেভ করা ${bookmarkedEntries.length}টি প্রশ্ন।`
@@ -134,7 +175,7 @@ export function DownloadsView({
               <Calendar className="h-4 w-4" />
               <span>সাল অনুযায়ী</span>
             </div>
-            <h2 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট বছরের প্রশ্ন</h2>
+            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট বছরের প্রশ্ন</h3>
             <div className="mt-3 flex items-center gap-2.5">
               <select
                 aria-label="বছর নির্বাচন করুন"
@@ -176,7 +217,7 @@ export function DownloadsView({
               <Layers className="h-4 w-4" />
               <span>জামাত অনুযায়ী</span>
             </div>
-            <h2 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট জামাতের প্রশ্ন</h2>
+            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট জামাতের প্রশ্ন</h3>
             <div className="mt-3 flex items-center gap-2.5">
               <select
                 aria-label="জামাত নির্বাচন করুন"
@@ -213,9 +254,86 @@ export function DownloadsView({
         </article>
       </div>
 
+      {/* Section 2: Extensible Text & Markdown Formats */}
+      <div className="mt-9 mb-3 flex items-baseline justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <FileText className="h-4 w-4 text-[var(--accent)]" />
+          <h2 className="text-sm font-bold text-[var(--ink)]">মার্কডাউন ও টেক্সট ফরম্যাট (.md)</h2>
+        </div>
+        <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+          {TOTAL_MARKDOWN_RECORDS}টি প্রশ্ন · {TOTAL_MARKDOWN_SIZE_LABEL}
+        </span>
+      </div>
+
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+        <div className="flex flex-col justify-between gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-base font-bold text-[var(--ink)]">
+              সব জামাতের মার্কডাউন একসাথে
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)] sm:text-sm">
+              খোঁজা, কপি, নোট বা স্টাডি অ্যাপে ব্যবহারের জন্য পরিষ্কার ইউনিকোড টেক্সট (.md)।
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={busyMdId !== null}
+            onClick={handleDownloadAllMdZip}
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          >
+            {busyMdId === 'all-md-zip' ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Download className="h-4 w-4" />
+            )}
+            <span>সব মার্কডাউন (ZIP)</span>
+          </button>
+        </div>
+
+        <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {MARKDOWN_PACKS.map((pack) => {
+            const busy = busyMdId === pack.id;
+            return (
+              <li
+                key={pack.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--canvas)]/70 px-3.5 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[var(--ink)]">
+                    {pack.shortLabel}
+                  </p>
+                  <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                    {pack.recordCount}টি প্রশ্ন · {pack.sizeLabel}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={busyMdId !== null}
+                  onClick={() => handleDownloadMdPack(pack)}
+                  aria-label={`${pack.jamatName} মার্কডাউন ডাউনলোড`}
+                  className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-50"
+                >
+                  {busy ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Download className="h-3.5 w-3.5" />
+                  )}
+                  <span>.md</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p className="mt-4 border-t border-[var(--border)] pt-3 text-xs text-[var(--ink-muted)]">
+          ভবিষ্যতে এখানে আরও ডাউনলোড ফরম্যাট (যেমন JSON, TXT ইত্যাদি) যুক্ত করা হবে।
+        </p>
+      </div>
+
       <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mt-6" />
 
       <AppsPromoStrip onOpen={onOpenAppsModal} className="mt-4" />
     </section>
   );
 }
+

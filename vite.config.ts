@@ -44,9 +44,12 @@ export default defineConfig({
         ],
       },
       workbox: {
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**'],
-        navigateFallbackDenylist: [/\.pdf$/i, /মখযানুল/],
+        globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**'],
+        navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /মখযানুল/, /^\/markdown\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {

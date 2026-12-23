@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Folder,
   ChevronRight,
@@ -7,6 +8,8 @@ import {
   Check,
   AlertCircle,
   BookOpen,
+  FileText,
+  Loader2,
 } from 'lucide-react';
 import {
   JAMATS,
@@ -14,6 +17,8 @@ import {
   ENTRIES,
   type QuestionEntry,
 } from '../data/catalog';
+import { getMarkdownPackByJamat } from '../data/exportResources';
+import { downloadMarkdownPack } from '../utils/markdownDownloader';
 import { AppsPromoStrip } from './AppsPromoStrip';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
@@ -32,6 +37,7 @@ interface FolderBrowserProps {
   downloadingEntryId: string | null;
   onOpenAppsModal: () => void;
   onOpenSubmitModal: () => void;
+  onNotify: (message: string, tone?: 'info' | 'warning') => void;
 }
 
 export function FolderBrowser({
@@ -49,7 +55,9 @@ export function FolderBrowser({
   downloadingEntryId,
   onOpenAppsModal,
   onOpenSubmitModal,
+  onNotify,
 }: FolderBrowserProps) {
+  const [downloadingMd, setDownloadingMd] = useState(false);
   const activeJamat = selectedJamatSlug
     ? JAMATS.find((j) => j.slug === selectedJamatSlug) || null
     : null;
@@ -120,6 +128,19 @@ export function FolderBrowser({
   if (!activeBook) {
     const jamatBooks = BOOKS.filter((b) => b.jamatSlug === activeJamat.slug);
     const jamatEntries = ENTRIES.filter((e) => e.jamatSlug === activeJamat.slug);
+    const mdPack = getMarkdownPackByJamat(activeJamat.slug);
+
+    const handleDownloadJamatMd = async () => {
+      if (!mdPack || downloadingMd) return;
+      setDownloadingMd(true);
+      const res = await downloadMarkdownPack(mdPack);
+      setDownloadingMd(false);
+      if (res === 'ok') {
+        onNotify(`"${mdPack.downloadFileName}" ডাউনলোড শুরু হয়েছে।`, 'info');
+      } else {
+        onNotify('মার্কডাউন ফাইলটি পাওয়া যায়নি।', 'warning');
+      }
+    };
 
     return (
       <section aria-label={activeJamat.name} className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
@@ -143,6 +164,37 @@ export function FolderBrowser({
           <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--ink-secondary)]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
             <span>{activeJamat.note}</span>
+          </div>
+        )}
+
+        {mdPack && (
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <FileText className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-[var(--ink)]">
+                  এই জামাতের মার্কডাউন টেক্সট (.md)
+                </p>
+                <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                  {mdPack.recordCount}টি প্রশ্ন · {mdPack.sizeLabel}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={downloadingMd}
+              onClick={handleDownloadJamatMd}
+              className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] disabled:opacity-50"
+            >
+              {downloadingMd ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Download className="h-3.5 w-3.5" />
+              )}
+              <span>ডাউনলোড</span>
+            </button>
           </div>
         )}
 

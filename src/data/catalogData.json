@@ -19,7 +19,7 @@
       "board": "বেফাক",
       "order": 2,
       "note": "২০১৭ সালে দাওরার পরীক্ষা আল-হাইআতুল উলয়ায় রূপান্তরিত হয়।",
-      "bookCount": 10,
+      "bookCount": 0,
       "entryCount": 0
     },
     {
@@ -31,7 +31,7 @@
       "order": 3,
       "note": null,
       "bookCount": 11,
-      "entryCount": 54
+      "entryCount": 53
     },
     {
       "slug": "sorhe-bekaea",
@@ -64,7 +64,7 @@
       "order": 6,
       "note": null,
       "bookCount": 9,
-      "entryCount": 63
+      "entryCount": 61
     },
     {
       "slug": "tysir",
@@ -74,8 +74,8 @@
       "board": "বেফাক",
       "order": 7,
       "note": null,
-      "bookCount": 9,
-      "entryCount": 39
+      "bookCount": 8,
+      "entryCount": 38
     }
   ],
   "books": [
@@ -408,7 +408,6 @@
       "years": [
         "2026",
         "2025",
-        "2024",
         "2023",
         "2022"
       ]
@@ -736,7 +735,6 @@
         "2023",
         "2022",
         "2021",
-        "2020",
         "2019",
         "2018",
         "2017",
@@ -794,7 +792,6 @@
       "arabicName": "روضة الأدب",
       "years": [
         "2026",
-        "2025",
         "2024",
         "2023",
         "2022"
@@ -975,8 +972,7 @@
         "2026",
         "2025",
         "2024",
-        "2023",
-        "2022"
+        "2023"
       ]
     },
     {
@@ -1856,18 +1852,6 @@
       "year": "2025",
       "fileName": "2025 - বায়যাভী (বালক).pdf",
       "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/মেশকাত জামাত/০৭। বায়যাভী (বালক)/2025 - বায়যাভী (বালক).pdf"
-    },
-    {
-      "id": "meskat-by-2024",
-      "jamatSlug": "meskat",
-      "jamatName": "মেশকাত জামাত",
-      "bookId": "meskat-by",
-      "bookFolderName": "০৭। বায়যাভী (বালক)",
-      "bookName": "বায়যাভী (বালক)",
-      "arabicName": "تفسير البيضاوي (للبنين)",
-      "year": "2024",
-      "fileName": "2024 - বায়যাভী (বালক).pdf",
-      "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/মেশকাত জামাত/০৭। বায়যাভী (বালক)/2024 - বায়যাভী (বালক).pdf"
     },
     {
       "id": "meskat-by-2023",
@@ -3034,18 +3018,6 @@
       "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/নাহবেমীর জামাত/০১। নাহবেমীর/2021 - নাহবেমীর.pdf"
     },
     {
-      "id": "nahbemir-nm-2020",
-      "jamatSlug": "nahbemir",
-      "jamatName": "নাহবেমীর জামাত",
-      "bookId": "nahbemir-nm",
-      "bookFolderName": "০১। নাহবেমীর",
-      "bookName": "নাহবেমীর",
-      "arabicName": "نحو مير - في علم النحو",
-      "year": "2020",
-      "fileName": "2020 - নাহবেমীর.pdf",
-      "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/নাহবেমীর জামাত/০১। নাহবেমীর/2020 - নাহবেমীর.pdf"
-    },
-    {
       "id": "nahbemir-nm-2019",
       "jamatSlug": "nahbemir",
       "jamatName": "নাহবেমীর জামাত",
@@ -3368,18 +3340,6 @@
       "year": "2026",
       "fileName": "2026 - রওযাতুল আদব.pdf",
       "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/নাহবেমীর জামাত/০৪। রওযাতুল আদব/2026 - রওযাতুল আদব.pdf"
-    },
-    {
-      "id": "nahbemir-ra-2025",
-      "jamatSlug": "nahbemir",
-      "jamatName": "নাহবেমীর জামাত",
-      "bookId": "nahbemir-ra",
-      "bookFolderName": "০৪। রওযাতুল আদব",
-      "bookName": "রওযাতুল আদব",
-      "arabicName": "روضة الأدب",
-      "year": "2025",
-      "fileName": "2025 - রওযাতুল আদব.pdf",
-      "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/নাহবেমীর জামাত/০৪। রওযাতুল আদব/2025 - রওযাতুল আদব.pdf"
     },
     {
       "id": "nahbemir-ra-2024",
@@ -4112,18 +4072,6 @@
       "year": "2023",
       "fileName": "2023 - গণিত.pdf",
       "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/তাইসীর জামাত/০৭। গণিত/2023 - গণিত.pdf"
-    },
-    {
-      "id": "tysir-mt-2022",
-      "jamatSlug": "tysir",
-      "jamatName": "তাইসীর জামাত",
-      "bookId": "tysir-mt",
-      "bookFolderName": "০৭। গণিত",
-      "bookName": "গণিত",
-      "arabicName": "الرياضيات",
-      "year": "2022",
-      "fileName": "2022 - গণিত.pdf",
-      "relativePath": "মখযানুল আসইলাহ প্রশ্নভান্ডার/তাইসীর জামাত/০৭। গণিত/2022 - গণিত.pdf"
     },
     {
       "id": "tysir-hg-2026",

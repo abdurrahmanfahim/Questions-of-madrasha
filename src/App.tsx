@@ -1216,6 +1216,7 @@ export default function App() {
             downloadingEntryId={downloadingEntryId}
             onOpenAppsModal={handleOpenAppsModal}
             onOpenSubmitModal={handleOpenSubmitModal}
+            onNotify={showToast}
           />
         ) : activeTab === 'downloads' ? (
           /* Dedicated Downloads Tab */
@@ -1225,6 +1226,7 @@ export default function App() {
             onGoToAllQuestions={() => handleSelectTab('all')}
             onOpenAppsModal={handleOpenAppsModal}
             onOpenSubmitModal={handleOpenSubmitModal}
+            onNotify={showToast}
           />
         ) : activeTab === 'about' ? (
           /* Dedicated About Tab */
