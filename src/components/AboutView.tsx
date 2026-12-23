@@ -16,9 +16,11 @@ import { AUTHOR_INFO, DEVELOPER_PROFILE, REPO_INFO } from '../data/siteConfig';
 import { AppsPromoStrip } from './AppsPromoStrip';
 import { GitHubIcon } from './GitHubIcon';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
 interface AboutViewProps {
   onOpenAppsModal: () => void;
+  onOpenSubmitModal: () => void;
 }
 
 const CONTACT_ICONS: Record<string, typeof Phone | typeof GitHubIcon> = {
@@ -30,7 +32,7 @@ const CONTACT_ICONS: Record<string, typeof Phone | typeof GitHubIcon> = {
   github: GitHubIcon,
 };
 
-export function AboutView({ onOpenAppsModal }: AboutViewProps) {
+export function AboutView({ onOpenAppsModal, onOpenSubmitModal }: AboutViewProps) {
   return (
     <section aria-labelledby="about-heading" className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
       {/* Intro card */}
@@ -145,6 +147,10 @@ export function AboutView({ onOpenAppsModal }: AboutViewProps) {
 
       <div className="mt-4">
         <PWAInstallButton variant="card" />
+      </div>
+
+      <div className="mt-4">
+        <SubmitQuestionBanner onOpen={onOpenSubmitModal} />
       </div>
 
       <AppsPromoStrip onOpen={onOpenAppsModal} className="mt-4" />

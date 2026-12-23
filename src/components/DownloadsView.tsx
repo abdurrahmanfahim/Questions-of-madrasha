@@ -9,12 +9,14 @@ import {
   type QuestionEntry,
 } from '../data/catalog';
 import { AppsPromoStrip } from './AppsPromoStrip';
+import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
 interface DownloadsViewProps {
   bookmarks: Set<string>;
   onZipDownload: (entries: QuestionEntry[], fileName: string, title: string) => void;
   onGoToAllQuestions: () => void;
   onOpenAppsModal: () => void;
+  onOpenSubmitModal: () => void;
 }
 
 const ACTIVE_JAMATS = JAMATS.filter((j) => j.entryCount > 0);
@@ -24,6 +26,7 @@ export function DownloadsView({
   onZipDownload,
   onGoToAllQuestions,
   onOpenAppsModal,
+  onOpenSubmitModal,
 }: DownloadsViewProps) {
   const [selectedYear, setSelectedYear] = useState<string>(ALL_YEARS[0] || '');
   const [selectedJamatSlug, setSelectedJamatSlug] = useState<string>(ACTIVE_JAMATS[0]?.slug || '');
@@ -210,7 +213,9 @@ export function DownloadsView({
         </article>
       </div>
 
-      <AppsPromoStrip onOpen={onOpenAppsModal} className="mt-6" />
+      <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mt-6" />
+
+      <AppsPromoStrip onOpen={onOpenAppsModal} className="mt-4" />
     </section>
   );
 }

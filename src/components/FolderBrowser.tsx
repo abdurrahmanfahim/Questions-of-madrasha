@@ -15,6 +15,7 @@ import {
   type QuestionEntry,
 } from '../data/catalog';
 import { AppsPromoStrip } from './AppsPromoStrip';
+import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
 interface FolderBrowserProps {
   selectedJamatSlug: string | null;
@@ -30,6 +31,7 @@ interface FolderBrowserProps {
   onSingleDownload: (entry: QuestionEntry) => void;
   downloadingEntryId: string | null;
   onOpenAppsModal: () => void;
+  onOpenSubmitModal: () => void;
 }
 
 export function FolderBrowser({
@@ -46,6 +48,7 @@ export function FolderBrowser({
   onSingleDownload,
   downloadingEntryId,
   onOpenAppsModal,
+  onOpenSubmitModal,
 }: FolderBrowserProps) {
   const activeJamat = selectedJamatSlug
     ? JAMATS.find((j) => j.slug === selectedJamatSlug) || null
@@ -72,6 +75,8 @@ export function FolderBrowser({
             {JAMATS.length}টি ফোল্ডার · {ENTRIES.length}টি প্রশ্ন
           </span>
         </div>
+
+        <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mb-5" />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {JAMATS.map((jamat) => (

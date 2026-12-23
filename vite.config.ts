@@ -46,6 +46,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
         globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**'],
+        navigateFallbackDenylist: [/\.pdf$/i, /মখযানুল/],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {

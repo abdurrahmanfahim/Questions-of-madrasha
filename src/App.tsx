@@ -37,6 +37,7 @@ import { ZipProgressModal } from './components/ZipProgressModal';
 import { AppsPromoStrip } from './components/AppsPromoStrip';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
 import { InstallPromptBanner } from './components/PWAInstallButton';
+import { SubmitQuestionModal } from './components/SubmitQuestionModal';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -53,6 +54,7 @@ interface NavSnapshot {
   searchOpen: boolean;
   previewEntryId: string | null;
   appsOpen: boolean;
+  submitOpen: boolean;
   filterOpen: boolean;
   depth: number;
 }
@@ -136,6 +138,7 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [previewEntryId, setPreviewEntryId] = useState<string | null>(null);
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
+  const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
   const [downloadingEntryId, setDownloadingEntryId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: 'info' | 'warning' } | null>(null);
 
@@ -152,6 +155,7 @@ export default function App() {
     searchOpen: false,
     previewEntryId: null,
     appsOpen: false,
+    submitOpen: false,
     filterOpen: false,
   });
 
@@ -204,6 +208,7 @@ export default function App() {
     searchOpen,
     previewEntryId,
     appsOpen: appsModalOpen,
+    submitOpen: submitModalOpen,
     filterOpen: mobileFilterOpen,
   };
 
@@ -239,6 +244,7 @@ export default function App() {
       setSearchOpen(next.searchOpen);
       setPreviewEntryId(next.previewEntryId);
       setAppsModalOpen(next.appsOpen);
+      setSubmitModalOpen(next.submitOpen);
       setMobileFilterOpen(next.filterOpen);
     },
     []
@@ -271,6 +277,7 @@ export default function App() {
       searchOpen: false,
       previewEntryId: null,
       appsOpen: false,
+      submitOpen: false,
       filterOpen: false,
       depth: 0,
     };
@@ -297,6 +304,7 @@ export default function App() {
         searchOpen: snap.searchOpen,
         previewEntryId: snap.previewEntryId,
         appsOpen: snap.appsOpen,
+        submitOpen: snap.submitOpen,
         filterOpen: snap.filterOpen,
       };
 
@@ -311,6 +319,7 @@ export default function App() {
       setSearchOpen(snap.searchOpen);
       setPreviewEntryId(snap.previewEntryId);
       setAppsModalOpen(snap.appsOpen);
+      setSubmitModalOpen(snap.submitOpen);
       setMobileFilterOpen(snap.filterOpen);
 
       const nextKey = getViewKey(snap.tab, snap.jamat, snap.book, snap.searchOpen && prevSnap.searchOpen);
@@ -332,7 +341,14 @@ export default function App() {
   // Allow Escape key to exit search bar on desktop when no modal is open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && searchOpen && !previewEntryId && !appsModalOpen && !mobileFilterOpen) {
+      if (
+        e.key === 'Escape' &&
+        searchOpen &&
+        !previewEntryId &&
+        !appsModalOpen &&
+        !submitModalOpen &&
+        !mobileFilterOpen
+      ) {
         setSearchQuery('');
         if (historyDepthRef.current > 0) {
           window.history.back();
@@ -343,7 +359,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [searchOpen, previewEntryId, appsModalOpen, mobileFilterOpen]);
+  }, [searchOpen, previewEntryId, appsModalOpen, submitModalOpen, mobileFilterOpen]);
 
   const activeJamatMeta = useMemo(
     () => (selectedJamat === 'all' ? null : JAMATS.find((j) => j.slug === selectedJamat) || null),
@@ -673,6 +689,19 @@ export default function App() {
       window.history.back();
     } else {
       setAppsModalOpen(false);
+    }
+  };
+
+  const handleOpenSubmitModal = () => {
+    if (submitModalOpen) return;
+    pushNavState({ submitOpen: true });
+  };
+
+  const handleCloseSubmitModal = () => {
+    if (submitModalOpen && historyDepthRef.current > 0) {
+      window.history.back();
+    } else {
+      setSubmitModalOpen(false);
     }
   };
 
@@ -1150,6 +1179,7 @@ export default function App() {
             onSingleDownload={handleSingleDownload}
             downloadingEntryId={downloadingEntryId}
             onOpenAppsModal={handleOpenAppsModal}
+            onOpenSubmitModal={handleOpenSubmitModal}
           />
         ) : activeTab === 'downloads' ? (
           /* Dedicated Downloads Tab */
@@ -1158,10 +1188,14 @@ export default function App() {
             onZipDownload={startZipDownload}
             onGoToAllQuestions={() => handleSelectTab('all')}
             onOpenAppsModal={handleOpenAppsModal}
+            onOpenSubmitModal={handleOpenSubmitModal}
           />
         ) : activeTab === 'about' ? (
           /* Dedicated About Tab */
-          <AboutView onOpenAppsModal={handleOpenAppsModal} />
+          <AboutView
+            onOpenAppsModal={handleOpenAppsModal}
+            onOpenSubmitModal={handleOpenSubmitModal}
+          />
         ) : (
           /* Enhanced "All Questions" Library Tab */
           <section aria-labelledby="all-questions-heading" className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
@@ -1600,6 +1634,7 @@ export default function App() {
           searchOpen ||
           Boolean(previewEntryId) ||
           appsModalOpen ||
+          submitModalOpen ||
           mobileFilterOpen ||
           Boolean(zipState) ||
           Boolean(toast) ||
@@ -1739,6 +1774,11 @@ export default function App() {
       <AppsShowcaseModal
         isOpen={appsModalOpen}
         onClose={handleCloseAppsModal}
+      />
+
+      <SubmitQuestionModal
+        isOpen={submitModalOpen}
+        onClose={handleCloseSubmitModal}
       />
     </div>
   );

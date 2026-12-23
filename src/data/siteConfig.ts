@@ -162,3 +162,30 @@ export const PROMO_STRIP_COPY = {
   shortHint: 'প্রশ্নপত্র তৈরি, বয়ান, মাদ্রাসার হিসাব ও আরবি শেখা',
   cta: 'বিস্তারিত',
 };
+
+/**
+ * প্রশ্নপত্র জমা দেওয়ার ফর্ম ও Google Apps Script সেটিংস।
+ * Cloudflare Pages / .env ফাইলে VITE_QUESTION_UPLOAD_URL বসালেই সরাসরি ড্রাইভে আপলোড চালু হবে।
+ */
+export const UPLOAD_CONFIG = {
+  appsScriptUrl: (import.meta.env.VITE_QUESTION_UPLOAD_URL as string | undefined)?.trim() || '',
+  rootFolderLabel: 'মখযানুল আসইলাহ জমাকৃত প্রশ্ন',
+  maxFileSizeBytes: 15 * 1024 * 1024, // 15 MB
+  maxFileSizeMb: 15,
+  allowedExtensions: ['.pdf', '.jpg', '.jpeg', '.png'],
+  allowedMimeTypes: ['application/pdf', 'image/jpeg', 'image/png'],
+  boards: [
+    'বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ',
+    'আল-হাইআতুল উলয়া লিল-জামি‘আতিল কওমিয়া',
+    'তানযীমুল মাদারিস',
+    'আযাদ দ্বীনী এদারা',
+    'অন্যান্য বোর্ড',
+  ],
+};
+
+export const CONTRIBUTE_BANNER_COPY = {
+  title: 'আপনার কাছে পুরোনো প্রশ্নপত্র আছে?',
+  subtitle: 'PDF বা স্পষ্ট ছবি জমা দিয়ে সবার উপকারে অংশ নিন',
+  cta: 'প্রশ্ন জমা দিন',
+};
+
