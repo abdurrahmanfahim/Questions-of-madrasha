@@ -8,7 +8,7 @@
  * ৪) প্রাপ্ত Web App URL-টি অ্যাপের VITE_QUESTION_UPLOAD_URL এনভায়রনমেন্ট ভ্যারিয়েবলে বসিয়ে দিন।
  */
 
-const ROOT_FOLDER_ID = 'REPLACE_WITH_YOUR_GOOGLE_DRIVE_FOLDER_ID';
+const ROOT_FOLDER_ID = '1-kqhrLeiyWvr1wARwfwT5s7lpga74aPQ';
 const SHEET_NAME = 'জমাকৃত প্রশ্নপত্র';
 const MAX_BYTES = 15 * 1024 * 1024; // 15 MB
 
