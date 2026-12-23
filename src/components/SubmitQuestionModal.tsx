@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BOOKS, JAMATS } from '../data/catalog';
 import { UPLOAD_CONFIG } from '../data/siteConfig';
+import { BottomSheet } from './BottomSheet';
 
 const CUSTOM_VALUE = '__custom__';
 
@@ -122,19 +123,6 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
       setCustomBook('');
     }
   }, [jamatChoice, availableBooks]);
-
-  // Escape key close
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !submitting) {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [isOpen, submitting, onClose]);
 
   // Cleanup image preview object URL
   useEffect(() => {
@@ -289,26 +277,17 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[65] flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="submit-question-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !submitting) onClose();
-      }}
-    >
-      <div className="sheet-slide-up flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl sm:rounded-xl">
-        {/* Mobile sheet drag handle */}
-        <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
-          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
-        </div>
-
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-6 sm:py-4">
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabelledBy="submit-question-title"
+      zIndexClass="z-[65]"
+      maxWidthClass="max-w-xl"
+      maxHeightClass="max-h-[92dvh]"
+      disableDismiss={submitting}
+      header={
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 pb-3 pt-1 sm:px-6 sm:py-4">
           <div className="min-w-0">
             <h2
               id="submit-question-title"
@@ -325,14 +304,13 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
             disabled={submitting}
             onClick={onClose}
             aria-label="বন্ধ করুন"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] disabled:opacity-40"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] active:scale-95 disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-
-        {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-5">
+      }
+    >
           {successInfo ? (
             <div className="flex flex-col items-center py-6 text-center">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -666,8 +644,6 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
               </button>
             </form>
           )}
-        </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 }

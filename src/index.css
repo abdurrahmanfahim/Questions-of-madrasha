@@ -75,10 +75,10 @@
 }
 
 /* Native-feeling lightweight compositor-only transitions */
-@keyframes navSlideInRight {
+@keyframes navSlideFromRight {
   from {
     opacity: 0;
-    transform: translate3d(18px, 0, 0);
+    transform: translate3d(22px, 0, 0);
   }
   to {
     opacity: 1;
@@ -86,10 +86,10 @@
   }
 }
 
-@keyframes navSlideInLeft {
+@keyframes navSlideFromLeft {
   from {
     opacity: 0;
-    transform: translate3d(-18px, 0, 0);
+    transform: translate3d(-22px, 0, 0);
   }
   to {
     opacity: 1;
@@ -108,29 +108,27 @@
 
 @keyframes sheetSlideUp {
   from {
-    transform: translate3d(0, 32px, 0);
-    opacity: 0;
+    transform: translate3d(0, 100%, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
-    opacity: 1;
   }
 }
 
 .nav-slide-right {
-  animation: navSlideInRight 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: navSlideFromRight 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .nav-slide-left {
-  animation: navSlideInLeft 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: navSlideFromLeft 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .nav-fade-in {
-  animation: navFadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: navFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .sheet-slide-up {
-  animation: sheetSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

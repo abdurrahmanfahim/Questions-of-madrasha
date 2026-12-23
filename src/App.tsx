@@ -38,6 +38,7 @@ import { AppsPromoStrip } from './components/AppsPromoStrip';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
 import { InstallPromptBanner } from './components/PWAInstallButton';
 import { SubmitQuestionModal } from './components/SubmitQuestionModal';
+import { BottomSheet } from './components/BottomSheet';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -147,6 +148,8 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const scrollMapRef = useRef<Map<string, number>>(new Map());
   const historyDepthRef = useRef<number>(0);
+  const ignoreNextPopRef = useRef<boolean>(false);
+  const ignorePopTimerRef = useRef<number | null>(null);
   const currentViewKeyRef = useRef<string>('home:root');
   const currentSnapRef = useRef<Omit<NavSnapshot, '__makhzanNav' | 'depth'>>({
     tab: 'home',
@@ -184,6 +187,7 @@ export default function App() {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (ignorePopTimerRef.current) window.clearTimeout(ignorePopTimerRef.current);
       if (zipAbortRef.current) zipAbortRef.current.abort();
     };
   }, []);
@@ -231,6 +235,11 @@ export default function App() {
       };
       const nextDepth = historyDepthRef.current + 1;
       historyDepthRef.current = nextDepth;
+      ignoreNextPopRef.current = false;
+      if (ignorePopTimerRef.current) {
+        window.clearTimeout(ignorePopTimerRef.current);
+        ignorePopTimerRef.current = null;
+      }
       const snap: NavSnapshot = { __makhzanNav: true, ...next, depth: nextDepth };
       try {
         window.history.pushState(snap, '');
@@ -267,6 +276,45 @@ export default function App() {
     []
   );
 
+  // Immediately close UI state first (so × / drag-dismiss / backdrop ALWAYS work in 0ms),
+  // then safely reconcile the browser history entry without leaving ghost entries.
+  const popOrReplaceClose = useCallback(
+    (partial: Partial<Omit<NavSnapshot, '__makhzanNav' | 'depth'>>, canPop: boolean) => {
+      const next: Omit<NavSnapshot, '__makhzanNav' | 'depth'> = {
+        ...currentSnapRef.current,
+        ...partial,
+      };
+      currentSnapRef.current = next;
+      setActiveTab(next.tab);
+      setFolderJamatSlug(next.jamat);
+      setFolderBookId(next.book);
+      setSearchOpen(next.searchOpen);
+      setPreviewEntryId(next.previewEntryId);
+      setAppsModalOpen(next.appsOpen);
+      setSubmitModalOpen(next.submitOpen);
+      setMobileFilterOpen(next.filterOpen);
+
+      if (canPop && historyDepthRef.current > 0) {
+        historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
+        ignoreNextPopRef.current = true;
+        if (ignorePopTimerRef.current) window.clearTimeout(ignorePopTimerRef.current);
+        ignorePopTimerRef.current = window.setTimeout(() => {
+          ignoreNextPopRef.current = false;
+          ignorePopTimerRef.current = null;
+        }, 250);
+        try {
+          window.history.back();
+        } catch {
+          ignoreNextPopRef.current = false;
+          replaceNavState(partial);
+        }
+      } else {
+        replaceNavState(partial);
+      }
+    },
+    [replaceNavState]
+  );
+
   // Initialize history snapshot and listen for hardware/browser Back & Forward
   useEffect(() => {
     const initialSnap: NavSnapshot = {
@@ -288,6 +336,16 @@ export default function App() {
     }
 
     const handlePopState = (event: PopStateEvent) => {
+      // Ignore the synthetic popstate triggered when we already closed state directly
+      if (ignoreNextPopRef.current) {
+        ignoreNextPopRef.current = false;
+        if (ignorePopTimerRef.current) {
+          window.clearTimeout(ignorePopTimerRef.current);
+          ignorePopTimerRef.current = null;
+        }
+        return;
+      }
+
       const prevKey = currentViewKeyRef.current;
       scrollMapRef.current.set(prevKey, window.scrollY);
 
@@ -328,7 +386,8 @@ export default function App() {
         if (isTabSwitch) {
           setNavAnimClass('nav-fade-in');
         } else {
-          setNavAnimClass(snap.depth <= prevDepth ? 'nav-slide-right' : 'nav-slide-left');
+          // Back enters from left; forward enters from right
+          setNavAnimClass(snap.depth <= prevDepth ? 'nav-slide-left' : 'nav-slide-right');
         }
         restoreScrollForKey(nextKey, 0);
       }
@@ -350,16 +409,12 @@ export default function App() {
         !mobileFilterOpen
       ) {
         setSearchQuery('');
-        if (historyDepthRef.current > 0) {
-          window.history.back();
-        } else {
-          setSearchOpen(false);
-        }
+        popOrReplaceClose({ searchOpen: false }, true);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [searchOpen, previewEntryId, appsModalOpen, submitModalOpen, mobileFilterOpen]);
+  }, [searchOpen, previewEntryId, appsModalOpen, submitModalOpen, mobileFilterOpen, popOrReplaceClose]);
 
   const activeJamatMeta = useMemo(
     () => (selectedJamat === 'all' ? null : JAMATS.find((j) => j.slug === selectedJamat) || null),
@@ -593,7 +648,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    setNavAnimClass('nav-slide-right');
+    setNavAnimClass('nav-slide-left');
     pushNavState({ tab: 'home', jamat: null, book: null, searchOpen: false, filterOpen: false });
     scrollMapRef.current.set('home:root', 0);
     window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
@@ -602,14 +657,14 @@ export default function App() {
   const handleOpenJamat = (slug: string | null) => {
     saveCurrentScroll();
     if (slug) {
-      setNavAnimClass('nav-slide-left');
+      setNavAnimClass('nav-slide-right');
       pushNavState({ tab: 'home', jamat: slug, book: null, searchOpen: false });
       const nextKey = getViewKey('home', slug, null, false);
       scrollMapRef.current.set(nextKey, 0);
       window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
     } else {
-      setNavAnimClass('nav-slide-right');
-      pushNavState({ tab: 'home', jamat: null, book: null, searchOpen: false });
+      setNavAnimClass('nav-slide-left');
+      popOrReplaceClose({ tab: 'home', jamat: null, book: null, searchOpen: false }, false);
       restoreScrollForKey('home:root', 0);
     }
   };
@@ -617,38 +672,35 @@ export default function App() {
   const handleOpenBook = (bookId: string | null) => {
     saveCurrentScroll();
     if (bookId && folderJamatSlug) {
-      setNavAnimClass('nav-slide-left');
+      setNavAnimClass('nav-slide-right');
       pushNavState({ tab: 'home', jamat: folderJamatSlug, book: bookId, searchOpen: false });
       const nextKey = getViewKey('home', folderJamatSlug, bookId, false);
       scrollMapRef.current.set(nextKey, 0);
       window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
     } else {
-      setNavAnimClass('nav-slide-right');
-      pushNavState({ tab: 'home', jamat: folderJamatSlug, book: null, searchOpen: false });
+      setNavAnimClass('nav-slide-left');
+      popOrReplaceClose({ tab: 'home', jamat: folderJamatSlug, book: null, searchOpen: false }, false);
       restoreScrollForKey(getViewKey('home', folderJamatSlug, null, false), 0);
     }
   };
 
   const handleHeaderBack = () => {
     saveCurrentScroll();
+    setNavAnimClass('nav-slide-left');
+    const topState = isNavSnapshot(window.history.state) ? window.history.state : null;
     if (folderBookId) {
-      if (historyDepthRef.current > 0) {
-        window.history.back();
-      } else {
-        setNavAnimClass('nav-slide-right');
-        setFolderBookId(null);
-        restoreScrollForKey(getViewKey('home', folderJamatSlug, null, false), 0);
-      }
+      const targetKey = getViewKey('home', folderJamatSlug, null, false);
+      const canPop = Boolean(topState && topState.tab === 'home' && topState.book === folderBookId);
+      popOrReplaceClose({ book: null }, canPop);
+      restoreScrollForKey(targetKey, 0);
       return;
     }
     if (folderJamatSlug) {
-      if (historyDepthRef.current > 0) {
-        window.history.back();
-      } else {
-        setNavAnimClass('nav-slide-right');
-        setFolderJamatSlug(null);
-        restoreScrollForKey('home:root', 0);
-      }
+      const canPop = Boolean(
+        topState && topState.tab === 'home' && topState.jamat === folderJamatSlug && !topState.book
+      );
+      popOrReplaceClose({ jamat: null, book: null }, canPop);
+      restoreScrollForKey('home:root', 0);
     }
   };
 
@@ -660,11 +712,9 @@ export default function App() {
 
   const handleCloseSearch = () => {
     setSearchQuery('');
-    if (searchOpen && historyDepthRef.current > 0) {
-      window.history.back();
-    } else {
-      setSearchOpen(false);
-    }
+    const targetKey = getViewKey(activeTab, folderJamatSlug, folderBookId, false);
+    popOrReplaceClose({ searchOpen: false }, searchOpen);
+    restoreScrollForKey(targetKey, 0);
   };
 
   const handleOpenPreview = (entryId: string) => {
@@ -672,11 +722,8 @@ export default function App() {
   };
 
   const handleClosePreview = () => {
-    if (previewEntryId && historyDepthRef.current > 0) {
-      window.history.back();
-    } else {
-      setPreviewEntryId(null);
-    }
+    const canPop = Boolean(previewEntryId) && !appsModalOpen && !submitModalOpen && !mobileFilterOpen;
+    popOrReplaceClose({ previewEntryId: null }, canPop);
   };
 
   const handleOpenAppsModal = () => {
@@ -685,11 +732,8 @@ export default function App() {
   };
 
   const handleCloseAppsModal = () => {
-    if (appsModalOpen && historyDepthRef.current > 0) {
-      window.history.back();
-    } else {
-      setAppsModalOpen(false);
-    }
+    const canPop = appsModalOpen && !submitModalOpen;
+    popOrReplaceClose({ appsOpen: false }, canPop);
   };
 
   const handleOpenSubmitModal = () => {
@@ -698,11 +742,7 @@ export default function App() {
   };
 
   const handleCloseSubmitModal = () => {
-    if (submitModalOpen && historyDepthRef.current > 0) {
-      window.history.back();
-    } else {
-      setSubmitModalOpen(false);
-    }
+    popOrReplaceClose({ submitOpen: false }, submitModalOpen);
   };
 
   const handleOpenMobileFilter = () => {
@@ -711,11 +751,7 @@ export default function App() {
   };
 
   const handleCloseMobileFilter = () => {
-    if (mobileFilterOpen && historyDepthRef.current > 0) {
-      window.history.back();
-    } else {
-      setMobileFilterOpen(false);
-    }
+    popOrReplaceClose({ filterOpen: false }, mobileFilterOpen);
   };
 
   const startZipDownload = useCallback(
@@ -1642,45 +1678,43 @@ export default function App() {
         }
       />
 
-      {/* Mobile Filter Bottom Sheet */}
-      {mobileFilterOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-sm lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="ফিল্টার মেনু"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleCloseMobileFilter();
-          }}
-        >
-          <div className="sheet-slide-up flex max-h-[85dvh] w-full flex-col rounded-t-2xl border-t border-[var(--border)] bg-[var(--surface)] shadow-2xl">
-            <div className="flex justify-center pt-2.5 pb-1">
-              <div className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
-            </div>
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
-              <h2 className="text-base font-bold text-[var(--ink)]">ফিল্টার করুন</h2>
-              <button
-                type="button"
-                onClick={handleCloseMobileFilter}
-                aria-label="ফিল্টার বন্ধ করুন"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] active:scale-95"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto p-5">{renderFilterControls()}</div>
-            <div className="border-t border-[var(--border)] px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-              <button
-                type="button"
-                onClick={handleCloseMobileFilter}
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] active:scale-[0.99]"
-              >
-                ফলাফল দেখুন ({filteredEntries.length})
-              </button>
-            </div>
+      {/* Mobile Filter Draggable Bottom Sheet */}
+      <BottomSheet
+        isOpen={mobileFilterOpen}
+        onClose={handleCloseMobileFilter}
+        ariaLabel="ফিল্টার মেনু"
+        zIndexClass="z-50"
+        maxWidthClass="max-w-lg"
+        maxHeightClass="max-h-[85dvh]"
+        wrapperClassName="lg:hidden"
+        bodyClassName="p-5"
+        header={
+          <div className="flex items-center justify-between border-b border-[var(--border)] px-5 pb-3 pt-1">
+            <h2 className="text-base font-bold text-[var(--ink)]">ফিল্টার করুন</h2>
+            <button
+              type="button"
+              onClick={handleCloseMobileFilter}
+              aria-label="ফিল্টার বন্ধ করুন"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] active:scale-95"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-        </div>
-      )}
+        }
+        footer={
+          <div className="border-t border-[var(--border)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
+            <button
+              type="button"
+              onClick={handleCloseMobileFilter}
+              className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] active:scale-[0.99]"
+            >
+              ফলাফল দেখুন ({filteredEntries.length})
+            </button>
+          </div>
+        }
+      >
+        {renderFilterControls()}
+      </BottomSheet>
 
       {/* Compact Floating Selection Bar (clears h-16 BottomNav + safe-area) */}
       {selectedIds.size > 0 && (
