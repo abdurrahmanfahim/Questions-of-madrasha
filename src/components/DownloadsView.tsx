@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, FolderArchive, Calendar, Layers, Bookmark, FileText, Loader2 } from 'lucide-react';
+import { Download, Loader2 } from 'lucide-react';
 import {
   JAMATS,
   ENTRIES,
@@ -8,21 +8,22 @@ import {
   YEAR_RANGE_LABEL,
   type QuestionEntry,
 } from '../data/catalog';
+import type { PromotedApp } from '../data/siteConfig';
 import {
   MARKDOWN_PACKS,
   TOTAL_MARKDOWN_RECORDS,
   TOTAL_MARKDOWN_SIZE_LABEL,
   type MarkdownPack,
 } from '../data/exportResources';
-import { downloadAllMarkdownZip, downloadMarkdownPack } from '../utils/markdownDownloader';
-import { AppsPromoStrip } from './AppsPromoStrip';
+import { downloadAllTextZip, downloadTextPack } from '../utils/markdownDownloader';
+import { AppBannerCarousel } from './AppBannerCarousel';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 
 interface DownloadsViewProps {
   bookmarks: Set<string>;
   onZipDownload: (entries: QuestionEntry[], fileName: string, title: string) => void;
   onGoToAllQuestions: () => void;
-  onOpenAppsModal: () => void;
+  onOpenAppBanner: (appId: PromotedApp['id']) => void;
   onOpenSubmitModal: () => void;
   onNotify: (message: string, tone?: 'info' | 'warning') => void;
 }
@@ -33,13 +34,13 @@ export function DownloadsView({
   bookmarks,
   onZipDownload,
   onGoToAllQuestions,
-  onOpenAppsModal,
+  onOpenAppBanner,
   onOpenSubmitModal,
   onNotify,
 }: DownloadsViewProps) {
   const [selectedYear, setSelectedYear] = useState<string>(ALL_YEARS[0] || '');
   const [selectedJamatSlug, setSelectedJamatSlug] = useState<string>(ACTIVE_JAMATS[0]?.slug || '');
-  const [busyMdId, setBusyMdId] = useState<string | null>(null);
+  const [busyTxtId, setBusyTxtId] = useState<string | null>(null);
 
   const yearEntries = useMemo(
     () => ENTRIES.filter((e) => e.year === selectedYear),
@@ -61,59 +62,52 @@ export function DownloadsView({
     [bookmarks]
   );
 
-  const handleDownloadMdPack = async (pack: MarkdownPack) => {
-    setBusyMdId(pack.id);
-    const result = await downloadMarkdownPack(pack);
-    setBusyMdId(null);
+  const handleDownloadTxtPack = async (pack: MarkdownPack) => {
+    setBusyTxtId(pack.id);
+    const result = await downloadTextPack(pack);
+    setBusyTxtId(null);
     if (result === 'ok') {
-      onNotify(`"${pack.downloadFileName}" ডাউনলোড শুরু হয়েছে।`, 'info');
+      onNotify(`"${pack.downloadFileName}" ডাউনলোড শুরু হয়েছে।`, 'info');
     } else {
-      onNotify('মার্কডাউন ফাইলটি পাওয়া যায়নি। পরে আবার চেষ্টা করুন।', 'warning');
+      onNotify('লিখিত প্রশ্নের ফাইলটি এখন পাওয়া যাচ্ছে না।', 'warning');
     }
   };
 
-  const handleDownloadAllMdZip = async () => {
-    setBusyMdId('all-md-zip');
-    const result = await downloadAllMarkdownZip(MARKDOWN_PACKS);
-    setBusyMdId(null);
+  const handleDownloadAllTxtZip = async () => {
+    setBusyTxtId('all-txt-zip');
+    const result = await downloadAllTextZip(MARKDOWN_PACKS);
+    setBusyTxtId(null);
     if (result.added > 0) {
       onNotify(
-        `${result.added}টি মার্কডাউন ফাইল ZIP আকারে ডাউনলোড শুরু হয়েছে।`,
+        `${result.added}টি লিখিত প্রশ্ন ফাইল (.txt) ZIP আকারে ডাউনলোড শুরু হয়েছে।`,
         'info'
       );
     } else {
-      onNotify('মার্কডাউন ফাইলগুলো তৈরি করা যায়নি।', 'warning');
+      onNotify('লিখিত প্রশ্ন ফাইলগুলো তৈরি করা যায়নি।', 'warning');
     }
   };
 
   return (
-    <section aria-labelledby="downloads-heading" className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-6">
-        <h1 id="downloads-heading" className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
-          ডাউনলোড ও ফরম্যাট
-        </h1>
-        <p className="mt-1 text-sm text-[var(--ink-muted)]">
-          সব PDF ZIP ও মার্কডাউন (.md) ফাইল সরাসরি আপনার ব্রাউজারেই তৈরি হয়।
-        </p>
-      </div>
+    <section aria-labelledby="downloads-heading" className="mx-auto max-w-3xl px-4 py-4 sm:px-6 sm:py-7">
+      <h1 id="downloads-heading" className="sr-only">
+        ডাউনলোড ও ফরম্যাট
+      </h1>
+      <p className="mb-6 text-sm leading-relaxed text-[var(--ink-muted)]">
+        সব PDF সংকলন (ZIP) ও লিখিত প্রশ্ন (.txt) ফাইল সরাসরি আপনার ব্রাউজারেই তৈরি হয়।
+      </p>
 
-      {/* Section 1: PDF ZIP Archives */}
-      <div className="mb-3 flex items-center gap-2">
-        <FolderArchive className="h-4 w-4 text-[var(--accent)]" />
+      {/* Section 1: PDF ZIP Archives (clean hairline ledger) */}
+      <div className="mb-1 border-b border-[var(--border-strong)] pb-2">
         <h2 className="text-sm font-bold text-[var(--ink)]">PDF সংকলন (ZIP)</h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
         {/* All Questions */}
-        <article className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
-              <FolderArchive className="h-4 w-4" />
-              <span>সম্পূর্ণ সংকলন</span>
-            </div>
-            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">সব প্রশ্ন একসাথে</h3>
-            <p className="mt-1 text-sm text-[var(--ink-muted)] tabular-nums">
-              {ACTIVE_JAMAT_COUNT}টি জামাতের {ENTRIES.length}টি প্রশ্ন ({YEAR_RANGE_LABEL})।
+        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h3 className="text-base font-bold text-[var(--ink)]">সব প্রশ্ন একসাথে</h3>
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums sm:text-sm">
+              {ACTIVE_JAMAT_COUNT}টি জামাত · {ENTRIES.length}টি প্রশ্ন · {YEAR_RANGE_LABEL}
             </p>
           </div>
           <button
@@ -121,25 +115,21 @@ export function DownloadsView({
             onClick={() =>
               onZipDownload(ENTRIES, 'মাখযানুল-আসইলাহ-সকল-প্রশ্ন.zip', 'সকল প্রশ্নপত্র (ZIP)')
             }
-            className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:h-10"
           >
             <Download className="h-4 w-4" />
             <span>সব প্রশ্ন (ZIP)</span>
           </button>
-        </article>
+        </div>
 
         {/* Bookmarked Questions */}
-        <article className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--bronze)]">
-              <Bookmark className="h-4 w-4" />
-              <span>সংরক্ষিত তালিকা</span>
-            </div>
-            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">বুকমার্ককৃত প্রশ্ন</h3>
-            <p className="mt-1 text-sm text-[var(--ink-muted)] tabular-nums">
+        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h3 className="text-base font-bold text-[var(--ink)]">বুকমার্ককৃত প্রশ্ন</h3>
+            <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums sm:text-sm">
               {bookmarkedEntries.length > 0
-                ? `আপনার সেভ করা ${bookmarkedEntries.length}টি প্রশ্ন।`
-                : 'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।'}
+                ? `আপনার সংরক্ষিত ${bookmarkedEntries.length}টি প্রশ্ন।`
+                : 'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।'}
             </p>
           </div>
           {bookmarkedEntries.length > 0 ? (
@@ -152,7 +142,7 @@ export function DownloadsView({
                   `বুকমার্ককৃত ${bookmarkedEntries.length}টি প্রশ্ন (ZIP)`
                 )
               }
-              className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--canvas)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10"
             >
               <Download className="h-4 w-4" />
               <span>বুকমার্ক ZIP</span>
@@ -161,27 +151,23 @@ export function DownloadsView({
             <button
               type="button"
               onClick={onGoToAllQuestions}
-              className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-4 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)] sm:min-h-[40px]"
             >
               প্রশ্ন ব্রাউজ করুন
             </button>
           )}
-        </article>
+        </div>
 
         {/* By Year */}
-        <article className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
-              <Calendar className="h-4 w-4" />
-              <span>সাল অনুযায়ী</span>
-            </div>
-            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট বছরের প্রশ্ন</h3>
-            <div className="mt-3 flex items-center gap-2.5">
+        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-[var(--ink)]">নির্দিষ্ট বছরের প্রশ্ন</h3>
+            <div className="mt-2 flex items-center gap-2.5 sm:max-w-xs">
               <select
-                aria-label="বছর নির্বাচন করুন"
+                aria-label="বছর বাছাই করুন"
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(e.target.value)}
-                className="h-10 flex-1 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 font-mono text-sm text-[var(--ink)] tabular-nums outline-none focus:border-[var(--accent)]"
+                className="h-11 flex-1 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 font-mono text-sm text-[var(--ink)] tabular-nums outline-none focus:border-[var(--accent)] sm:h-10"
               >
                 {ALL_YEARS.map((year) => (
                   <option key={year} value={year}>
@@ -203,27 +189,23 @@ export function DownloadsView({
                 `${selectedYear} সালের সব প্রশ্ন (ZIP)`
               )
             }
-            className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--canvas)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10"
           >
             <Download className="h-4 w-4" />
             <span>{selectedYear} সালের ZIP</span>
           </button>
-        </article>
+        </div>
 
         {/* By Jamat */}
-        <article className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
-              <Layers className="h-4 w-4" />
-              <span>জামাত অনুযায়ী</span>
-            </div>
-            <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">নির্দিষ্ট জামাতের প্রশ্ন</h3>
-            <div className="mt-3 flex items-center gap-2.5">
+        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-[var(--ink)]">নির্দিষ্ট জামাতের প্রশ্ন</h3>
+            <div className="mt-2 flex items-center gap-2.5 sm:max-w-sm">
               <select
-                aria-label="জামাত নির্বাচন করুন"
+                aria-label="জামাত বাছাই করুন"
                 value={selectedJamatSlug}
                 onChange={(e) => setSelectedJamatSlug(e.target.value)}
-                className="h-10 min-w-0 flex-1 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                className="h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)] sm:h-10"
               >
                 {ACTIVE_JAMATS.map((jamat) => (
                   <option key={jamat.slug} value={jamat.slug}>
@@ -246,94 +228,84 @@ export function DownloadsView({
                 `${selectedJamat.name} — সব প্রশ্ন (ZIP)`
               );
             }}
-            className="mt-5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--canvas)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10"
           >
             <Download className="h-4 w-4" />
             <span>জামাতের ZIP</span>
           </button>
-        </article>
+        </div>
       </div>
 
-      {/* Section 2: Extensible Text & Markdown Formats */}
-      <div className="mt-9 mb-3 flex items-baseline justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-[var(--accent)]" />
-          <h2 className="text-sm font-bold text-[var(--ink)]">মার্কডাউন ও টেক্সট ফরম্যাট (.md)</h2>
-        </div>
+      {/* Section 2: Plain Text (.txt) Packs */}
+      <div className="mt-9 mb-1 flex items-baseline justify-between gap-3 border-b border-[var(--border-strong)] pb-2">
+        <h2 className="text-sm font-bold text-[var(--ink)]">লিখিত প্রশ্ন (.txt)</h2>
         <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-          {TOTAL_MARKDOWN_RECORDS}টি প্রশ্ন · {TOTAL_MARKDOWN_SIZE_LABEL}
+          {TOTAL_MARKDOWN_RECORDS}টি · {TOTAL_MARKDOWN_SIZE_LABEL}
         </span>
       </div>
 
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-        <div className="flex flex-col justify-between gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-center">
-          <div>
-            <h3 className="text-base font-bold text-[var(--ink)]">
-              সব জামাতের মার্কডাউন একসাথে
-            </h3>
-            <p className="mt-0.5 text-xs text-[var(--ink-muted)] sm:text-sm">
-              খোঁজা, কপি, নোট বা স্টাডি অ্যাপে ব্যবহারের জন্য পরিষ্কার ইউনিকোড টেক্সট (.md)।
-            </p>
-          </div>
-          <button
-            type="button"
-            disabled={busyMdId !== null}
-            onClick={handleDownloadAllMdZip}
-            className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
-          >
-            {busyMdId === 'all-md-zip' ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4" />
-            )}
-            <span>সব মার্কডাউন (ZIP)</span>
-          </button>
+      <div className="flex flex-col justify-between gap-3 border-b border-[var(--border)] py-4 sm:flex-row sm:items-center">
+        <div>
+          <h3 className="text-base font-bold text-[var(--ink)]">
+            সব জামাতের লিখিত প্রশ্ন একসাথে
+          </h3>
+          <p className="mt-0.5 text-xs text-[var(--ink-muted)] sm:text-sm">
+            যেকোনো মোবাইলে সহজে খোলা, পড়া ও কপি করার জন্য পরিষ্কার .txt ফাইল।
+          </p>
         </div>
-
-        <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {MARKDOWN_PACKS.map((pack) => {
-            const busy = busyMdId === pack.id;
-            return (
-              <li
-                key={pack.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--canvas)]/70 px-3.5 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[var(--ink)]">
-                    {pack.shortLabel}
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                    {pack.recordCount}টি প্রশ্ন · {pack.sizeLabel}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled={busyMdId !== null}
-                  onClick={() => handleDownloadMdPack(pack)}
-                  aria-label={`${pack.jamatName} মার্কডাউন ডাউনলোড`}
-                  className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-50"
-                >
-                  {busy ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Download className="h-3.5 w-3.5" />
-                  )}
-                  <span>.md</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-
-        <p className="mt-4 border-t border-[var(--border)] pt-3 text-xs text-[var(--ink-muted)]">
-          ভবিষ্যতে এখানে আরও ডাউনলোড ফরম্যাট (যেমন JSON, TXT ইত্যাদি) যুক্ত করা হবে।
-        </p>
+        <button
+          type="button"
+          disabled={busyTxtId !== null}
+          onClick={handleDownloadAllTxtZip}
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60 sm:h-10"
+        >
+          {busyTxtId === 'all-txt-zip' ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Download className="h-4 w-4" />
+          )}
+          <span>সব লিখিত প্রশ্ন (ZIP)</span>
+        </button>
       </div>
 
-      <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mt-6" />
+      <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+        {MARKDOWN_PACKS.map((pack) => {
+          const busy = busyTxtId === pack.id;
+          return (
+            <li
+              key={pack.id}
+              className="flex min-h-[56px] items-center justify-between gap-3 py-2.5 sm:border-b sm:border-[var(--border)]"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-[var(--ink)]">
+                  {pack.shortLabel}
+                </p>
+                <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                  {pack.recordCount}টি · {pack.sizeLabel}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={busyTxtId !== null}
+                onClick={() => handleDownloadTxtPack(pack)}
+                aria-label={`${pack.jamatName} লিখিত প্রশ্ন (.txt) ডাউনলোড`}
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)] disabled:opacity-50 sm:min-h-[38px]"
+              >
+                {busy ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                <span>.txt</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
-      <AppsPromoStrip onOpen={onOpenAppsModal} className="mt-4" />
+      <AppBannerCarousel slotIndex={0} onSelectApp={onOpenAppBanner} className="mt-6" />
+
+      <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mt-5" />
     </section>
   );
 }
-

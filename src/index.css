@@ -1,46 +1,64 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "Scheherazade New";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/scheherazade-new-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Scheherazade New";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/scheherazade-new-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
 @theme {
   --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
-  --font-arabic: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-arabic: "Scheherazade New", "Traditional Arabic", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: light;
-  --canvas: #f7f4ee;
-  --surface: #ffffff;
-  --surface-subtle: #f1ece2;
-  --border: #e5dfd3;
-  --border-strong: #d3cab9;
-  --ink: #1c1917;
-  --ink-secondary: #44403c;
-  --ink-muted: #6b655d;
+  --canvas: #f8f6f2;
+  --surface: #fdfcfa;
+  --surface-subtle: #f0ece4;
+  --border: #e4ded2;
+  --border-strong: #cfc7b8;
+  --ink: #1b1a17;
+  --ink-secondary: #434039;
+  --ink-muted: #666158;
   --accent: #14532d;
   --accent-hover: #166534;
-  --accent-soft: rgba(20, 83, 45, 0.1);
+  --accent-soft: rgba(20, 83, 45, 0.08);
   --accent-contrast: #ffffff;
-  --bronze: #b45309;
-  --danger: #b91c1c;
+  --bronze: #9a4a0c;
+  --danger: #b42318;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #0f1419;
-  --surface: #171f26;
-  --surface-subtle: #1e2831;
-  --border: #26313c;
-  --border-strong: #374655;
-  --ink: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-soft: rgba(52, 211, 153, 0.16);
-  --accent-contrast: #062118;
-  --bronze: #fbbf24;
-  --danger: #fb7185;
+  --canvas: #121517;
+  --surface: #181c20;
+  --surface-subtle: #20252a;
+  --border: #2a3138;
+  --border-strong: #3c454f;
+  --ink: #eef1f3;
+  --ink-secondary: #c5ccd3;
+  --ink-muted: #939da7;
+  --accent: #52c48d;
+  --accent-hover: #74d4a5;
+  --accent-soft: rgba(82, 196, 141, 0.14);
+  --accent-contrast: #072216;
+  --bronze: #e2b05a;
+  --danger: #f07b72;
 }
 
 @layer base {
@@ -49,6 +67,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    touch-action: pan-x pan-y;
   }
 
   body {
@@ -59,15 +78,26 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    touch-action: pan-x pan-y;
   }
 
   .dark body {
-    letter-spacing: 0.008em;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 .font-arabic {
   font-family: var(--font-arabic);
+  line-height: 1.75;
 }
 
 .tabular-nums {
@@ -78,7 +108,7 @@
 @keyframes navSlideFromRight {
   from {
     opacity: 0;
-    transform: translate3d(22px, 0, 0);
+    transform: translate3d(18px, 0, 0);
   }
   to {
     opacity: 1;
@@ -89,7 +119,7 @@
 @keyframes navSlideFromLeft {
   from {
     opacity: 0;
-    transform: translate3d(-22px, 0, 0);
+    transform: translate3d(-18px, 0, 0);
   }
   to {
     opacity: 1;
@@ -116,19 +146,19 @@
 }
 
 .nav-slide-right {
-  animation: navSlideFromRight 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: navSlideFromRight 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .nav-slide-left {
-  animation: navSlideFromLeft 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: navSlideFromLeft 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .nav-fade-in {
-  animation: navFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: navFadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sheet-slide-up {
-  animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

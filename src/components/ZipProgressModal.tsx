@@ -32,7 +32,7 @@ export function ZipProgressModal({ state, onCancel, onClose }: ZipProgressModalP
               type="button"
               onClick={onClose}
               aria-label="বন্ধ করুন"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -65,16 +65,11 @@ export function ZipProgressModal({ state, onCancel, onClose }: ZipProgressModalP
         )}
 
         {state.phase === 'done' && state.missing.length > 0 && (
-          <div className="mb-4 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-xs text-[var(--ink-secondary)]">
-            <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-[var(--bronze)]">
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-              <span>{state.missing.length}টি ফাইল এখনো public ফোল্ডারে পাওয়া যায়নি</span>
-            </div>
-            <p className="text-[var(--ink-muted)]">
-              ফাইলগুলো রিপোজিটরির{' '}
-              <code className="font-mono text-[var(--ink)]">public/মখযানুল আসইলাহ প্রশ্নভান্ডার/</code>{' '}
-              ফোল্ডারে আপলোড করলেই ZIP-এ স্বয়ংক্রিয়ভাবে যুক্ত হবে।
-            </p>
+          <div className="mb-4 flex items-start gap-2 rounded-lg bg-[var(--surface-subtle)] p-3 text-xs text-[var(--ink-secondary)]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
+            <span>
+              {state.missing.length}টি প্রশ্নপত্র এখনো যুক্ত না থাকায় এই ZIP-এ যোগ করা যায়নি।
+            </span>
           </div>
         )}
 

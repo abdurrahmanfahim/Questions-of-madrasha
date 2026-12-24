@@ -174,8 +174,8 @@ export function MarkdownViewer({ markdown }: MarkdownViewerProps) {
   return (
     <article
       dir={docDir}
-      className={`mx-auto max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-6 shadow-sm sm:px-9 sm:py-8 ${
-        docDir === 'rtl' ? 'font-arabic text-[1.125rem] leading-[2.05]' : 'text-[0.975rem] leading-[1.8]'
+      className={`mx-auto max-w-3xl rounded-xl bg-[var(--surface)] px-5 py-6 sm:px-9 sm:py-8 ${
+        docDir === 'rtl' ? 'font-arabic text-[1.2rem] leading-[2.15]' : 'text-[0.985rem] leading-[1.8]'
       }`}
     >
       <div className="space-y-4">
@@ -230,8 +230,8 @@ export function MarkdownViewer({ markdown }: MarkdownViewerProps) {
                 dir="auto"
                 className={`rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-4 py-3 text-[var(--ink-secondary)] ${
                   docDir === 'rtl'
-                    ? 'border-r-4 border-r-[var(--accent)] text-base leading-[1.9]'
-                    : 'border-l-4 border-l-[var(--accent)] text-sm leading-relaxed'
+                    ? 'text-[1.08rem] leading-[2]'
+                    : 'text-sm leading-relaxed'
                 }`}
               >
                 {block.lines.map((line, lIdx) => (

@@ -24,12 +24,12 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import { buildEncodedFileUrl, type QuestionEntry } from '../data/catalog';
 import { downloadSinglePdf } from '../utils/zipDownloader';
 import {
-  downloadEntryMarkdown,
+  downloadEntryText,
   fetchEntryMarkdown,
-  getEntryMarkdownFileName,
+  getEntryTextFileName,
+  markdownToPlainText,
 } from '../utils/markdownDownloader';
 import { MarkdownViewer } from './MarkdownViewer';
-import { AppsPromoStrip } from './AppsPromoStrip';
 import { MumtahinButton } from './MumtahinButton';
 import { canOpenInMumtahin } from '../utils/mumtahinHandoff';
 
@@ -46,7 +46,8 @@ interface PdfPreviewModalProps {
   canNext: boolean;
   isBookmarked: boolean;
   onToggleBookmark: (entryId: string) => void;
-  onOpenAppsModal: () => void;
+  isSelected?: boolean;
+  onToggleSelect?: (entryId: string) => void;
   onOpenInMumtahin: (entryId: string) => void;
   openingMumtahinEntryId: string | null;
 }
@@ -54,8 +55,18 @@ interface PdfPreviewModalProps {
 type ViewerStatus = 'loading' | 'ready' | 'missing' | 'error';
 
 const MIN_ZOOM = 0.75;
-const MAX_ZOOM = 2.5;
+const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.25;
+
+function getTouchDistance(t1: Touch, t2: Touch): number {
+  const dx = t1.clientX - t2.clientX;
+  const dy = t1.clientY - t2.clientY;
+  return Math.hypot(dx, dy);
+}
+
+function clampZoom(value: number): number {
+  return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, value));
+}
 
 // In-memory cache for individual Markdown texts within the current session
 const markdownCache = new Map<string, string>();
@@ -154,7 +165,8 @@ export function PdfPreviewModal({
   canNext,
   isBookmarked,
   onToggleBookmark,
-  onOpenAppsModal,
+  isSelected = false,
+  onToggleSelect,
   onOpenInMumtahin,
   openingMumtahinEntryId,
 }: PdfPreviewModalProps) {
@@ -177,8 +189,23 @@ export function PdfPreviewModal({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const pdfPagesWrapperRef = useRef<HTMLDivElement | null>(null);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const wasOpenRef = useRef(false);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+  const pinchStateRef = useRef<{
+    startDist: number;
+    startZoom: number;
+    liveZoom: number;
+    originX: number;
+    originY: number;
+    midClientX: number;
+    midClientY: number;
+    startScrollLeft: number;
+    startScrollTop: number;
+  } | null>(null);
+  const lastTapRef = useRef<number>(0);
 
   // Sync initialMode whenever the modal opens freshly (preserve user's chosen mode across prev/next)
   useEffect(() => {
@@ -369,6 +396,128 @@ export function PdfPreviewModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [entry, canPrev, canNext, menuOpen, onClose, onNavigate]);
 
+  // Smooth two-finger pinch-to-zoom (and double-tap zoom) strictly for PDF question paper
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container || !entry || mode !== 'pdf' || status !== 'ready') return;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      const wrapper = pdfPagesWrapperRef.current;
+      if (!wrapper) return;
+
+      if (e.touches.length === 2) {
+        const [t1, t2] = [e.touches[0], e.touches[1]];
+        const startDist = getTouchDistance(t1, t2);
+        if (startDist < 8) return;
+
+        const midClientX = (t1.clientX + t2.clientX) / 2;
+        const midClientY = (t1.clientY + t2.clientY) / 2;
+        const wrapperRect = wrapper.getBoundingClientRect();
+
+        const originX = midClientX - wrapperRect.left;
+        const originY = midClientY - wrapperRect.top;
+
+        wrapper.style.transformOrigin = `${originX}px ${originY}px`;
+        wrapper.style.willChange = 'transform';
+
+        pinchStateRef.current = {
+          startDist,
+          startZoom: zoomRef.current,
+          liveZoom: zoomRef.current,
+          originX,
+          originY,
+          midClientX,
+          midClientY,
+          startScrollLeft: container.scrollLeft,
+          startScrollTop: container.scrollTop,
+        };
+        lastTapRef.current = 0;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const pinch = pinchStateRef.current;
+      const wrapper = pdfPagesWrapperRef.current;
+      if (!pinch || !wrapper || e.touches.length !== 2) return;
+
+      e.preventDefault();
+      const [t1, t2] = [e.touches[0], e.touches[1]];
+      const currentDist = getTouchDistance(t1, t2);
+      if (currentDist < 8) return;
+
+      const rawZoom = pinch.startZoom * (currentDist / pinch.startDist);
+      const nextZoom = clampZoom(rawZoom);
+      pinch.liveZoom = nextZoom;
+
+      const ratio = nextZoom / pinch.startZoom;
+      wrapper.style.transform = `translate3d(0, 0, 0) scale(${ratio})`;
+    };
+
+    const commitPinch = () => {
+      const pinch = pinchStateRef.current;
+      const wrapper = pdfPagesWrapperRef.current;
+      if (!pinch) return;
+      pinchStateRef.current = null;
+
+      if (wrapper) {
+        wrapper.style.transform = '';
+        wrapper.style.transformOrigin = '';
+        wrapper.style.willChange = '';
+      }
+
+      const finalZoom = Math.round(pinch.liveZoom * 100) / 100;
+      const ratio = finalZoom / pinch.startZoom;
+      if (Math.abs(finalZoom - pinch.startZoom) < 0.02) return;
+
+      setZoom(finalZoom);
+      window.requestAnimationFrame(() => {
+        const nextLeft = pinch.startScrollLeft + pinch.originX * (ratio - 1);
+        const nextTop = pinch.startScrollTop + pinch.originY * (ratio - 1);
+        container.scrollTo({
+          left: Math.max(0, nextLeft),
+          top: Math.max(0, nextTop),
+          behavior: 'auto',
+        });
+      });
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (pinchStateRef.current) {
+        if (e.touches.length < 2) {
+          commitPinch();
+        }
+        return;
+      }
+
+      // Single-finger double-tap toggles zoom (100% <-> 175%) strictly on the question paper
+      if (e.touches.length === 0 && e.changedTouches.length === 1) {
+        const now = performance.now();
+        if (now - lastTapRef.current < 280) {
+          lastTapRef.current = 0;
+          const nextZoom = zoomRef.current > 1.1 ? 1 : 1.75;
+          setZoom(nextZoom);
+          if (nextZoom === 1) {
+            container.scrollTo({ left: 0, behavior: 'smooth' });
+          }
+        } else {
+          lastTapRef.current = now;
+        }
+      }
+    };
+
+    container.addEventListener('touchstart', handleTouchStart, { passive: true });
+    container.addEventListener('touchmove', handleTouchMove, { passive: false });
+    container.addEventListener('touchend', handleTouchEnd, { passive: true });
+    container.addEventListener('touchcancel', commitPinch, { passive: true });
+
+    return () => {
+      container.removeEventListener('touchstart', handleTouchStart);
+      container.removeEventListener('touchmove', handleTouchMove);
+      container.removeEventListener('touchend', handleTouchEnd);
+      container.removeEventListener('touchcancel', commitPinch);
+    };
+  }, [entry, mode, status]);
+
   const handleZoomOut = useCallback(() => {
     setZoom((prev) => Math.max(MIN_ZOOM, Math.round((prev - ZOOM_STEP) * 100) / 100));
   }, []);
@@ -385,28 +534,28 @@ export function PdfPreviewModal({
   if (!entry) return null;
 
   const fileUrl = buildEncodedFileUrl(entry.relativePath);
-  const mdFileName = getEntryMarkdownFileName(entry);
+  const txtFileName = getEntryTextFileName(entry);
 
   const handleDownloadPdf = async () => {
     setDownloadNotice(null);
     const result = await downloadSinglePdf(entry);
     if (result === 'missing') {
-      setDownloadNotice('ফাইলটি এখনো public ফোল্ডারে আপলোড করা হয়নি।');
+      setDownloadNotice('এই ফাইলটি এখনো যুক্ত করা হয়নি।');
     }
   };
 
-  const handleDownloadMarkdown = async () => {
+  const handleDownloadText = async () => {
     setDownloadNotice(null);
-    const result = await downloadEntryMarkdown(entry, mdText);
+    const result = await downloadEntryText(entry, mdText);
     if (result === 'missing') {
-      setDownloadNotice('এই প্রশ্নটির মার্কডাউন (.md) ফাইল পাওয়া যায়নি।');
+      setDownloadNotice('এই প্রশ্নটির লিখিত ফাইল (.txt) পাওয়া যায়নি।');
     }
   };
 
-  const handleCopyMarkdown = async () => {
+  const handleCopyText = async () => {
     if (!mdText) return;
     try {
-      await navigator.clipboard.writeText(mdText);
+      await navigator.clipboard.writeText(markdownToPlainText(mdText));
       setMdCopied(true);
       window.setTimeout(() => setMdCopied(false), 1800);
     } catch {
@@ -428,30 +577,30 @@ export function PdfPreviewModal({
     >
       <div className="nav-fade-in flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden rounded-none border-0 border-[var(--border)] bg-[var(--surface)] shadow-2xl sm:h-[88vh] sm:rounded-xl sm:border">
         {/* Top Modal Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-2 py-2.5 sm:px-6 sm:py-3">
-          <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-0">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--canvas)] px-2 py-2 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-0">
             <button
               type="button"
               onClick={onClose}
               aria-label="বন্ধ করুন"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] hover:bg-[var(--surface-subtle)] active:scale-95 sm:hidden"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink)] hover:bg-[var(--surface-subtle)] active:scale-95 sm:hidden"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
+            <div className="min-w-0 py-0.5">
               <h2
                 id="pdf-preview-title"
-                className="truncate text-sm font-semibold text-[var(--ink)] sm:text-lg"
+                className="truncate text-[15px] font-bold text-[var(--ink)] sm:text-lg"
               >
                 {entry.bookName} — {entry.year}
               </h2>
-              <p className="truncate text-xs text-[var(--ink-muted)]">
+              <p className="truncate text-xs leading-relaxed text-[var(--ink-muted)]">
                 {entry.jamatName}
                 {entry.arabicName ? (
                   <>
                     {' '}
                     ·{' '}
-                    <span className="font-arabic text-sm" dir="rtl">
+                    <span className="font-arabic text-[14px] leading-[1.7] text-[var(--ink-secondary)]" dir="rtl">
                       {entry.arabicName}
                     </span>
                   </>
@@ -460,7 +609,7 @@ export function PdfPreviewModal({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {canOpenInMumtahin(entry.id) && (
               <MumtahinButton
                 variant="header"
@@ -471,13 +620,13 @@ export function PdfPreviewModal({
             )}
             <button
               type="button"
-              onClick={mode === 'markdown' ? handleDownloadMarkdown : handleDownloadPdf}
-              aria-label={mode === 'markdown' ? 'মার্কডাউন ডাউনলোড করুন' : 'PDF ডাউনলোড করুন'}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:px-3.5 sm:text-sm"
+              onClick={mode === 'markdown' ? handleDownloadText : handleDownloadPdf}
+              aria-label={mode === 'markdown' ? 'লিখিত প্রশ্ন (.txt) ডাউনলোড করুন' : 'PDF ডাউনলোড করুন'}
+              className="inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:h-9 sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">{mode === 'markdown' ? 'ডাউনলোড (.md)' : 'ডাউনলোড'}</span>
-              <span className="sm:hidden">{mode === 'markdown' ? '.md' : 'PDF'}</span>
+              <span className="hidden sm:inline">{mode === 'markdown' ? 'ডাউনলোড (.txt)' : 'ডাউনলোড'}</span>
+              <span className="sm:hidden">{mode === 'markdown' ? '.txt' : 'PDF'}</span>
             </button>
 
             <div ref={menuContainerRef} className="relative">
@@ -487,7 +636,7 @@ export function PdfPreviewModal({
                 aria-label="আরও বিকল্প"
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95 sm:h-9 sm:w-9"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -515,6 +664,25 @@ export function PdfPreviewModal({
                     <span>{isBookmarked ? 'বুকমার্ক থেকে সরান' : 'বুকমার্কে সংরক্ষণ করুন'}</span>
                   </button>
 
+                  {onToggleSelect && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        onToggleSelect(entry.id);
+                        setMenuOpen(false);
+                      }}
+                      className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
+                    >
+                      <Check
+                        className={`h-4 w-4 shrink-0 ${
+                          isSelected ? 'text-[var(--accent)]' : 'text-[var(--ink-secondary)]'
+                        }`}
+                      />
+                      <span>{isSelected ? 'ZIP তালিকা থেকে সরান' : 'ZIP তালিকায় যোগ করুন'}</span>
+                    </button>
+                  )}
+
                   {mode === 'pdf' ? (
                     <>
                       <button
@@ -522,12 +690,12 @@ export function PdfPreviewModal({
                         role="menuitem"
                         onClick={() => {
                           setMenuOpen(false);
-                          void handleDownloadMarkdown();
+                          void handleDownloadText();
                         }}
                         className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
                       >
                         <FileText className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
-                        <span>মার্কডাউন (.md) ডাউনলোড</span>
+                        <span>লিখিত প্রশ্ন (.txt) ডাউনলোড</span>
                       </button>
                       {status === 'ready' && (
                         <a
@@ -565,28 +733,28 @@ export function PdfPreviewModal({
               type="button"
               onClick={onClose}
               aria-label="বন্ধ করুন"
-              className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] sm:inline-flex"
+              className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] sm:inline-flex"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Mode Switcher + Contextual Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-subtle)]/70 px-3 py-1.5 text-xs text-[var(--ink-secondary)] sm:px-6">
+        {/* Mode Switcher + Clean Flat Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] sm:px-6">
           <div
             role="tablist"
             aria-label="প্রিভিউ ফরম্যাট"
-            className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="inline-flex rounded-lg bg-[var(--surface-subtle)] p-0.5"
           >
             <button
               type="button"
               role="tab"
               aria-selected={mode === 'pdf'}
               onClick={() => setMode('pdf')}
-              className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors sm:min-h-[30px] ${
                 mode === 'pdf'
-                  ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                  ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
@@ -597,34 +765,34 @@ export function PdfPreviewModal({
               role="tab"
               aria-selected={mode === 'markdown'}
               onClick={() => setMode('markdown')}
-              className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors sm:min-h-[30px] ${
                 mode === 'markdown'
-                  ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                  ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
-              <span>টেক্সট (.md)</span>
+              <span>লিখিত প্রশ্ন</span>
             </button>
           </div>
 
           {mode === 'pdf' && status === 'ready' && numPages > 0 && (
-            <div className="flex items-center gap-1.5">
-              <span className="hidden font-medium tabular-nums sm:inline">মোট {numPages} পৃষ্ঠা</span>
+            <div className="flex items-center gap-0.5">
+              <span className="mr-2 hidden font-medium tabular-nums sm:inline">মোট {numPages} পৃষ্ঠা</span>
               <button
                 type="button"
                 onClick={handleZoomOut}
                 disabled={zoom <= MIN_ZOOM}
                 aria-label="জুম কমান"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)] disabled:opacity-40"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:opacity-35 sm:h-8 sm:w-8"
               >
-                <ZoomOut className="h-3.5 w-3.5" />
+                <ZoomOut className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={handleZoomReset}
                 aria-label="জুম রিসেট"
-                className="inline-flex h-7 min-w-[3rem] cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 font-mono text-[11px] font-semibold text-[var(--ink)] tabular-nums"
+                className="inline-flex h-10 min-w-[3.25rem] cursor-pointer items-center justify-center rounded-lg px-1.5 font-mono text-[11px] font-semibold text-[var(--ink)] tabular-nums hover:bg-[var(--surface-subtle)] sm:h-8"
               >
                 {Math.round(zoom * 100)}%
               </button>
@@ -632,17 +800,17 @@ export function PdfPreviewModal({
                 type="button"
                 onClick={handleZoomIn}
                 disabled={zoom >= MAX_ZOOM}
-                aria-label="জুম বাড়ান"
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)] disabled:opacity-40"
+                aria-label="জুম বাড়ান"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:opacity-35 sm:h-8 sm:w-8"
               >
-                <ZoomIn className="h-3.5 w-3.5" />
+                <ZoomIn className="h-4 w-4" />
               </button>
               {zoom !== 1 && (
                 <button
                   type="button"
                   onClick={handleZoomReset}
                   aria-label="ফিট উইডথ"
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] sm:h-8 sm:w-8"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -653,13 +821,13 @@ export function PdfPreviewModal({
           {mode === 'markdown' && mdStatus === 'ready' && mdText && (
             <button
               type="button"
-              onClick={handleCopyMarkdown}
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              onClick={handleCopyText}
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:min-h-[32px]"
             >
               {mdCopied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="text-[var(--accent)]">কপি হয়েছে</span>
+                  <span className="text-[var(--accent)]">কপি হয়েছে</span>
                 </>
               ) : (
                 <>
@@ -680,7 +848,7 @@ export function PdfPreviewModal({
         {/* Scrollable Viewer Body */}
         <div
           ref={scrollContainerRef}
-          className="relative flex-1 overflow-auto bg-[var(--surface-subtle)]"
+          className="relative flex-1 overflow-auto bg-[var(--surface-subtle)] touch-pan-x touch-pan-y"
         >
           {mode === 'pdf' ? (
             <>
@@ -692,7 +860,11 @@ export function PdfPreviewModal({
               )}
 
               {status === 'ready' && pdfDoc && (
-                <div className="flex min-w-fit flex-col gap-3 px-2 py-3 sm:gap-4 sm:px-6 sm:py-5">
+                <div
+                  ref={pdfPagesWrapperRef}
+                  data-pinch-zoom-area="true"
+                  className="flex min-w-fit flex-col gap-3 px-2 py-3 sm:gap-4 sm:px-6 sm:py-5"
+                >
                   {pageNumbers.map((pageNumber) => (
                     <PdfPageCanvas
                       key={`${entry.id}-${pageNumber}`}
@@ -724,20 +896,21 @@ export function PdfPreviewModal({
 
               {status === 'missing' && (
                 <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                  <FileQuestion className="mb-4 h-12 w-12 text-[var(--ink-muted)]" />
-                  <h3 className="mb-2 text-lg font-semibold text-[var(--ink)]">
-                    এই PDF ফাইলটি এখনো আপলোড করা হয়নি
+                  <FileQuestion className="mb-3 h-10 w-10 text-[var(--ink-muted)]" />
+                  <h3 className="mb-1.5 text-base font-semibold text-[var(--ink)]">
+                    এই PDF ফাইলটি এখনো যুক্ত করা হয়নি
                   </h3>
-                  <p className="mb-5 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)]">
-                    আপনার ডাউনলোড করা প্রশ্ন ফোল্ডারটি রিপোজিটরির{' '}
-                    <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
-                      public/
-                    </code>{' '}
-                    ফোল্ডারের ভেতরে নিচের ঠিকানায় রাখলেই প্রিভিউ ও ডাউনলোড স্বয়ংক্রিয়ভাবে চালু হয়ে যাবে:
+                  <p className="max-w-sm text-sm leading-relaxed text-[var(--ink-muted)]">
+                    আপনি চাইলে উপরের ট্যাব থেকে এর লিখিত প্রশ্ন দেখে নিতে পারেন অথবা পরে আবার চেষ্টা করুন।
                   </p>
-                  <div className="max-w-full overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs text-[var(--ink)]">
-                    public/{entry.relativePath}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMode('markdown')}
+                    className="mt-5 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+                  >
+                    <FileText className="h-4 w-4" />
+                    <span>লিখিত প্রশ্ন দেখুন</span>
+                  </button>
                 </div>
               )}
             </>
@@ -746,7 +919,7 @@ export function PdfPreviewModal({
               {mdStatus === 'loading' && (
                 <div className="flex h-full flex-col items-center justify-center gap-2.5 px-4 text-sm text-[var(--ink-muted)]">
                   <Loader2 className="h-6 w-6 animate-spin text-[var(--accent)]" />
-                  <span>মার্কডাউন টেক্সট লোড হচ্ছে...</span>
+                  <span>লিখিত প্রশ্ন লোড হচ্ছে...</span>
                 </div>
               )}
 
@@ -765,8 +938,8 @@ export function PdfPreviewModal({
                   <FileQuestion className="h-10 w-10 text-[var(--ink-muted)]" />
                   <p className="max-w-sm text-sm text-[var(--ink-secondary)]">
                     {mdStatus === 'missing'
-                      ? 'এই প্রশ্নটির মার্কডাউন (.md) টেক্সট এখনো পাওয়া যায়নি।'
-                      : 'মার্কডাউন টেক্সট লোড করতে সমস্যা হয়েছে।'}
+                      ? 'এই প্রশ্নটির লিখিত সংস্করণ এখনো পাওয়া যায়নি।'
+                      : 'লিখিত প্রশ্ন লোড করতে সমস্যা হয়েছে।'}
                   </p>
                   <button
                     type="button"
@@ -781,32 +954,30 @@ export function PdfPreviewModal({
           )}
         </div>
 
-        {/* Footer Prev / Next Navigation */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2.5 text-xs text-[var(--ink-muted)] sm:px-6">
+        {/* Footer Prev / Next Navigation (promo-free for focused reading) */}
+        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] text-xs text-[var(--ink-muted)] sm:px-6 sm:py-2">
           <button
             type="button"
             disabled={!canPrev}
             onClick={() => onNavigate('prev')}
-            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2.5 font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg px-2.5 font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[38px]"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>আগের প্রশ্ন</span>
           </button>
           <span className="hidden truncate font-mono tabular-nums sm:inline">
-            {mode === 'markdown' ? mdFileName : entry.fileName}
+            {mode === 'markdown' ? txtFileName : entry.fileName}
           </span>
           <button
             type="button"
             disabled={!canNext}
             onClick={() => onNavigate('next')}
-            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2.5 font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg px-2.5 font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-[38px]"
           >
             <span>পরের প্রশ্ন</span>
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
-
-        <AppsPromoStrip onOpen={onOpenAppsModal} variant="compact" />
       </div>
     </div>
   );

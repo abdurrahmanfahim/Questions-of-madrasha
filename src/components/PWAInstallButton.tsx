@@ -42,9 +42,9 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
           type="button"
           onClick={() => (isInstallable ? void install() : setShowGuide(true))}
           aria-label="অ্যাপ ইনস্টল করুন"
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
+          className="inline-flex h-11 min-w-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)] active:scale-95 sm:h-9 sm:bg-[var(--accent)] sm:px-3 sm:text-[var(--accent-contrast)] sm:hover:bg-[var(--accent-hover)]"
         >
-          <Download className="h-3.5 w-3.5" />
+          <Download className="h-[18px] w-[18px] sm:h-3.5 sm:w-3.5" />
           <span className="hidden sm:inline">ইনস্টল</span>
         </button>
 
@@ -53,10 +53,10 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
     );
   }
 
-  // Card variant inside About tab
+  // Open hairline row inside About tab
   if (isInstalled) {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-sm text-[var(--accent)]">
+      <div className="flex items-center gap-2.5 border-t border-[var(--border)] py-5 text-sm text-[var(--accent)]">
         <CheckCircle2 className="h-4 w-4 shrink-0" />
         <span>অ্যাপটি আপনার ডিভাইসে ইনস্টল করা আছে।</span>
       </div>
@@ -65,11 +65,9 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
 
   return (
     <>
-      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] py-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-            <Smartphone className="h-5 w-5" />
-          </span>
+          <Smartphone className="h-5 w-5 shrink-0 text-[var(--accent)]" />
           <div>
             <h2 className="text-sm font-bold text-[var(--ink)]">অ্যাপ হিসেবে ইনস্টল করুন</h2>
             <p className="text-xs text-[var(--ink-muted)]">
@@ -80,10 +78,10 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
         <button
           type="button"
           onClick={() => (isInstallable ? void install() : setShowGuide(true))}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:h-9"
         >
           <Download className="h-3.5 w-3.5" />
-          <span>{isInstallable ? 'ইনস্টল করুন' : 'ইনস্টল করার নিয়ম'}</span>
+          <span>{isInstallable ? 'ইনস্টল করুন' : 'ইনস্টল করার নিয়ম'}</span>
         </button>
       </div>
 
@@ -150,13 +148,13 @@ export function InstallPromptBanner({ suppressed = false }: InstallPromptBannerP
     <div
       role="region"
       aria-label="অ্যাপ ইনস্টল প্রস্তাব"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-3"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom,0px))] z-30 flex justify-center px-3"
     >
-      <div className="sheet-slide-up pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/95 p-3 shadow-xl backdrop-blur-md">
+      <div className="sheet-slide-up pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)]/95 p-3 shadow-lg backdrop-blur-md">
         <img
           src="/pwa-192x192.png"
           alt=""
-          className="h-11 w-11 shrink-0 rounded-xl object-contain"
+          className="h-10 w-10 shrink-0 rounded-lg object-contain"
         />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold leading-tight text-[var(--ink)]">
@@ -171,16 +169,16 @@ export function InstallPromptBanner({ suppressed = false }: InstallPromptBannerP
         <button
           type="button"
           onClick={handlePrimaryAction}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
+          className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95"
         >
           <Download className="h-3.5 w-3.5" />
-          <span>{isInstallable ? 'ইনস্টল' : 'নিয়ম'}</span>
+          <span>{isInstallable ? 'ইনস্টল' : 'নিয়ম'}</span>
         </button>
         <button
           type="button"
           onClick={handleDismiss}
           aria-label="পরে দেখাবেন"
-          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
         >
           <X className="h-4 w-4" />
         </button>
@@ -202,13 +200,13 @@ function IOSInstallModal({ onClose, isIOS = true }: { onClose: () => void; isIOS
       header={
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 pb-3 pt-1 sm:px-6 sm:py-3.5">
           <h3 id="pwa-guide-title" className="text-base font-bold text-[var(--ink)]">
-            অ্যাপ ইনস্টল করার নিয়ম
+            অ্যাপ ইনস্টল করার নিয়ম
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="বন্ধ করুন"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] active:scale-95"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] active:scale-95"
           >
             <X className="h-4 w-4" />
           </button>

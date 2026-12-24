@@ -10,7 +10,6 @@ export interface PromotedApp {
   name: string;
   englishName: string;
   monogram: string;
-  type: string;
   shortFocus: string;
   tagline: string;
   priceLabel: string;
@@ -72,13 +71,12 @@ export const PROMOTED_APPS: PromotedApp[] = [
     name: 'মুমতাহিন',
     englishName: 'Mumtahin',
     monogram: 'মু',
-    type: 'ওয়েব অ্যাপ',
     shortFocus: 'প্রশ্নপত্র, রুটিন ও রেজাল্ট',
     tagline: 'মাদ্রাসা, স্কুল ও কোচিংয়ের জন্য প্রশ্নপত্র তৈরি, সাজানো ও ব্যবস্থাপনা।',
     priceLabel: 'লেখা/সেভ ফ্রি; এক্সপোর্টে ৩ দিনের ট্রায়াল ও লাইসেন্স',
-    accessNote: 'Play Store-এ নেই, ওয়েব লিংক থেকে ইনস্টলযোগ্য (PWA)',
-    url: 'https://mamtahin.wap.app',
-    domainLabel: 'mamtahin.wap.app',
+    accessNote: 'প্লে-স্টোরে নেই; ব্রাউজার থেকে ইনস্টল করা যায় (PWA)',
+    url: 'https://mumtahin.pages.dev',
+    domainLabel: 'mumtahin.pages.dev',
     logoPath: '/assets/aistudio/android-chrome-192x192_a8c08193.png',
     needsLightBackdrop: true,
     features: [
@@ -94,7 +92,6 @@ export const PROMOTED_APPS: PromotedApp[] = [
     name: 'খতিব',
     englishName: 'Khateeb',
     monogram: 'খ',
-    type: 'ওয়েব অ্যাপ',
     shortFocus: 'বয়ান লেখা, রেফারেন্স ও আর্কাইভ',
     tagline: 'কাগজের ঝামেলা ছাড়া বয়ান লেখা, সংরক্ষণ ও শেয়ার করার ফ্রি ওয়েব অ্যাপ।',
     priceLabel: 'ফ্রি',
@@ -116,7 +113,6 @@ export const PROMOTED_APPS: PromotedApp[] = [
     name: 'মুনশি',
     englishName: 'Munshee',
     monogram: 'ম',
-    type: 'ওয়েব অ্যাপ',
     shortFocus: 'একক শিক্ষকের ফল, হাজিরা ও ফি',
     tagline: 'একক শিক্ষকের জন্য একাডেমিক ও প্রশাসনিক হিসাব-নিকাশের সহজ সমাধান।',
     priceLabel: 'ফ্রি',
@@ -138,14 +134,13 @@ export const PROMOTED_APPS: PromotedApp[] = [
     name: 'Camelang',
     englishName: 'Camelang',
     monogram: 'C',
-    type: 'ওয়েব অ্যাপ',
     shortFocus: 'ছোটদের আরবি ভাষা শেখা',
     tagline: 'ডুওলিঙ্গো অ্যাপের মতো আনন্দময় অনুশীলনে ছোটদের আরবি শেখার ওয়েব অ্যাপ।',
-    priceLabel: 'ওয়েব অ্যাপ',
+    priceLabel: 'বিস্তারিত সাইটে',
     accessNote: 'ব্রাউজারে সরাসরি ব্যবহারযোগ্য',
     url: 'https://camelang.pages.dev',
     domainLabel: 'camelang.pages.dev',
-    logoPath: '/assets/aistudio/image_c1c8e455-b523-47dd-a91f-03017f27aa2b_1168630c.png',
+    logoPath: '/assets/camelang-icon.png',
     needsLightBackdrop: true,
     features: [
       'ছোট ছোট ইন্টারেক্টিভ পাঠের মাধ্যমে ধাপে ধাপে আরবি শিক্ষা',
@@ -155,13 +150,6 @@ export const PROMOTED_APPS: PromotedApp[] = [
     contactPhone: DEVELOPER_PROFILE.licensePhone,
   },
 ];
-
-export const PROMO_STRIP_COPY = {
-  label: 'শিক্ষামূলক ওয়েব অ্যাপ',
-  headline: 'মুমতাহিন · খতিব · মুনশি · Camelang',
-  shortHint: 'প্রশ্নপত্র তৈরি, বয়ান, মাদ্রাসার হিসাব ও আরবি শেখা',
-  cta: 'বিস্তারিত',
-};
 
 /**
  * প্রশ্নপত্র জমা দেওয়ার ফর্ম ও Google Apps Script সেটিংস।
@@ -184,7 +172,7 @@ export const UPLOAD_CONFIG = {
 };
 
 export const CONTRIBUTE_BANNER_COPY = {
-  title: 'আপনার কাছে পুরোনো প্রশ্নপত্র আছে?',
+  title: 'পুরোনো প্রশ্নপত্র আছে?',
   subtitle: 'PDF বা স্পষ্ট ছবি জমা দিয়ে সবার উপকারে অংশ নিন',
   cta: 'প্রশ্ন জমা দিন',
 };

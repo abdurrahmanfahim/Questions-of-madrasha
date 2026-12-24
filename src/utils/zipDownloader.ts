@@ -133,7 +133,7 @@ export async function downloadEntriesAsZip(
       processed,
       added: 0,
       missing,
-      currentName: 'কোনো PDF ফাইল এখনো public ফোল্ডারে পাওয়া যায়নি।',
+      currentName: 'কোনো PDF ফাইল এখনো যুক্ত করা হয়নি।',
       percent: 100,
     });
     return { added: 0, missing, cancelled: false };

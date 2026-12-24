@@ -221,7 +221,7 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
 
     if (!isEndpointConfigured) {
       setErrorMsg(
-        'Google Drive আপলোড লিংক এখনো যুক্ত করা হয়নি। প্রজেক্টের DRIVE_UPLOAD_SETUP.md নির্দেশিকা দেখে VITE_QUESTION_UPLOAD_URL সেট করলেই সরাসরি আপলোড চালু হবে।'
+        'সরাসরি আপলোড সুবিধাটি বর্তমানে প্রস্তুত হচ্ছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন অথবা পরিচিতি পাতা থেকে যোগাযোগ করুন।'
       );
       return;
     }
@@ -304,7 +304,7 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
             disabled={submitting}
             onClick={onClose}
             aria-label="বন্ধ করুন"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] active:scale-95 disabled:opacity-40"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95 disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -349,14 +349,10 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {!isEndpointConfigured && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--bronze)]/35 bg-[var(--surface-subtle)] px-3.5 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <div className="flex items-start gap-2.5 border-b border-[var(--border)] pb-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
                   <span>
-                    ফর্মটি প্রস্তুত আছে। Google Drive-এ সরাসরি সেভ চালু করতে প্রজেক্টের{' '}
-                    <code className="rounded bg-[var(--canvas)] px-1 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-                      DRIVE_UPLOAD_SETUP.md
-                    </code>{' '}
-                    অনুসরণ করে Web App লিংকটি যুক্ত করুন।
+                    সরাসরি আপলোড সুবিধাটি বর্তমানে প্রস্তুত হচ্ছে। চালু হলে এখান থেকেই PDF বা স্পষ্ট ছবি জমা দেওয়া যাবে।
                   </span>
                 </div>
               )}

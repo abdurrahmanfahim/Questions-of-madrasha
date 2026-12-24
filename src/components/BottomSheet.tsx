@@ -246,7 +246,7 @@ export function BottomSheet({
     if (isDraggingRef.current) endDrag();
   };
 
-  if (!rendered) return null;
+  if (!isOpen && !rendered) return null;
 
   return (
     <div

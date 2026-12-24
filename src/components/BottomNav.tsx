@@ -18,10 +18,9 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
   return (
     <nav
       aria-label="প্রধান অ্যাপ নেভিগেশন"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--canvas)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md"
     >
-      <div className="mx-auto grid h-16 max-w-xl grid-cols-4 items-center px-1.5">
+      <div className="mx-auto grid h-14 max-w-xl grid-cols-4 items-stretch px-1">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -30,22 +29,22 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
               type="button"
               onClick={() => onSelectTab(id)}
               aria-current={active ? 'page' : undefined}
-              className="group flex h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl transition-transform active:scale-95"
+              className={`relative flex min-h-[44px] min-w-0 cursor-pointer flex-col items-center justify-center gap-1 transition-colors active:scale-95 ${
+                active
+                  ? 'text-[var(--accent)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
             >
               <span
-                className={`inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${
-                  active
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'bg-transparent text-[var(--ink-muted)] group-hover:bg-[var(--surface-subtle)]/70 group-hover:text-[var(--ink)]'
+                aria-hidden="true"
+                className={`absolute inset-x-5 top-0 h-[2px] rounded-b-full transition-opacity duration-150 ${
+                  active ? 'bg-[var(--accent)] opacity-100' : 'opacity-0'
                 }`}
-              >
-                <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.4 : 1.9} />
-              </span>
+              />
+              <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.3 : 1.75} />
               <span
-                className={`whitespace-nowrap text-[11px] leading-none transition-colors ${
-                  active
-                    ? 'font-bold text-[var(--accent)]'
-                    : 'font-medium text-[var(--ink-muted)] group-hover:text-[var(--ink)]'
+                className={`whitespace-nowrap text-[11px] leading-none ${
+                  active ? 'font-bold' : 'font-medium'
                 }`}
               >
                 {label}

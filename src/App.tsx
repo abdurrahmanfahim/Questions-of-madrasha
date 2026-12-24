@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
   Bookmark,
@@ -12,8 +12,6 @@ import {
   BookOpen,
   ChevronRight,
   WifiOff,
-  MoreVertical,
-  Loader2,
 } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import {
@@ -23,9 +21,9 @@ import {
   ALL_YEARS,
   type QuestionEntry,
 } from './data/catalog';
+import type { PromotedApp } from './data/siteConfig';
 import {
   downloadEntriesAsZip,
-  downloadSinglePdf,
   type ZipProgressState,
 } from './utils/zipDownloader';
 import { Header } from './components/Header';
@@ -35,19 +33,19 @@ import { DownloadsView } from './components/DownloadsView';
 import { AboutView } from './components/AboutView';
 import { PdfPreviewModal, type PreviewMode } from './components/PdfPreviewModal';
 import { ZipProgressModal } from './components/ZipProgressModal';
-import { AppsPromoStrip } from './components/AppsPromoStrip';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
 import { InstallPromptBanner } from './components/PWAInstallButton';
 import { SubmitQuestionModal } from './components/SubmitQuestionModal';
 import { BottomSheet } from './components/BottomSheet';
-import { MumtahinButton } from './components/MumtahinButton';
-import { QuestionActionSheet } from './components/QuestionActionSheet';
 import {
-  canOpenInMumtahin,
+  AppBannerCarousel,
+  chunkItems,
+  shouldShowBannerAfterChunk,
+} from './components/AppBannerCarousel';
+import {
   getMumtahinJsonPath,
   openInMumtahin,
 } from './utils/mumtahinHandoff';
-import { downloadEntryMarkdown } from './utils/markdownDownloader';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -147,13 +145,11 @@ export default function App() {
   // Selection, preview, modals & feedback
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectionMode, setSelectionMode] = useState<boolean>(false);
-  const [actionSheetEntry, setActionSheetEntry] = useState<QuestionEntry | null>(null);
   const [previewEntryId, setPreviewEntryId] = useState<string | null>(null);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('pdf');
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
+  const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
-  const [downloadingEntryId, setDownloadingEntryId] = useState<string | null>(null);
-  const [downloadingMdEntryId, setDownloadingMdEntryId] = useState<string | null>(null);
   const [openingMumtahinEntryId, setOpeningMumtahinEntryId] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
@@ -752,10 +748,14 @@ export default function App() {
     popOrReplaceClose({ previewEntryId: null }, canPop);
   };
 
-  const handleOpenAppsModal = () => {
-    if (appsModalOpen) return;
-    pushNavState({ appsOpen: true });
-  };
+  const handleOpenAppBanner = useCallback(
+    (appId: PromotedApp['id']) => {
+      setAppsInitialAppId(appId);
+      if (appsModalOpen) return;
+      pushNavState({ appsOpen: true });
+    },
+    [appsModalOpen, pushNavState]
+  );
 
   const handleCloseAppsModal = () => {
     const canPop = appsModalOpen && !submitModalOpen;
@@ -827,31 +827,6 @@ export default function App() {
       return true;
     });
   }, []);
-
-  const handleSingleDownload = async (entry: QuestionEntry) => {
-    setDownloadingEntryId(entry.id);
-    const result = await downloadSinglePdf(entry);
-    setDownloadingEntryId(null);
-    if (result === 'missing') {
-      showToast(
-        `"${entry.fileName}" এখনো public ফোল্ডারে আপলোড করা হয়নি। প্রিভিউতে ফোল্ডার ঠিকানা দেখুন।`,
-        'warning'
-      );
-    } else {
-      showToast(`"${entry.fileName}" ডাউনলোড শুরু হয়েছে।`, 'info');
-    }
-  };
-
-  const handleSingleMdDownload = async (entry: QuestionEntry) => {
-    setDownloadingMdEntryId(entry.id);
-    const result = await downloadEntryMarkdown(entry);
-    setDownloadingMdEntryId(null);
-    if (result === 'missing') {
-      showToast('এই প্রশ্নটির মার্কডাউন (.md) ফাইল পাওয়া যায়নি।', 'warning');
-    } else {
-      showToast(`"${entry.bookName} - ${entry.year}.md" ডাউনলোড শুরু হয়েছে।`, 'info');
-    }
-  };
 
   const handleOpenInMumtahin = useCallback(
     async (entryId: string) => {
@@ -1081,10 +1056,10 @@ export default function App() {
                 key={year}
                 type="button"
                 onClick={() => toggleYear(year)}
-                className={`h-8 cursor-pointer rounded-md border font-mono text-xs tabular-nums transition-colors ${
+                className={`min-h-[40px] cursor-pointer rounded-md border font-mono text-xs tabular-nums transition-colors sm:min-h-[34px] ${
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent)] font-semibold text-[var(--accent-contrast)]'
-                    : 'border-[var(--border)] bg-[var(--canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                 }`}
               >
                 {year}
@@ -1144,12 +1119,12 @@ export default function App() {
         onLogoClick={handleLogoClick}
       />
 
-      <main className={selectedIds.size > 0 ? 'pb-40' : 'pb-28'}>
+      <main className={selectedIds.size > 0 ? 'pb-36' : 'pb-24'}>
         <div key={viewKey} className={navAnimClass}>
         {isSearching ? (
           /* Global Search Results View */
-          <section aria-labelledby="search-results-heading" className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <section aria-labelledby="search-results-heading" className="mx-auto max-w-4xl px-4 py-5 sm:px-6">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-strong)] pb-3">
               <div>
                 <h1 id="search-results-heading" className="text-lg font-bold text-[var(--ink)] sm:text-xl">
                   “{searchQuery.trim()}” এর ফলাফল
@@ -1164,13 +1139,13 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleToggleSelectionMode}
-                      className={`inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[40px] cursor-pointer items-center whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors ${
                         isSelecting
-                          ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
                       }`}
                     >
-                      {isSelecting ? 'সম্পন্ন' : 'নির্বাচন'}
+                      {isSelecting ? 'সম্পন্ন' : 'সিলেক্ট করে ডাউনলোড'}
                     </button>
                     <button
                       type="button"
@@ -1181,7 +1156,7 @@ export default function App() {
                           `অনুসন্ধানের ${searchResults.length}টি প্রশ্ন (ZIP)`
                         )
                       }
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>সব ZIP</span>
@@ -1191,7 +1166,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCloseSearch}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
                 >
                   <X className="h-3.5 w-3.5" />
                   <span>ফিরুন</span>
@@ -1200,131 +1175,117 @@ export default function App() {
             </div>
 
             {searchResults.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-14 text-center">
-                <BookOpen className="mb-3 h-9 w-9 text-[var(--ink-muted)]" />
+              <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+                <BookOpen className="mb-3 h-8 w-8 text-[var(--ink-muted)]" />
                 <h2 className="text-base font-semibold text-[var(--ink)]">
-                  কোনো প্রশ্ন পাওয়া যায়নি
+                  কোনো প্রশ্ন পাওয়া যায়নি
                 </h2>
                 <p className="mt-1 text-sm text-[var(--ink-muted)]">
                   অন্য কিতাবের নাম, জামাত বা সাল লিখে চেষ্টা করুন।
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                {searchResults.map((entry) => {
-                  const selected = selectedIds.has(entry.id);
-                  const bookmarked = bookmarks.has(entry.id);
-                  const busy = downloadingEntryId === entry.id;
-                  return (
-                    <li
-                      key={entry.id}
-                      className={`flex items-center justify-between gap-3 px-4 py-3 transition-colors sm:px-5 ${
-                        selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--canvas)]/60'
-                      }`}
-                    >
-                      {isSelecting ? (
-                        <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
-                          <input
-                            type="checkbox"
-                            checked={selected}
-                            onChange={() => toggleSelectEntry(entry.id)}
-                            className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
-                          />
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-x-2">
-                              <span className="truncate text-sm font-semibold text-[var(--ink)] sm:text-base">
-                                {entry.bookName}
-                              </span>
-                              <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                                {entry.year}
-                              </span>
-                              {bookmarked && (
-                                <Bookmark
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
-                                  fill="currentColor"
-                                  aria-label="বুকমার্ক করা"
-                                />
-                              )}
-                            </div>
-                            <p className="truncate text-xs text-[var(--ink-muted)]">
-                              {entry.jamatName}
-                            </p>
-                          </div>
-                        </label>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleOpenPreview(entry.id, 'pdf')}
-                          className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-x-2">
-                              <span className="truncate text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] sm:text-base">
-                                {entry.bookName}
-                              </span>
-                              <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                                {entry.year}
-                              </span>
-                              {bookmarked && (
-                                <Bookmark
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
-                                  fill="currentColor"
-                                  aria-label="বুকমার্ক করা"
-                                />
-                              )}
-                            </div>
-                            <p className="truncate text-xs text-[var(--ink-muted)]">
-                              {entry.jamatName}
-                              {entry.arabicName ? (
-                                <>
-                                  {' '}
-                                  ·{' '}
-                                  <span className="font-arabic text-sm" dir="rtl">
-                                    {entry.arabicName}
-                                  </span>
-                                </>
-                              ) : null}
-                            </p>
-                          </div>
-                        </button>
-                      )}
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        {canOpenInMumtahin(entry.id) && (
-                          <MumtahinButton
-                            variant="icon"
-                            sizeClass="h-9 w-9"
-                            busy={openingMumtahinEntryId === entry.id}
-                            onClick={() => handleOpenInMumtahin(entry.id)}
-                            ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
-                          />
-                        )}
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => handleSingleDownload(entry)}
-                          aria-label={`${entry.bookName} ${entry.year} PDF ডাউনলোড`}
-                          className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-[var(--accent-soft)] px-2.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] disabled:opacity-50"
-                        >
-                          {busy ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Download className="h-3.5 w-3.5" />
-                          )}
-                          <span className="hidden sm:inline">{busy ? 'লোড...' : 'PDF'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActionSheetEntry(entry)}
-                          aria-label={`${entry.bookName} ${entry.year} আরও বিকল্প`}
-                          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
-                        >
-                          <MoreVertical className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="space-y-4">
+                {chunkItems(searchResults, 8).map((chunk, chunkIndex) => (
+                  <Fragment key={`search-chunk-${chunkIndex}`}>
+                    <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+                      {chunk.map((entry) => {
+                        const selected = selectedIds.has(entry.id);
+                        const bookmarked = bookmarks.has(entry.id);
+                        return (
+                          <li
+                            key={entry.id}
+                            className={`transition-colors ${
+                              selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--surface-subtle)]/45'
+                            }`}
+                          >
+                            {isSelecting ? (
+                              <label className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 py-2.5 sm:px-2">
+                                <span className="flex min-w-0 items-center gap-3">
+                                  <input
+                                    type="checkbox"
+                                    checked={selected}
+                                    onChange={() => toggleSelectEntry(entry.id)}
+                                    className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
+                                  />
+                                  <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-x-2">
+                                      <span className="truncate text-sm font-semibold text-[var(--ink)] sm:text-base">
+                                        {entry.bookName}
+                                      </span>
+                                      <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+                                        {entry.year}
+                                      </span>
+                                      {bookmarked && (
+                                        <Bookmark
+                                          className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
+                                          fill="currentColor"
+                                          aria-label="বুকমার্ক করা"
+                                        />
+                                      )}
+                                    </div>
+                                    <p className="truncate text-xs text-[var(--ink-muted)]">
+                                      {entry.jamatName}
+                                    </p>
+                                  </div>
+                                </span>
+                                <span className="shrink-0 text-xs text-[var(--ink-muted)]">
+                                  {selected ? 'বাছাইকৃত' : 'বাছাই'}
+                                </span>
+                              </label>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenPreview(entry.id, 'pdf')}
+                                className="group flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 py-2.5 text-left sm:px-2"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-x-2">
+                                    <span className="text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] sm:text-base">
+                                      {entry.bookName}
+                                    </span>
+                                    <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+                                      {entry.year}
+                                    </span>
+                                    {bookmarked && (
+                                      <Bookmark
+                                        className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
+                                        fill="currentColor"
+                                        aria-label="বুকমার্ক করা"
+                                      />
+                                    )}
+                                  </div>
+                                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                                    {entry.jamatName}
+                                    {entry.arabicName ? (
+                                      <>
+                                        {' '}
+                                        ·{' '}
+                                        <span className="font-arabic text-[14px] leading-[1.7] text-[var(--ink-secondary)]" dir="rtl">
+                                          {entry.arabicName}
+                                        </span>
+                                      </>
+                                    ) : null}
+                                  </p>
+                                </div>
+                                <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                              </button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {shouldShowBannerAfterChunk(chunkIndex, chunk.length, searchResults.length, 8) && (
+                      <AppBannerCarousel
+                        slotIndex={chunkIndex}
+                        onSelectApp={handleOpenAppBanner}
+                        className="py-1"
+                      />
+                    )}
+                  </Fragment>
+                ))}
+              </div>
             )}
           </section>
         ) : activeTab === 'home' ? (
@@ -1335,20 +1296,14 @@ export default function App() {
             onSelectJamat={handleOpenJamat}
             onSelectBook={handleOpenBook}
             bookmarks={bookmarks}
-            onToggleBookmark={toggleBookmark}
             selectedIds={selectedIds}
             selectionMode={isSelecting}
             onToggleSelectionMode={handleToggleSelectionMode}
             onToggleSelectEntry={toggleSelectEntry}
             onToggleSelectGroup={toggleSelectGroup}
             onPreviewEntry={handleOpenPreview}
-            onSingleDownload={handleSingleDownload}
-            downloadingEntryId={downloadingEntryId}
-            onOpenActionSheet={setActionSheetEntry}
-            onOpenInMumtahin={handleOpenInMumtahin}
-            openingMumtahinEntryId={openingMumtahinEntryId}
-            onOpenAppsModal={handleOpenAppsModal}
             onOpenSubmitModal={handleOpenSubmitModal}
+            onOpenAppBanner={handleOpenAppBanner}
             onNotify={showToast}
           />
         ) : activeTab === 'downloads' ? (
@@ -1357,40 +1312,35 @@ export default function App() {
             bookmarks={bookmarks}
             onZipDownload={startZipDownload}
             onGoToAllQuestions={() => handleSelectTab('all')}
-            onOpenAppsModal={handleOpenAppsModal}
+            onOpenAppBanner={handleOpenAppBanner}
             onOpenSubmitModal={handleOpenSubmitModal}
             onNotify={showToast}
           />
         ) : activeTab === 'about' ? (
           /* Dedicated About Tab */
           <AboutView
-            onOpenAppsModal={handleOpenAppsModal}
+            onOpenAppBanner={handleOpenAppBanner}
             onOpenSubmitModal={handleOpenSubmitModal}
           />
         ) : (
-          /* Enhanced "All Questions" Library Tab */
-          <section aria-labelledby="all-questions-heading" className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
-            <div className="mb-4 flex items-baseline justify-between gap-3">
-              <h1 id="all-questions-heading" className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
-                সব প্রশ্ন
-              </h1>
-              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
-                {filteredEntries.length}টি প্রশ্ন · {groupedByBook.length}টি কিতাব
-              </span>
-            </div>
+          /* Enhanced "All Questions" Library Tab — Open editorial hairline layout */
+          <section aria-labelledby="all-questions-heading" className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-5">
+            <h1 id="all-questions-heading" className="sr-only">
+              সব প্রশ্ন — {filteredEntries.length}টি প্রশ্ন, {groupedByBook.length}টি কিতাব
+            </h1>
 
             {/* Clean horizontal Jamat tabs */}
             <div
               role="tablist"
-              aria-label="জামাত অনুযায়ী ফিল্টার"
-              className="-mx-4 mb-5 flex items-center gap-1 overflow-x-auto border-b border-[var(--border)] px-4 sm:mx-0 sm:px-0"
+              aria-label="জামাত অনুযায়ী ফিল্টার"
+              className="-mx-4 mb-4 flex items-center gap-1 overflow-x-auto border-b border-[var(--border)] px-4 sm:mx-0 sm:mb-5 sm:px-0"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedJamat === 'all'}
                 onClick={() => setSelectedJamat('all')}
-                className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors ${
+                className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 text-sm transition-colors ${
                   selectedJamat === 'all'
                     ? 'border-[var(--accent)] font-semibold text-[var(--accent)]'
                     : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
@@ -1407,7 +1357,7 @@ export default function App() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedJamat(jamat.slug)}
-                    className={`shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors ${
+                    className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 text-sm transition-colors ${
                       active
                         ? 'border-[var(--accent)] font-semibold text-[var(--accent)]'
                         : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
@@ -1423,7 +1373,7 @@ export default function App() {
             </div>
 
             {activeJamatMeta?.note && (
-              <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--ink-secondary)]">
+              <div className="mb-4 flex items-start gap-2.5 border-b border-[var(--border)] pb-3 text-sm text-[var(--ink-secondary)]">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
                 <span>
                   <strong className="font-semibold text-[var(--ink)]">{activeJamatMeta.name}:</strong>{' '}
@@ -1432,23 +1382,23 @@ export default function App() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[232px_1fr]">
-              {/* Desktop Filter Rail */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[224px_1fr]">
+              {/* Desktop Open Filter Rail */}
               <aside
                 aria-label="ফিল্টার"
-                className="hidden self-start rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 lg:sticky lg:top-[72px] lg:block"
+                className="hidden self-start border-r border-[var(--border)] pr-6 lg:sticky lg:top-[72px] lg:block"
               >
                 {renderFilterControls()}
               </aside>
 
               {/* Right Workspace */}
               <div className="min-w-0">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border)] pb-3">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleOpenMobileFilter}
-                      className="inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 text-xs font-semibold text-[var(--ink)] active:scale-95 lg:hidden"
+                      className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] active:scale-95 lg:hidden"
                     >
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                       <span>ফিল্টার</span>
@@ -1457,26 +1407,29 @@ export default function App() {
                       aria-label="সাজানোর ক্রম"
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as SortOption)}
-                      className="h-9 cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-2.5 text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                      className="min-h-[44px] cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--accent)] sm:min-h-[38px]"
                     >
                       <option value="year-desc">সর্বশেষ সাল প্রথম</option>
                       <option value="year-asc">পুরোনো সাল প্রথম</option>
-                      <option value="book-asc">কিতাব অনুযায়ী</option>
+                      <option value="book-asc">কিতাব অনুযায়ী</option>
                     </select>
+                    <span className="hidden font-mono text-xs text-[var(--ink-muted)] tabular-nums sm:inline">
+                      {filteredEntries.length}টি প্রশ্ন
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <div
                       role="group"
                       aria-label="ভিউ মোড"
-                      className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--canvas)] p-0.5"
+                      className="inline-flex rounded-lg bg-[var(--surface-subtle)] p-0.5"
                     >
                       <button
                         type="button"
                         onClick={() => setViewMode('cards')}
                         aria-label="কিতাব কার্ড ভিউ"
                         aria-pressed={viewMode === 'cards'}
-                        className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors ${
+                        className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-medium transition-colors sm:min-h-[34px] ${
                           viewMode === 'cards'
                             ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -1490,7 +1443,7 @@ export default function App() {
                         onClick={() => setViewMode('list')}
                         aria-label="তালিকা ভিউ"
                         aria-pressed={viewMode === 'list'}
-                        className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors ${
+                        className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-medium transition-colors sm:min-h-[34px] ${
                           viewMode === 'list'
                             ? 'bg-[var(--surface)] text-[var(--ink)] shadow-sm'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -1506,13 +1459,13 @@ export default function App() {
                         <button
                           type="button"
                           onClick={handleToggleSelectionMode}
-                          className={`inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                          className={`inline-flex min-h-[40px] cursor-pointer items-center whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition-colors sm:min-h-[36px] ${
                             isSelecting
-                              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                              : 'border-[var(--border)] bg-[var(--canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                              : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]'
                           }`}
                         >
-                          {isSelecting ? 'সম্পন্ন' : 'নির্বাচন'}
+                          {isSelecting ? 'সম্পন্ন' : 'সিলেক্ট করে ডাউনলোড'}
                         </button>
                         <button
                           type="button"
@@ -1523,10 +1476,11 @@ export default function App() {
                               `বর্তমান তালিকার ${filteredEntries.length}টি প্রশ্ন (ZIP)`
                             )
                           }
-                          className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)]"
+                          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] sm:min-h-[36px]"
                         >
                           <Download className="h-3.5 w-3.5" />
-                          <span>তালিকা ZIP</span>
+                          <span className="hidden sm:inline">তালিকা ZIP</span>
+                          <span className="sm:hidden">ZIP</span>
                         </button>
                       </>
                     )}
@@ -1534,27 +1488,27 @@ export default function App() {
                 </div>
 
                 {filteredEntries.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-14 text-center">
-                    <BookOpen className="mb-3 h-10 w-10 text-[var(--ink-muted)]" />
+                  <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+                    <BookOpen className="mb-3 h-8 w-8 text-[var(--ink-muted)]" />
                     <h2 className="text-base font-semibold text-[var(--ink)]">
                       {activeJamatMeta?.entryCount === 0
                         ? `${activeJamatMeta.name}-এ আলাদা প্রশ্নপত্র নেই`
                         : showBookmarksOnly && bookmarks.size === 0
-                          ? 'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি'
-                          : 'এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি'}
+                          ? 'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি'
+                          : 'এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি'}
                     </h2>
                     <p className="mt-1 max-w-md text-sm text-[var(--ink-muted)]">
                       {activeJamatMeta?.note
                         ? activeJamatMeta.note
                         : showBookmarksOnly && bookmarks.size === 0
-                          ? 'যেকোনো প্রশ্নের আরও বিকল্প (⋯) থেকে বুকমার্কে সংরক্ষণ করুন।'
+                          ? 'যেকোনো প্রশ্ন খুলে উপরের মেনু থেকে বুকমার্কে সংরক্ষণ করুন।'
                           : 'ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।'}
                     </p>
                     {activeJamatMeta?.slug === 'daura' ? (
                       <button
                         type="button"
                         onClick={() => setSelectedJamat('hiea')}
-                        className="mt-4 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+                        className="mt-5 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
                       >
                         <span>হাইআতুল উলয়া দেখুন</span>
                         <ChevronRight className="h-4 w-4" />
@@ -1564,7 +1518,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={resetAllFilters}
-                          className="mt-4 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--canvas)] px-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="mt-5 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           <RotateCcw className="h-4 w-4" />
                           <span>ফিল্টার মুছুন</span>
@@ -1573,287 +1527,259 @@ export default function App() {
                     )}
                   </div>
                 ) : viewMode === 'cards' ? (
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    {groupedByBook.map((group) => {
-                      const groupAllSelected = group.entries.every((e) => selectedIds.has(e.id));
-                      return (
-                        <article
-                          key={group.bookId}
-                          className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
-                        >
-                          <div className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3.5">
-                            <div className="min-w-0">
-                              <p className="text-xs text-[var(--ink-muted)]">
-                                {group.jamatName} ·{' '}
-                                <span className="font-mono tabular-nums">{group.entries.length}টি</span>
-                              </p>
-                              <h2 className="mt-0.5 text-base font-bold text-[var(--ink)]">
-                                {group.bookName}
-                              </h2>
-                              {group.arabicName && (
-                                <p
-                                  className="font-arabic mt-0.5 text-base text-[var(--accent)]"
-                                  dir="rtl"
-                                  style={{ textAlign: 'left' }}
-                                >
-                                  {group.arabicName}
-                                </p>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                startZipDownload(
-                                  group.entries,
-                                  `${group.bookName}-${group.jamatName}.zip`,
-                                  `${group.bookName} — সব প্রশ্ন (ZIP)`
-                                )
-                              }
-                              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                            >
-                              <Download className="h-3.5 w-3.5" />
-                              <span>ZIP</span>
-                            </button>
-                          </div>
-
-                          {isSelecting && (
-                            <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-subtle)]/60 px-4 py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                              <button
-                                type="button"
-                                onClick={() => toggleSelectGroup(group.entries)}
-                                className="inline-flex cursor-pointer items-center gap-2 hover:text-[var(--ink)]"
-                              >
-                                <span
-                                  className={`inline-flex h-3.5 w-3.5 items-center justify-center rounded border ${
-                                    groupAllSelected
-                                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
-                                      : 'border-[var(--border-strong)] bg-[var(--surface)]'
-                                  }`}
-                                >
-                                  {groupAllSelected && <Check className="h-2.5 w-2.5" />}
-                                </span>
-                                <span>{groupAllSelected ? 'সব বাতিল' : 'সব নির্বাচন'}</span>
-                              </button>
-                            </div>
-                          )}
-
-                          <ul className="divide-y divide-[var(--border)]">
-                            {group.entries.map((entry) => {
-                              const selected = selectedIds.has(entry.id);
-                              const bookmarked = bookmarks.has(entry.id);
-                              const busy = downloadingEntryId === entry.id;
-                              return (
-                                <li
-                                  key={entry.id}
-                                  className={`flex min-h-[48px] items-center justify-between gap-2 px-4 py-1.5 transition-colors ${
-                                    selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--canvas)]/70'
-                                  }`}
-                                >
-                                  {isSelecting ? (
-                                    <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 py-1">
-                                      <input
-                                        type="checkbox"
-                                        checked={selected}
-                                        onChange={() => toggleSelectEntry(entry.id)}
-                                        className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
-                                      />
-                                      <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums">
-                                        {entry.year}
-                                      </span>
-                                      {bookmarked && (
-                                        <Bookmark
-                                          className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
-                                          fill="currentColor"
-                                          aria-label="বুকমার্ক করা"
-                                        />
-                                      )}
-                                    </label>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => handleOpenPreview(entry.id, 'pdf')}
-                                      className="group flex min-w-0 flex-1 cursor-pointer items-center gap-2 py-1 text-left"
-                                    >
-                                      <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
-                                        {entry.year}
-                                      </span>
-                                      {bookmarked && (
-                                        <Bookmark
-                                          className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
-                                          fill="currentColor"
-                                          aria-label="বুকমার্ক করা"
-                                        />
-                                      )}
-                                    </button>
-                                  )}
-
-                                  <div className="flex shrink-0 items-center gap-1">
-                                    {canOpenInMumtahin(entry.id) && (
-                                      <MumtahinButton
-                                        variant="icon"
-                                        sizeClass="h-8 w-8"
-                                        busy={openingMumtahinEntryId === entry.id}
-                                        onClick={() => handleOpenInMumtahin(entry.id)}
-                                        ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
-                                      />
-                                    )}
-                                    <button
-                                      type="button"
-                                      disabled={busy}
-                                      onClick={() => handleSingleDownload(entry)}
-                                      aria-label={`${entry.bookName} ${entry.year} PDF ডাউনলোড`}
-                                      className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-2 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-50"
-                                    >
-                                      {busy ? (
-                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                      ) : (
-                                        <Download className="h-3.5 w-3.5" />
-                                      )}
-                                      <span className="hidden sm:inline">{busy ? '...' : 'PDF'}</span>
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => setActionSheetEntry(entry)}
-                                      aria-label={`${entry.bookName} ${entry.year} আরও বিকল্প`}
-                                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
-                                    >
-                                      <MoreVertical className="h-4 w-4" />
-                                    </button>
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </article>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-                    <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-muted)]">
-                        <tr>
-                          {isSelecting && (
-                            <th className="w-10 px-4 py-3">
-                              <input
-                                type="checkbox"
-                                checked={allFilteredSelected}
-                                onChange={toggleSelectAllFiltered}
-                                aria-label="সব প্রশ্ন নির্বাচন করুন"
-                                className="h-4 w-4 cursor-pointer accent-[var(--accent)]"
-                              />
-                            </th>
-                          )}
-                          <th className="px-4 py-3">কিতাব ও জামাত</th>
-                          <th className="px-3 py-3">সাল</th>
-                          <th className="px-4 py-3 text-right">বিকল্প</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[var(--border)]">
-                        {filteredEntries.map((entry) => {
-                          const selected = selectedIds.has(entry.id);
-                          const bookmarked = bookmarks.has(entry.id);
-                          const busy = downloadingEntryId === entry.id;
-                          return (
-                            <tr
-                              key={entry.id}
-                              className={
-                                selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--canvas)]/70'
-                              }
-                            >
-                              {isSelecting && (
-                                <td className="px-4 py-3">
-                                  <input
-                                    type="checkbox"
-                                    checked={selected}
-                                    onChange={() => toggleSelectEntry(entry.id)}
-                                    aria-label={`${entry.bookName} ${entry.year} নির্বাচন`}
-                                    className="h-4 w-4 cursor-pointer accent-[var(--accent)]"
-                                  />
-                                </td>
-                              )}
-                              <td className="px-4 py-3">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    isSelecting
-                                      ? toggleSelectEntry(entry.id)
-                                      : handleOpenPreview(entry.id, 'pdf')
-                                  }
-                                  className="group block w-full cursor-pointer text-left"
-                                >
-                                  <div className="flex items-center gap-1.5 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
-                                    <span>{entry.bookName}</span>
-                                    {bookmarked && (
-                                      <Bookmark
-                                        className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
-                                        fill="currentColor"
-                                        aria-label="বুকমার্ক করা"
-                                      />
+                  <div className="space-y-6">
+                    {chunkItems(groupedByBook, 8).map((chunk, chunkIndex) => (
+                      <Fragment key={`cards-chunk-${chunkIndex}`}>
+                        <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2">
+                          {chunk.map((group) => {
+                            const groupAllSelected = group.entries.every((e) => selectedIds.has(e.id));
+                            return (
+                              <article key={group.bookId} className="flex flex-col">
+                                <div className="flex items-start justify-between gap-3 border-b border-[var(--border-strong)] pb-2.5">
+                                  <div className="min-w-0">
+                                    <p className="text-xs text-[var(--ink-muted)]">
+                                      {group.jamatName} ·{' '}
+                                      <span className="font-mono tabular-nums">{group.entries.length}টি</span>
+                                    </p>
+                                    <h2 className="mt-0.5 text-base font-bold text-[var(--ink)]">
+                                      {group.bookName}
+                                    </h2>
+                                    {group.arabicName && (
+                                      <p
+                                        className="font-arabic mt-0.5 py-0.5 text-[16px] leading-[1.75] text-[var(--accent)]"
+                                        dir="rtl"
+                                      >
+                                        <span className="block text-left">{group.arabicName}</span>
+                                      </p>
                                     )}
                                   </div>
-                                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--ink-muted)]">
-                                    <span>{entry.jamatName}</span>
-                                    {entry.arabicName && (
-                                      <>
-                                        <span aria-hidden="true">·</span>
-                                        <span className="font-arabic text-sm text-[var(--accent)]" dir="rtl">
-                                          {entry.arabicName}
-                                        </span>
-                                      </>
-                                    )}
-                                  </div>
-                                </button>
-                              </td>
-                              <td className="whitespace-nowrap px-3 py-3 font-mono font-semibold text-[var(--ink)] tabular-nums">
-                                {entry.year}
-                              </td>
-                              <td className="px-4 py-3 text-right">
-                                <div className="inline-flex items-center gap-1">
-                                  {canOpenInMumtahin(entry.id) && (
-                                    <MumtahinButton
-                                      variant="icon"
-                                      sizeClass="h-8 w-8"
-                                      busy={openingMumtahinEntryId === entry.id}
-                                      onClick={() => handleOpenInMumtahin(entry.id)}
-                                      ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
-                                    />
-                                  )}
                                   <button
                                     type="button"
-                                    disabled={busy}
-                                    onClick={() => handleSingleDownload(entry)}
-                                    aria-label={`${entry.bookName} ${entry.year} PDF ডাউনলোড`}
-                                    className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-2 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-50"
+                                    onClick={() =>
+                                      startZipDownload(
+                                        group.entries,
+                                        `${group.bookName}-${group.jamatName}.zip`,
+                                        `${group.bookName} — সব প্রশ্ন (ZIP)`
+                                      )
+                                    }
+                                    className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                                   >
-                                    {busy ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <Download className="h-3.5 w-3.5" />
-                                    )}
-                                    <span className="hidden sm:inline">{busy ? '...' : 'PDF'}</span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => setActionSheetEntry(entry)}
-                                    aria-label={`${entry.bookName} ${entry.year} আরও বিকল্প`}
-                                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
-                                  >
-                                    <MoreVertical className="h-4 w-4" />
+                                    <Download className="h-3.5 w-3.5" />
+                                    <span>ZIP</span>
                                   </button>
                                 </div>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+
+                                {isSelecting && (
+                                  <div className="flex items-center justify-between border-b border-[var(--border)] py-1.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleSelectGroup(group.entries)}
+                                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 hover:text-[var(--ink)]"
+                                    >
+                                      <span
+                                        className={`inline-flex h-4 w-4 items-center justify-center rounded border ${
+                                          groupAllSelected
+                                            ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
+                                            : 'border-[var(--border-strong)] bg-[var(--surface)]'
+                                        }`}
+                                      >
+                                        {groupAllSelected && <Check className="h-2.5 w-2.5" />}
+                                      </span>
+                                      <span>{groupAllSelected ? 'সব বাতিল' : 'সবগুলো নিন'}</span>
+                                    </button>
+                                  </div>
+                                )}
+
+                                <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+                                  {group.entries.map((entry) => {
+                                    const selected = selectedIds.has(entry.id);
+                                    const bookmarked = bookmarks.has(entry.id);
+                                    return (
+                                      <li
+                                        key={entry.id}
+                                        className={`transition-colors ${
+                                          selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--surface-subtle)]/45'
+                                        }`}
+                                      >
+                                        {isSelecting ? (
+                                          <label className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 px-1">
+                                            <span className="flex min-w-0 items-center gap-2.5">
+                                              <input
+                                                type="checkbox"
+                                                checked={selected}
+                                                onChange={() => toggleSelectEntry(entry.id)}
+                                                className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
+                                              />
+                                              <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums">
+                                                {entry.year}
+                                              </span>
+                                              {bookmarked && (
+                                                <Bookmark
+                                                  className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
+                                                  fill="currentColor"
+                                                  aria-label="বুকমার্ক করা"
+                                                />
+                                              )}
+                                            </span>
+                                            <span className="text-xs text-[var(--ink-muted)]">
+                                              {selected ? 'বাছাইকৃত' : 'বাছাই'}
+                                            </span>
+                                          </label>
+                                        ) : (
+                                          <button
+                                            type="button"
+                                            onClick={() => handleOpenPreview(entry.id, 'pdf')}
+                                            className="group flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 px-1 text-left"
+                                          >
+                                            <span className="flex min-w-0 items-center gap-2">
+                                              <span className="font-mono text-[15px] font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
+                                                {entry.year}
+                                              </span>
+                                              {bookmarked && (
+                                                <Bookmark
+                                                  className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
+                                                  fill="currentColor"
+                                                  aria-label="বুকমার্ক করা"
+                                                />
+                                              )}
+                                            </span>
+                                            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                                          </button>
+                                        )}
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </article>
+                            );
+                          })}
+                        </div>
+
+                        {shouldShowBannerAfterChunk(chunkIndex, chunk.length, groupedByBook.length, 8) && (
+                          <AppBannerCarousel
+                            slotIndex={chunkIndex}
+                            onSelectApp={handleOpenAppBanner}
+                            className="py-1"
+                          />
+                        )}
+                      </Fragment>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {chunkItems(filteredEntries, 8).map((chunk, chunkIndex) => (
+                      <Fragment key={`list-chunk-${chunkIndex}`}>
+                        <div className="overflow-x-auto">
+                          <table className="w-full border-collapse text-left text-sm">
+                            {chunkIndex === 0 && (
+                              <thead className="border-b border-[var(--border-strong)] text-xs font-semibold text-[var(--ink-muted)]">
+                                <tr>
+                                  {isSelecting && (
+                                    <th className="w-10 px-2 py-2.5">
+                                      <input
+                                        type="checkbox"
+                                        checked={allFilteredSelected}
+                                        onChange={toggleSelectAllFiltered}
+                                        aria-label="সবগুলো প্রশ্ন বাছাই করুন"
+                                        className="h-4 w-4 cursor-pointer accent-[var(--accent)]"
+                                      />
+                                    </th>
+                                  )}
+                                  <th className="px-2 py-2.5">কিতাব ও জামাত</th>
+                                  <th className="px-3 py-2.5 text-right">সাল</th>
+                                  <th className="w-8 px-1 py-2.5" aria-label="খুলুন" />
+                                </tr>
+                              </thead>
+                            )}
+                            <tbody className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+                              {chunk.map((entry) => {
+                                const selected = selectedIds.has(entry.id);
+                                const bookmarked = bookmarks.has(entry.id);
+                                return (
+                                  <tr
+                                    key={entry.id}
+                                    onClick={() =>
+                                      isSelecting
+                                        ? toggleSelectEntry(entry.id)
+                                        : handleOpenPreview(entry.id, 'pdf')
+                                    }
+                                    className={`group cursor-pointer transition-colors ${
+                                      selected ? 'bg-[var(--accent-soft)]' : 'hover:bg-[var(--surface-subtle)]/45'
+                                    }`}
+                                  >
+                                    {isSelecting && (
+                                      <td className="w-10 px-2 py-2.5" onClick={(e) => e.stopPropagation()}>
+                                        <input
+                                          type="checkbox"
+                                          checked={selected}
+                                          onChange={() => toggleSelectEntry(entry.id)}
+                                          aria-label={`${entry.bookName} ${entry.year} বাছাই`}
+                                          className="h-4 w-4 cursor-pointer accent-[var(--accent)]"
+                                        />
+                                      </td>
+                                    )}
+                                    <td className="px-2 py-2.5">
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          if (isSelecting) {
+                                            toggleSelectEntry(entry.id);
+                                          } else {
+                                            handleOpenPreview(entry.id, 'pdf');
+                                          }
+                                        }}
+                                        className="block min-h-[44px] w-full cursor-pointer text-left"
+                                      >
+                                        <div className="flex items-center gap-1.5 font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                                          <span>{entry.bookName}</span>
+                                          {bookmarked && (
+                                            <Bookmark
+                                              className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]"
+                                              fill="currentColor"
+                                              aria-label="বুকমার্ক করা"
+                                            />
+                                          )}
+                                        </div>
+                                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                                          <span>{entry.jamatName}</span>
+                                          {entry.arabicName && (
+                                            <>
+                                              <span aria-hidden="true">·</span>
+                                              <span className="font-arabic text-[14px] leading-[1.7] text-[var(--ink-secondary)]" dir="rtl">
+                                                {entry.arabicName}
+                                              </span>
+                                            </>
+                                          )}
+                                        </div>
+                                      </button>
+                                    </td>
+                                    <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
+                                      {entry.year}
+                                    </td>
+                                    <td className="w-8 px-1 py-2.5 text-right">
+                                      <ChevronRight className="inline-block h-4 w-4 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        {shouldShowBannerAfterChunk(chunkIndex, chunk.length, filteredEntries.length, 8) && (
+                          <AppBannerCarousel
+                            slotIndex={chunkIndex}
+                            onSelectApp={handleOpenAppBanner}
+                            className="py-1"
+                          />
+                        )}
+                      </Fragment>
+                    ))}
                   </div>
                 )}
               </div>
             </div>
-
-            <AppsPromoStrip onOpen={handleOpenAppsModal} className="mt-6" />
           </section>
         )}
         </div>
@@ -1894,7 +1820,7 @@ export default function App() {
               type="button"
               onClick={handleCloseMobileFilter}
               aria-label="ফিল্টার বন্ধ করুন"
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--ink-secondary)] active:scale-95"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] active:scale-95"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1915,28 +1841,28 @@ export default function App() {
         {renderFilterControls()}
       </BottomSheet>
 
-      {/* Compact Floating Selection Bar (clears h-16 BottomNav + safe-area) */}
+      {/* Compact Floating Selection Bar (clears h-14 BottomNav + safe-area) */}
       {selectedIds.size > 0 && (
-        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex justify-center px-3">
-          <div className="flex w-full max-w-lg items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 shadow-xl">
+        <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex justify-center px-3">
+          <div className="flex w-full max-w-lg items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 shadow-lg">
             <span className="text-sm font-semibold text-[var(--ink)] tabular-nums">
               {selectedIds.size}টি নির্বাচিত
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedIds(new Set());
                   setSelectionMode(false);
                 }}
-                className="inline-flex h-9 cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
+                className="inline-flex min-h-[40px] cursor-pointer items-center rounded-lg px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
               >
                 বাতিল
               </button>
               <button
                 type="button"
                 onClick={handleDownloadSelected}
-                className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-95"
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] active:scale-95"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>ZIP ডাউনলোড</span>
@@ -1953,8 +1879,8 @@ export default function App() {
           aria-live="polite"
           className={`fixed left-4 z-40 flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--bronze)] shadow-md ${
             selectedIds.size > 0
-              ? 'bottom-[calc(8.25rem+env(safe-area-inset-bottom))]'
-              : 'bottom-[calc(4.5rem+env(safe-area-inset-bottom))]'
+              ? 'bottom-[calc(7.75rem+env(safe-area-inset-bottom))]'
+              : 'bottom-[calc(4rem+env(safe-area-inset-bottom))]'
           }`}
         >
           <WifiOff className="h-3.5 w-3.5 shrink-0" />
@@ -1969,8 +1895,8 @@ export default function App() {
           aria-live="polite"
           className={`fixed left-4 right-4 z-50 flex max-w-sm items-start gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--ink)] shadow-lg sm:left-auto ${
             selectedIds.size > 0
-              ? 'bottom-[calc(8.25rem+env(safe-area-inset-bottom))]'
-              : 'bottom-[calc(4.5rem+env(safe-area-inset-bottom))]'
+              ? 'bottom-[calc(7.75rem+env(safe-area-inset-bottom))]'
+              : 'bottom-[calc(4rem+env(safe-area-inset-bottom))]'
           }`}
         >
           <AlertCircle
@@ -1996,28 +1922,12 @@ export default function App() {
             type="button"
             onClick={() => setToast(null)}
             aria-label="নোটিশ বন্ধ করুন"
-            className="cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            className="-mr-1 -mt-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
-
-      <QuestionActionSheet
-        entry={actionSheetEntry}
-        isBookmarked={actionSheetEntry ? bookmarks.has(actionSheetEntry.id) : false}
-        isSelected={actionSheetEntry ? selectedIds.has(actionSheetEntry.id) : false}
-        downloadingPdf={actionSheetEntry ? downloadingEntryId === actionSheetEntry.id : false}
-        downloadingMd={actionSheetEntry ? downloadingMdEntryId === actionSheetEntry.id : false}
-        openingMumtahin={actionSheetEntry ? openingMumtahinEntryId === actionSheetEntry.id : false}
-        onClose={() => setActionSheetEntry(null)}
-        onPreview={handleOpenPreview}
-        onDownloadPdf={handleSingleDownload}
-        onDownloadMd={handleSingleMdDownload}
-        onToggleBookmark={toggleBookmark}
-        onToggleSelect={toggleSelectEntry}
-        onOpenInMumtahin={handleOpenInMumtahin}
-      />
 
       <PdfPreviewModal
         entry={previewEntry}
@@ -2028,7 +1938,8 @@ export default function App() {
         canNext={previewIndex >= 0 && previewIndex < activePreviewList.length - 1}
         isBookmarked={previewEntry ? bookmarks.has(previewEntry.id) : false}
         onToggleBookmark={toggleBookmark}
-        onOpenAppsModal={handleOpenAppsModal}
+        isSelected={previewEntry ? selectedIds.has(previewEntry.id) : false}
+        onToggleSelect={toggleSelectEntry}
         onOpenInMumtahin={handleOpenInMumtahin}
         openingMumtahinEntryId={openingMumtahinEntryId}
       />
@@ -2041,6 +1952,7 @@ export default function App() {
 
       <AppsShowcaseModal
         isOpen={appsModalOpen}
+        initialAppId={appsInitialAppId}
         onClose={handleCloseAppsModal}
       />
 
