@@ -13,6 +13,7 @@ import {
   BookOpen,
   ChevronRight,
   WifiOff,
+  FileText,
 } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import {
@@ -32,7 +33,7 @@ import { BottomNav, type AppTab } from './components/BottomNav';
 import { FolderBrowser } from './components/FolderBrowser';
 import { DownloadsView } from './components/DownloadsView';
 import { AboutView } from './components/AboutView';
-import { PdfPreviewModal } from './components/PdfPreviewModal';
+import { PdfPreviewModal, type PreviewMode } from './components/PdfPreviewModal';
 import { ZipProgressModal } from './components/ZipProgressModal';
 import { AppsPromoStrip } from './components/AppsPromoStrip';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
@@ -138,6 +139,7 @@ export default function App() {
   // Selection, preview, modals & feedback
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [previewEntryId, setPreviewEntryId] = useState<string | null>(null);
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('pdf');
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
   const [downloadingEntryId, setDownloadingEntryId] = useState<string | null>(null);
@@ -717,7 +719,8 @@ export default function App() {
     restoreScrollForKey(targetKey, 0);
   };
 
-  const handleOpenPreview = (entryId: string) => {
+  const handleOpenPreview = (entryId: string, mode: PreviewMode = 'pdf') => {
+    setPreviewMode(mode);
     pushNavState({ previewEntryId: entryId });
   };
 
@@ -1177,11 +1180,20 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleOpenPreview(entry.id)}
+                          onClick={() => handleOpenPreview(entry.id, 'pdf')}
                           className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
                         >
                           <Eye className="h-4 w-4" />
                           <span className="hidden sm:inline">প্রিভিউ</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenPreview(entry.id, 'markdown')}
+                          aria-label={`${entry.bookName} ${entry.year} মার্কডাউন দেখুন`}
+                          className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-2 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          <span>.md</span>
                         </button>
                         <button
                           type="button"
@@ -1529,11 +1541,20 @@ export default function App() {
                                     </button>
                                     <button
                                       type="button"
-                                      onClick={() => handleOpenPreview(entry.id)}
+                                      onClick={() => handleOpenPreview(entry.id, 'pdf')}
                                       className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
                                     >
                                       <Eye className="h-3.5 w-3.5" />
-                                      <span>প্রিভিউ</span>
+                                      <span className="hidden sm:inline">প্রিভিউ</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleOpenPreview(entry.id, 'markdown')}
+                                      aria-label={`${entry.bookName} ${entry.year} মার্কডাউন দেখুন`}
+                                      className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--canvas)] px-2 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                    >
+                                      <FileText className="h-3 w-3" />
+                                      <span>.md</span>
                                     </button>
                                     <button
                                       type="button"
@@ -1629,11 +1650,20 @@ export default function App() {
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => handleOpenPreview(entry.id)}
+                                    onClick={() => handleOpenPreview(entry.id, 'pdf')}
                                     className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
                                   >
                                     <Eye className="h-3.5 w-3.5" />
                                     <span className="hidden sm:inline">প্রিভিউ</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenPreview(entry.id, 'markdown')}
+                                    aria-label={`${entry.bookName} ${entry.year} মার্কডাউন দেখুন`}
+                                    className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--canvas)] px-2 text-xs font-semibold text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                                  >
+                                    <FileText className="h-3 w-3" />
+                                    <span>.md</span>
                                   </button>
                                   <button
                                     type="button"
@@ -1792,6 +1822,7 @@ export default function App() {
 
       <PdfPreviewModal
         entry={previewEntry}
+        initialMode={previewMode}
         onClose={handleClosePreview}
         onNavigate={handlePreviewNavigate}
         canPrev={previewIndex > 0}

@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { buildEncodedFileUrl } from '../data/catalog';
+import { buildEncodedFileUrl, type QuestionEntry } from '../data/catalog';
 import type { MarkdownPack } from '../data/exportResources';
 
 function triggerBlobDownload(blob: Blob, filename: string) {
@@ -11,6 +11,49 @@ function triggerBlobDownload(blob: Blob, filename: string) {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+export function getEntryMarkdownUrl(entryId: string): string {
+  return buildEncodedFileUrl(`markdown/entries/${entryId}.md`);
+}
+
+export function getEntryMarkdownFileName(entry: QuestionEntry): string {
+  const base = entry.fileName.replace(/\.pdf$/i, '');
+  return `${base}.md`;
+}
+
+export async function fetchEntryMarkdown(
+  entryId: string,
+  signal?: AbortSignal
+): Promise<string | null> {
+  const url = getEntryMarkdownUrl(entryId);
+  const res = await fetch(url, { signal });
+  const contentType = res.headers.get('content-type') || '';
+  if (!res.ok || contentType.includes('text/html')) {
+    return null;
+  }
+  const text = await res.text();
+  if (!text.trim() || text.trimStart().toLowerCase().startsWith('<!doctype html')) {
+    return null;
+  }
+  return text;
+}
+
+export async function downloadEntryMarkdown(
+  entry: QuestionEntry,
+  preloadedText?: string | null
+): Promise<'ok' | 'missing'> {
+  try {
+    const text = preloadedText && preloadedText.trim()
+      ? preloadedText
+      : await fetchEntryMarkdown(entry.id);
+    if (!text) return 'missing';
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+    triggerBlobDownload(blob, getEntryMarkdownFileName(entry));
+    return 'ok';
+  } catch {
+    return 'missing';
+  }
 }
 
 export async function downloadMarkdownPack(pack: MarkdownPack): Promise<'ok' | 'missing'> {

@@ -32,7 +32,7 @@ interface FolderBrowserProps {
   selectedIds: Set<string>;
   onToggleSelectEntry: (entryId: string) => void;
   onToggleSelectGroup: (entries: QuestionEntry[]) => void;
-  onPreviewEntry: (entryId: string) => void;
+  onPreviewEntry: (entryId: string, mode?: 'pdf' | 'markdown') => void;
   onSingleDownload: (entry: QuestionEntry) => void;
   downloadingEntryId: string | null;
   onOpenAppsModal: () => void;
@@ -377,18 +377,27 @@ export function FolderBrowser({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onPreviewEntry(entry.id)}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                    onClick={() => onPreviewEntry(entry.id, 'pdf')}
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] sm:px-2.5"
                   >
                     <Eye className="h-4 w-4" />
-                    <span>প্রিভিউ</span>
+                    <span className="hidden sm:inline">প্রিভিউ</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onPreviewEntry(entry.id, 'markdown')}
+                    aria-label={`${entry.bookName} ${entry.year} মার্কডাউন দেখুন`}
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:px-2.5"
+                  >
+                    <FileText className="h-3.5 w-3.5" />
+                    <span>.md</span>
                   </button>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => onSingleDownload(entry)}
                     aria-label={`${entry.bookName} ${entry.year} ডাউনলোড`}
-                    className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] disabled:opacity-50"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg bg-[var(--accent-soft)] px-2.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] disabled:opacity-50 sm:px-3"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>{busy ? '...' : 'PDF'}</span>
