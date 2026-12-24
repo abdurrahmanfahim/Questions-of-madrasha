@@ -28,6 +28,7 @@ import {
   getEntryMarkdownFileName,
 } from '../utils/markdownDownloader';
 import { MarkdownViewer } from './MarkdownViewer';
+import { MumtahinButton } from './MumtahinButton';
 import { AppsPromoStrip } from './AppsPromoStrip';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -580,6 +581,8 @@ export function PdfPreviewModal({
             </div>
           )}
         </div>
+
+        <MumtahinButton key={entry.id} entryId={entry.id} />
 
         {downloadNotice && (
           <div className="border-b border-[var(--border)] bg-[var(--surface-subtle)] px-6 py-2 text-xs text-[var(--danger)]">
