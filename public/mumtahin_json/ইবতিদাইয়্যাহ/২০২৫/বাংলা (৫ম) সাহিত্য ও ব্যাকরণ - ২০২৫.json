@@ -1,0 +1,238 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা (৫ম) সাহিত্য ও ব্যাকরণ - ২০২৫",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৫"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৮তম কেন্দ্রীয় পরীক্ষা ১৪৪৬ হিজরী/২০২৫ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়া # বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৬শা'বান/ ৬ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[সাহিত্য: মান - ৬০]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। কবির নামসহ 'নয়া যমানা' অথবা 'উত্তম ও অধম' কবিতার প্রথম ৮ লাইন মুখস্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। শব্দার্থ লেখ: (যে কোন ১০টি)",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "মোহনীয়, চরণে, নয়া যমানা, দুর্বিপাক, আজান, ফটক, অনর্গল, খনি, সহিষ্ণুতা, ইঙ্গিত, সূক্ষ্ম, করতার।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। বাক্য রচনা কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": "৫"
+    },
+    {
+     "type": "paragraph",
+     "content": "বিষম, অখণ্ড, দ্বারে, দেশীয় পণ্য, ঘাটে, মিল্লাত, বাছবিচার।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি) [৬×৩=১৮]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) বীরকুল শিরোমণি কে ছিলেন? তাঁকে আসাদুল্লাহ উপাধি দেওয়া হল কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) 'অ্যাপোলো-১১' এর চাঁদে অভিযানের সংক্ষিপ্ত বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বীজ থেকে কীভাবে গাছের জন্ম হয়? বীজ কীভাবে নিজেকে বাঁচিয়ে রাখে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) 'মানুষের সেবা' কবিতাটির সারাংশ লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) বিশ্বজোড়া পাঠশালা মোর-এ কথাটির অর্থ বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোন চারটি কথা নবীজী সা. বিশেষভাবে মনে রাখতে বলেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) আমাদের 'মাছে-ভাতে বাঙালি' বলা হয় কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) পল্লীসাহিত্য অবহেলিত কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) দীনে ইলাহী না মানার শাস্তি কী ছিল?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) বাদশাহ আলমগীর কে ছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) বাবা-মা অসুস্থ হলে তুমি কী কী করবে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) রমজানের চাঁদ দেখতে কেমন?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ: (যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "৭"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সে বিশ্বাস আমি রক্ষা করতে পেরেছি, এ-ই আমার পক্ষে ঢের।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) প্রাণের চেয়ে মান বড়, আমি বোঝাব শাহানশাহে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ব্যাকরণ: মান - ৪০]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। অর্থ অনুযায়ী বাক্য কয় ভাগে বিভক্ত ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, বাক্য গঠনের বৈশিষ্ট্য কিসের উপর নির্ভরশীল? উদাহরণসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। সকল কারকের প্রয়োগ দেখিয়ে একটি বাক্য তৈরী কর:",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, চিহ্নিত শব্দগুলোর কারক ও বিভক্তি নির্ণয় কর: (যে কোন ৬টি)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(১) তিলে তৈল হয়। (২) অন্ধকে আলো দাও। (৩) বাড়ি থেকে নদী দেখা যায়। (৪) খালেদ কলম দিয়ে লেখে। (৫) সকলের মরতে হবে। (৬) জেলেরা মাছ ধরে। (৭) লোকমুখে শুনেছি। (৮) ফারুক সাহেব গ্রামে থাকেন।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। এক কথায় প্রকাশ কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "বীরদের মধ্যে শ্রেষ্ঠ। যিনি শিক্ষা দান করেন। যার কাজ করার শক্তি আছে। যার স্ত্রী মারা গেছে। পূর্বে ছিল এখন নেই। দমন করা যায় না যা। ঘটকের কাজ। অজ্ঞাত বিষয়ে জ্ঞান লাভ করা।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, বিপরীত শব্দ লেখ। (যে কোন ৬টি)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অন্তর, অনুগ্রহ, উন্নতি, আবির্ভাব, প্রতিকূল, অন্ত, জ্যেষ্ঠ, মন্থর।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১০। ছাড়পত্র চেয়ে তোমার মাদরাসার মুহতামিম সাহেবের নিকট একটি আবেদনপত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, মাদরাসার কোন অনুষ্ঠানের বিবরণ জানিয়ে বন্ধুর নিকট একটি পত্র লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১১। যে কোন একটি বিষয় অবলম্বনে রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) পাট। (খ) ছাত্র জীবনের দায়িত্ব ও কর্তব্য। (গ) কুটির শিল্প। (ঘ) ঋতুরাজ বসন্ত। (ঙ) স্বনির্ভরতা।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

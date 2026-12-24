@@ -1,0 +1,238 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা (৫ম) সাহিত্য ও ব্যাকরণ - ২০২৪",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৪"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৭তম কেন্দ্রীয় পরীক্ষা ১৪৪৫ হিজরী/২০২৪ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়্যাহ # বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৮ শা'বান/ ১৯ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[সাহিত্য: মান - ৬০]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। কবির নামসহ 'শিক্ষকের মর্যাদা' অথবা 'সবার আমি ছাত্র' কবিতার প্রথম ৮ লাইন মুখস্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। শব্দার্থ লেখ: (যে কোন ১০টি) [১×১০=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "অভিপ্রায়, দ্যুলোক, দিগন্ত, বিষাণ, বিশ্বস্ত, নিখিল, ভূষণ, বারি, কূজন, মনোহর, মন্ত্রণা, টুঁটি, বিচিত্র।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। বাক্য রচনা কর: (যে কোন ৫টি) [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ইত্যবসরে, শোভা, অসারতা, জলপান, দো-আঁশ মাটি, রাখাল, নক্ষত্র।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। যে কোন ৩টি প্রশ্নের উত্তর দাও: [৬×৩=১৮]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) বাংলাদেশের শহরে ও গ্রামে কী কী ধরণের বাড়ি-ঘর তৈরি হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) আব্দুল করিম দোকান ছেড়ে বাড়ি গেল না কেন? বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) মুজাদ্দিদে আলফে ছানি (রহ:) এর সংস্কার কর্মসূচির তিনটি দফা আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) 'সবাই ভকতি ভরে, তাঁহারই অর্চনা করে'-এ কথার অর্থ বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) 'জন্মভূমি বাংলাদেশ' কবিতাটির আলোকে বাংলাদেশের রূপের বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) মহানবী (সা:) আমাদের কাছে কোন দুইটি জিনিষ রেখে গেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) চাঁদের আবহাওয়া কেমন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বৃক্ষ-শিশু কোথায় ও কেমন করে ঘুমিয়ে থাকে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) পাটের চাহিদা কমেছে কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) 'নয়া যমানা' কবিতায় কবি কী কী গুণের অধিকারী হতে বলেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) আযান শুনলে মনের কী অবস্থা হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) কি কাজ করলে সোনার মতো দামি হওয়া যায়?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ: (যে কোন ১টি) [১×৭=৭]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) পৃথিবী মাতার ন্যায় তাহাকে কোলে তুলিয়া লইল।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) “মূসার খিজির দেখা দিল মোর চলার পথের মাঝ।”",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ব্যাকরণ: মান - ৪০]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। পদ কাকে বলে? উহা কত প্রকার ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, বিশেষণ পদ কাকে বলে? উহা কত প্রকার ও কী কী? প্রত্যেক প্রকারের উদাহরণ দাও।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। সমোচ্চারিত শব্দগুলোর একটি করে অর্থ লেখ: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "{অংশ -, অংস -}, {অন্য -, অন্ন -}, {কুজন -, কূজন -}, {গা -, গাঁ -}, {বিশ -, বিষ -}, {বারি -, বাড়ি -}, {আশা -, আসা -}, {মণ -, মন -}",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, লিঙ্গ পরিবর্তন কর। (যে কোন ৬টি)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "নিপুন, বর, জননী, অনাথ, বেগম, নদী, ননদ, পুত্র।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। বাক্য সংকোচন কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "অনেকের মধ্যে একজন। আপনাকে ভুলে থাকে যে। একই মায়ের সন্তান। গভীর রাত্রি। পরে জন্মেছে যে। মাটি ভেদ করে ওঠে যা। যা জয় করা হয়েছে। যার অক্ষর জ্ঞান নেই।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, সকল কারকে সপ্তমী বিভক্তির প্রয়োগ দেখাও।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১০। প্রশংসাপত্র চেয়ে তোমার মাদরাসার মুহতামিম সাহেবের নিকট একটি আবেদনপত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, তোমার মাদরাসার বার্ষিক পরীক্ষার পরে রমযানের ছুটি কীভাবে কাটাবে তা জানিয়ে বড় ভাইয়ের নিকট একটি পত্র লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১১। যে কোন একটি বিষয় অবলম্বনে রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সময়ের মূল্য। (খ) নৌকা ভ্রমণ। (গ) শহীদ তিতুমীর রহ. (ঘ) স্বাস্থ্যই সুখের মূল। (ঙ) বৃত্তিমূলক শিক্ষা।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

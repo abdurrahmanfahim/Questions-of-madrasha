@@ -1,0 +1,216 @@
+{
+ "papers": [
+  {
+   "title": "الكافية - ২০২৫",
+   "folderPath": [
+    "সানাবিয়্যাহ উলইয়া",
+    "২০২৫"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "الامتحان المركزي الثامن والأربعون عام ١٤٤٦هـ/ ٢٠٢٥م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "المرحلة: الثانوية العليا # المادة: علم النحو # الكتاب: الكافية # التاريخ: ٩ شعبان / ٩ فبراير # الوقت: ثلاث ساعات ونصف # الدرجات: مائة والأربعة منها على حسن الكتابة وجودة الأسلوب",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "(أجب عن ثلاث فقط)",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الأول:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "والعامل ما به يتقوم المعنى المقتضي للإعراب فالمفرد المنصرف والجمع المكسر المنصرف بالضمة رفعا والفتحة نصبا والكسرة جرا جمع المؤنث السالم بالضمة والكسرة.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه ثم أوضح ممثلا",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : عرّف الإعراب واذكر أنواعه ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : قوله: ويجوز صرفه للضرورة- أوضح ممثلا",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أعرب قوله: وحكمه أن لا كسرة ولا تنوين",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثاني:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وما فيه علمية مؤثرة إذا نكر صرف لما تبين من أنها لا تجامع مؤثرة إلا ما هي شرط فيه إلا العدل ووزن الفعل وهما متضادان فلا يكون معها إلا أحدهما.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه ثم أوضح قوله: \"وهما متضادان الخ\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : كم موضعا يجب فيه تقديم الفاعل على المفعول وما هي؟ اذكر موضحا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : عرّف الفاعل موضحا",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : لِمَ جاز ضرب غلامَه زيدٌ وامتنع ضرب غلامُه زيدًا؟",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثالث:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "والثالث ما أضمر عامله على شريطة التفسير وهو كل اسم بعده فعل أو شبهه مشتغل عنه بضميره أو متعلقه لو سلط عليه هو أو مناسبه لنصبه.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه ثم أوضح ممثلا",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما هى الحال وما شرطها؟ أوضح ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : \"كقولك للمسافر راشدا مهديا\" – أوضح المثال والممثل له",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أعرب \"لا غلام رجل ظريف فيها\"",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الرابع:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "الأصوات كل لفظ حكي به صوت أو صوت به البهائم فالأول كغاق والثاني كنخ- المركبات كل اسم من كلمتين ليس بينهما نسبة فإن تضمن الثاني حرفا بنيا كخمسة عشر وحادي عشر.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه وأوضح قوله: \"فإن تضمن الثاني الخ\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : كم قسما لـ\"كم\" وما هي وما إعراب مميزها؟ اذكر ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما الفرق بين اسم الصوت والمركب الصوتي؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أوضح قوله: الظروف منها ما قطع عن الإضافة كقبل وبعد",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الخامس: أجب عن أيّ أربع شئت:",
+     "direction": "rtl",
+     "marks": "٣٢"
+    },
+    {
+     "type": "subheading",
+     "content": "١ : قوله: الكلمة لفظ وضع لمعنى مفرد- ما معنى المفرد اصطلاحا وكم وجها لإعراب \"مفرد\" في قوله \"وضع لمعنى مفرد\" وما هي؟",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٢ : بيّن خواص الاسم ممثلا",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٣ : قوله: ومن ثم اختلف في رحمن دون سكران وندمان- أوضح",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٤ : أوضح قوله: وشرٌّ أهرّ ذاناب",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٥ : متى يحذف فعل المفعول المطلق جوازا؟ اكتب ممثلا",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٦ : عرّف الإضافة المعنوية وبيّن أقسامها",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٧ : اكتب نبذا من أحوال المصنف رحمه الله تعالى",
+     "direction": "rtl",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

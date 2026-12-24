@@ -1,0 +1,188 @@
+{
+ "papers": [
+  {
+   "title": "পাঞ্জেগঞ্জ ও ইলমুস সরফ - ২০২২",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ইলমুস সরফ # কিতাব: পাঞ্জেগঞ্জ ও 'ইলমুস সরফ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ১১ শা'বান/ ১৫ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কাকে বলে? প্রত্যেকটির ২টি করে মিছাল দাও।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) معروف (٢) مجهول (٣) مثال واوي (٤) لفيف مقرون",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের শব্দগুলোর মধ্য হতে যে কোন ৮টি শব্দের صحيح - مهموز - معتل ও مضاعف-এর প্রকার নির্ণয় কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "لَطِيْفٌ - دَاعٍ - حَضْرَضَ - مَهْمُوْزٌ - ميلاد - يَيْئَسُ - رضينا - مِنْصَارٌ - انقد - مُوَّاقٌ - صَحِيْحٌ",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নিচের যে কোন ৪টি লফযের باب - بحث - صيغہ ও অর্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "مَنَامٌ - مَعْنًى - مِرْصَادٌ - مَقَاتِيْلُ - يَعْنِ - لَا تَنْسَ - أَجِبْ",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের যে কোন ৪টি লফযের معروف কে مجهول ও مجهول কে معروف-এ রূপান্তরিত কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "تُدْعَى - اِقْضِ - لَا تَرْمِ - اِهْتَدَى - خِفْتَ - يُسْتَعَانُ - اُخْتِيْرَ - نَادَى",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নিচের যে কোন ৪টি লফযের صيغہ ও بحث লিখে تعليل কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "مَصِيْرٌ - لَمْ تَخَفْ - مُسْتَغَاثٌ - أُنِيْبُ - مِيْزَانٌ - يَبْتَلِيْ",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) الْوَلِيُّ (নিকটতম হওয়া) মাসদার দ্বারা امر حاضر معروف ও مضارع مجهول-এর گردان অর্থসহ লেখ।",
+     "direction": "rtl",
+     "marks": "১৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) الْإِرَاءَةُ (দেখানো) মাসদার দ্বারা صرف صغير-এর گردان লিখে হারাকাত লাগাও এবং অর্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের লফযগুলো হতে যে কোন ৪টি লফযের صيغہ ও بحث লিখে تعليل-এর قاعده লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "يَسَّلُ - يَدْعُوْ - مَتْوُقًّى - تَرْمِيْ - لَا تُلَقَّ - مُسْتَخَارٌ - ذُبَّنَ",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যে কোন ৪টি প্রশ্নের উত্তর দাও।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "১. مهموز-কাকে বলে? উহা কত প্রকার ও কী কী? মিছালসহ বর্ণনা কর।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "২. كُلْ-কোন صيغہ? এর تعليل কী?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "৩. باب ও بحث - صيغہ কাকে বলে?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "৪. علم الصرف-এর আভিধানিক ও পারিভাষিক অর্থ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৫. باب افتعال-এর \"ت\" কে কখন \"د\" দ্বারা এবং কখন \"ط\" দ্বারা পরিবর্তন করা হয়? মিছালসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৬. مدغم فيه ও مدغم কাকে বলে?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "৭. كُفُوٌ - نَبِيٌّ শব্দ দু'টি اقسام ہفت-এর কোন قسم?",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের শব্দগুলোর ভুল সংশোধন করে باب ও بحث - صيغہ লেখ। (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "لَقَيْتُ - يُسْتَعَانُ - لَمْ يَدِبَّ - أَغِثْ - مَنَافِعُ - أُجِيْبُتْ - خِصْتُ",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}

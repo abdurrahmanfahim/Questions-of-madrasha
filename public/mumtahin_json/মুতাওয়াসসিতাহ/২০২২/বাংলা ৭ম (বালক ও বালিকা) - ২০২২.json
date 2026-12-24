@@ -1,0 +1,253 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা ৭ম (বালক ও বালিকা) - ২০২২",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "মারহালা: মুতাওয়াসসিতাহ # বিষয়: বাংলা (৭ম) সাহিত্য ও ব্যাকরণ # তারিখ: ১২ শা'বান/১৬ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[ সাহিত্য সওগাত - ৬০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। যে কোন ৩টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "৩০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) মদীনা যাওয়ার পথে হযরত মুহাম্মদ (সা:) কী কী বাধার সম্মুখীন হয়েছিলেন? এবং কীভাবে সেসব বাধা অতিক্রম করেছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) 'জীবনের লক্ষ্য' প্রবন্ধের অনুসরণে জীবনের লক্ষ্য কী হওয়া উচিৎ তা নিজের ভাষায় বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'মা' গল্প অবলম্বনে শফিকের চরিত্র বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) 'কাণ্ডারী' কবিতাটির মূল বক্তব্য নিজের ভাষায় লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) দাসের জীবনের অসারতা আর শহীদী মর্যাদার সুউচ্চ চেতনা সম্পর্কে কবির দৃষ্টিভঙ্গি উল্লেখ কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। প্রসঙ্গ উল্লেখ পূর্বক ব্যাখ্যা কর: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আমি খলিফা: সুতরাং প্রজার সেবা আমাকেই করিতে দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) যে ব্যক্তি মানুষের প্রতি দয়া করে না, আল্লাহও তার প্রতি দয়া করেন না।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) আয় অন্ধকারের বন্ধ দুয়ার খুলে",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "বুনো হাওয়ার মত- আয়রে দুলে দুলে",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "গেয়ে নতুন গান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। সংক্ষেপে উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) হযরত ওমর (রা:)-এর দৈহিক গঠন ও গাম্ভীর্যের বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) হযরত শাহ জালাল (রহ:) তাওহীদ প্রচারে উৎসাহিত হলেন কীভাবে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) হরিণীর সাথে মহানবী (সা:) কিরূপ আচরণ করেছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) লেখক গাড়ি ফেল করলেন কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) ত্রিভুবন কী? কার জ্যোতিতে ত্রিভুবন জ্যোতির্ময়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) বিজলী দিয়ে গড়ি নতুন দিন- কথাটির অর্থ কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ ব্যাকরণ - ৪০ ] (৪ নং প্রশ্নসহ যে কোন ৪টি প্রশ্নের উত্তর দাও:)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। ভাষা বলতে কী বুঝ? সাধু ও চলিত ভাষার পার্থক্য নির্ণয় কর।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। যে কোন ২টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) ব্যাস বাক্যসহ সমাস নির্ণয় কর। (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "আকাশ পাতাল, মহার্ঘ্য, মনমাঝি, ত্রিফলা, চির সুন্দর, হররোজ, মধ্যবিত্ত।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বিপরীত শব্দ লেখ। (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "অগ্র, আগমন, এলোমেলো, দূরন্ত, কাপুরুষ, বন্য, যশ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নিচের বাগধারাগুলোর অর্থ লিখে বাক্য রচনা কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "অগ্নি পরীক্ষা, আক্কেল ফুলে কলা গাছ, ইঁচড়ে পাকা, কানকাটা, খয়ের খাঁ, চাঁদের হাট, জগাখিচুড়ি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। সকল কারকে শূন্য বিভক্তির প্রয়োগ দেখাও।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। ভাব সম্প্রসারণ কর:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "মঙ্গল করিবার শক্তিই ধন, বিলাস ধন নহে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, দুঃখের মত এমন পরশ পাথর আর নেই।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। পাঠে আরো মনোযোগী হওয়ার জন্য ছোট ভাইকে উপদেশ দিয়ে একটি পত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। নিচের যে কোন একটি বিষয় অবলম্বনে অনূর্ধ্ব ২০০ শব্দের একটি রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আদর্শ মহামানব হযরত মুহাম্মদ (সা:)।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বাংলাদেশের ষড়ঋতু।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) দেশ প্রেম।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) পিতা-মাতার প্রতি কর্তব্য।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "papers": [
+  {
+   "title": "মালাবুদ্দা মিনহু - ২০২৩",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২৩"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৬তম কেন্দ্রীয় পরীক্ষা ১৪৪৪ হিজরী/২০২৩ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ফিক্বহে ইসলামী",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "কিতাব: মা-লা-বুদ্দা মিনহু # তারিখ: ৫ শা'বান/ ২৬ ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও:)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) উযূর ফরযসমূহ ইমামগণের মতভেদসহ বিস্তারিত লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) তায়াম্মুম কখন জায়েয এবং তায়াম্মুমের নিয়ম কী? বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) غسل-এর ফরয কয়টি ও কী কী?",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নামাযের সুন্নাতসমূহ হতে ১৪টি সুন্নাত লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নামায ভঙ্গের কারণসমূহ হতে ১২টি কারণ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) কাযা ও ওয়াক্তিয়া নামাযের মধ্যে তারতীব কী কী কারণে রহিত হয়ে যায়?",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যে সফর দ্বারা قصر সাব্যস্ত হয় তার সর্বনিম্ন পরিমাণ কতটুকু? এবং কোন কোন নামাযে قصر করতে হয়? وطن-কত প্রকার ও কী কী?",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) জুমু'আর নামায ছহীহ হওয়ার জন্য শর্ত কয়টি ও কী কী? ইমামদের মতামতসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) তাকবীরে তাশরীকের হুকুম লিখে তাকবীরে তাশরীকটি আরবীতে লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যাকাত কাদের উপর ওয়াজিব? منكر زكٰوة (যে যাকাত অস্বীকার করে) ও تارك زكٰوة (যে যাকাত আদায় করে না)-এর হুকুম কী? مال نامی কত প্রকার ও কী কী? লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) অসুস্থ ও মুসাফিরের জন্য রোযা রাখা কখন উত্তম ও কখন অনুত্তম? এবং রোযা ভঙ্গ করা কখন জায়েয, কখন ওয়াজিব?",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) সপ্তাহ এবং মাসের কোন কোন দিন রোযা রাখা সুন্নাত? বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "যে কোন ৮টি প্রশ্নের উত্তর দাও: — ৮×৪=৩২",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১. মোযার উপর মাসাহ করার ফরয ও সুন্নাতের পরিমাণ কতটুকু?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "২. জামাআতে নামায পড়ার হুকুম কী? ইমামদের মতভেদসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৩. ফজরের ফরয নামাযের মাসনূন কিরাআত কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৪. ঈদুল আযহার সুন্নাত সমূহ হতে ৪টি সুন্নাত লেখ?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৫. জানাযার নামাযে সূরায়ে ফাতেহা পড়ার হুকুম ইমামদের মতভেদসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৬. صدقة الفطر-কার উপর ওয়াজিব? এবং কখন ওয়াজিব হয়?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৭. يوم الشك (সন্দেহের দিন) রোযা রাখার হুকুম কী? বিস্তারিত লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৮. রমযানের শেষ দশকে ই'তিকাফ করার হুকুম কী? এবং কোথায় ই'তিকাফ করবে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৯. نجش বলতে কী বুঝ এবং এর হুকুম কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১০. احتكار কাকে বলে এবং তার হুকুম কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১১. مالا بد منه-এর অর্থ কী এবং এ কিতাবের লেখক কে?",
+     "direction": "ltr"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "papers": [
+  {
+   "title": "নাহবেমীর - ২০১৪",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০১৪"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৩৭তম কেন্দ্রীয় পরীক্ষা-১৪৩৫ হি./২০১৪ঈ.",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ইলমুন নাহব # কিতাব: নাহবেমীর",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ............ /............ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের বাক্যগুলোর মধ্য হতে ৪টি اسم ও ৪টি فعل নির্ণয় কর এবং প্রত্যেকটির علامت বর্ণনা কর। কোনটির মধ্যে একাধিক علامت থাকলে তাও উল্লেখ কর:",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) والعصر إن الإنسان لفي خسر (٢) جاءت فاطمة (٣) اعبدوا الله ولا تشركوا به شيئا. (٤) سيجيء معلمكم (٥) من نقل إليك فقد نقل عنك. (٦) اشتبكت الأسنان (٧) أنت ضاربة.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের মিছালগুলোতে مركب غير مفيد ও مركب مفيد-এর প্রকার নির্ণয় কর: (যে কোনো ৪টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) بعت واشتريت (٢) أحد عشر كوكبا (٣) كتاب عجيب (٤) رأيت بعلكبك. (٥) أحمد شريف (٦) هيا شريف القوم (٧) لا تضربني (٨) انصرني.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নীচের বাক্যগুলোতে হরকত লাগিয়ে অর্থ লেখ: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) هيهات هيهات شهر رمضان (٢) ما أحسنه وأحسن به. (٣) جاءني محمود حسن راكبا (٤) أعطينا زيدا درهما.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের বাক্যগুলোতে معرب ও مبنى-এর প্রকার নির্ণয় কর: (যে কোনো ৮টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) أولئك كالأنعام بل هم أضل (٢) لله الأمر من قبل ومن بعد (٣) كيف تمضى الأيام (٤) ذلك الكتاب لا ريب فيه.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের শব্দগুলোতে হরকত লাগিয়ে কীসের মিছাল তা উল্লেখ কর: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "شربت - أيان - عوض - سينجلي - ذلك - بئس.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নীচের যে কোনো ২টির সংজ্ঞা লিখে ২টি করে মিছাল দাও:",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) مسند (٢) اسم غير متمكن (٣) منسوب (٤) اسماء افعال.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের শব্দগুলো ষোলো প্রকারের কোন প্রকার এবং তার اعراب কী? মিছাল দিয়ে বুঝিয়ে দাও: (৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "جميل أحمد - عمران - رجال - بنات - مصابيح - أبو حفص - الماضي - كتابي.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কাকে বলে লেখ: (যে কোনো ৪টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) مؤنث حقیقی (٢) مضمرات (٣) نکرہ (٤) مثنى (٥) جمع تکسیر (٦) مفعول له (٧) تمييز",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) فعل مضارع-এর ইরাব কত প্রকার ও কী কী? মিছালসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) فعل معروف কী কী আমল করে? মিছালসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) صفت مشبه কাকে বলে এবং কী কী আমল করে? মিছালসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নীচের বাক্যগুলোর কোনটি কীসের মিছাল লেখ।",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) لم يضروا (٢) لا زيد عندي ولا عمرو (٣) جاءني راكبا زيد (٤) زيد مضروب أبوه.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের প্রশ্নগুলোর উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(১) مبنى اصل কত প্রকার ও কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(২) جملہ انشائیہ কাকে বলে এবং কয় প্রকার?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৩) فعل ذم-এর একটি মিছাল উল্লেখ করে তার তারকীব কর।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৪) عدا কী আমল করে মিছালসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৫) تابع কাকে বলে ও কত প্রকার?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৬) حروف زيادات কয়টি ও কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৭) يا رجلا خذ بيدى কীসের মিছাল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) তারকীব কর: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) هذا الكتاب لك. (٢) ألا تنزل بنا فتصيب خيرا (٣) أحسن بزيد (٤) لا غلام رجل ظريف في الدار.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) أخ ও فم শব্দদ্বয় مضاف না হলে কী اعراب হবে এবং ياء متكلم-এর দিকে مضاف হলে কী اعراب হবে? সতর্কতার সাথে মিছাল দিয়ে বুঝিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": "৮"
+    }
+   ]
+  }
+ ]
+}

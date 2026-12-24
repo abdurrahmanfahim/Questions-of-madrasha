@@ -1,0 +1,203 @@
+{
+ "papers": [
+  {
+   "title": "الكافية - ২০২২",
+   "folderPath": [
+    "সানাবিয়্যাহ উলইয়া",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "الامتحان المركزي الخامس والأربعون عام ١٤٤٣هـ/ ٢٠٢٢م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "المرحلة: الثانوية العليا # المادة : علم النحو # التاريخ: ١٢ شعبان / ١٦ مارس # الوقت: ثلاث ساعات ونصف # الكتاب : الكافية",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب # (أجيبي عن ثلاث فقط)",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الأول:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وقد علم بذلك حد كل واحد منها الكلام ما تضمن كلمتين بالإسناد ولا يتأتى ذلك إلا في إسمين أو إسم وفعل الإسم ما دل على معنى في نفسه غير مقترن بأحد الأزمنة الثلاثة.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه ثم عيّني المشار إليه لـ\"ذلك\" في قوله:\"وقد علم بذلك\" وبيني محل اعراب \"غير مقترن\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : قوله : ومن خواصّه – اكتبي معنى الخاصة واذكري خواصّ الإسم ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : عرّفي المعرب وبيّني فوائد القيود",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : قوله: الرفع علم الفاعليّة– أوضحي",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثاني:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "الوصف شرطه أن يكون في الأصل فلا تضره الغلبة فلذلك صرف أربع في مررت بنسوة أربع وامتنع أسود وأرقم للحية وأدهم للقيد وضعف منع أفعى للحية.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه وبيّـني وجه امتناع \"أسود\" و\"أرقم\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما معنى العجمة وما هي الشروط لكونها سببا لمنع الصرف؟",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : \"سراويل\" منصرف أم غير منصرف؟ بيّـني",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : متى ينجر غير المنصرف بالكسر؟ اكتبي",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثالث:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ومنها ما وقع للتشبيه علاجا بعد جملة مشتملة على إسم بمعناه وصاحبه نحو مررت به فإذا له صوت صوت حمار وصراخ صراخ الثكلى.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه ثم أوضحي المثالين",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما حد المفعول به ومتى يتقدّم على الفعل ومتى يحذف الفعل جوازا؟",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : قوله: أهلا وسهلا- علامَ مثّل المصنف رح به؟ أوضحي ثم ترجمي",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أعربي قوله: \"يا طالعا جبلا\"",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الرابع:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "المفعول معه هو مذكور بعد الواو لمصاحبة معمول فعل لفظا أو معنى فإن كان الفعل لفظا وجاز العطف فالوجهان........ والا تعين النصب مثل جئت وزيدا.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه وبيّني الوجهين ممثلا",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما حد الحال وما عاملها؟ بيّني ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما شرط الحال ومتى يجب تقديم الحال على صاحبها؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : قوله: \"مثل هذا بسرا أطيب منه رطبا\" – علامَ مثل المؤلف رح بهذا؟",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الخامس:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "الـمبني ما ناسب مبني الأصل أو وقع غير مركب وألقابه ضم وفتح وكسر ووقف وحكمه أن لا يختلف آخره لاختلاف العوامل.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه وأوضحي قوله: \"أو وقع غير مركب\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : كم قسما للمبنيات وما هي؟ اذكري ممثلا",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : متى تلزم نون الوقاية مع الياء؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أيّة صيغة تسمى فصلا وما وجه التسمية؟",
+     "direction": "rtl",
+     "marks": "٣"
+    }
+   ]
+  }
+ ]
+}

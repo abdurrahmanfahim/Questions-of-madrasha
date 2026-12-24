@@ -1,0 +1,243 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা (৫ম) সাহিত্য ও ব্যাকরণ - ২০২৩",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৩"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৬তম কেন্দ্রীয় পরীক্ষা ১৪৪৪ হিজরী/২০২৩ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়্যাহ # বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৫শা'বান/২৬ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[ সাহিত্য: মান - ৬০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। কবির নামসহ 'আলোর নবী' অথবা 'মানুষের সেবা' কবিতার প্রথম ৮ লাইন মুখস্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। শব্দার্থ লেখ: (যে কোন ১০টি) [১×১০=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "মোহনীয়, অনন্ত, কলকাকলি, আমামা, ক্রেতা, ধ্বনি, কুমার, কৌতূহল, উদার, পথিক, সেবা, অপকারিতা, গরীয়ান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। বাক্য রচনা কর: (যে কোন ৫টি) [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "সাংঘাতিক, বিশ্বস্ত, পরাজয়, মসনদ, সূক্ষ্ম, হিমালয়, আশে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। যে কোন ৩টি প্রশ্নের উত্তর দাও: [৬×৩=১৮]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আমাদের 'মাছে ভাতে বাঙালী' বলা হয় কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) মহাশূন্যে যেতে সবচেয়ে বড় বাধা কী? কীভাবে তা অতিক্রম করা যায়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'গাছের জীবন আছে'- আমরা কেমন করে একথা বুঝতে পারি?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) আল্লাহর কাছে আমাদের প্রার্থনা কী? তার প্রিয়জন কে? মুনাজাত কবিতা অবলম্বনে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) আদর্শ সমাজ গঠনে তারাবী নামাযের ভূমিকা কী তা আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) 'মহৎ প্রাণ' গল্পে মহৎ ব্যক্তি কে এবং কোন কোন গুণে তিনি মহৎ?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বিশ্ব নবী সা. ইসলাম প্রচারের উদ্দেশ্যে সর্ব প্রথম কাদের দাওয়াত দিয়েছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) পল্লী সাহিত্য বলতে কী বুঝায়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কোন পাখিকে দৈত্য পাখি বলা হয় এবং কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) শিক্ষককে ডেকে বাদশাহ কী বললেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) নবী করিম সা. কোথায় গেছেন বলে কবি উক্তি করেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) বিশ্বজোড়া পাঠশালা মোর- এ কথার অর্থ কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ: (যে কোন ১টি) [১×৭=৭]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সে বিশ্বাস আমি রক্ষা করতে পেরেছি, এই আমার পক্ষে ঢের।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) এই দেশের জন্য বুকে * ভালবাসার নেইকো শেষ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ ব্যাকরণ: মান - ৪০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। ভাষা কাকে বলে? বাংলা ভাষার রূপ কয়টি ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, বর্ণ কাকে বলে? বর্ণ কত প্রকার ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। বচন পরিবর্তন কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "শিক্ষক, নক্ষত্র, বেতনাদি, রমণী, বর্ণমালা, মন্ত্রী, কাপড়, ভাই।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, বিপরীত শব্দ লেখ। (যে কোন ৬টি)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অর্পন, ইতর, কনিষ্ঠ, গুরু, চোর, দীর্ঘ, প্রবীণ, কুটিল।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। সন্ধি বিচ্ছেদ কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "পরীক্ষা, মতৈক্য, অত্যন্ত, গবেষণা, উচ্ছেদ, বিচ্ছেদ, দুরবস্থা, আশ্চর্য।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, ব্যাসবাক্যসহ সমাস নির্ণয় কর। (যে কোন ৬টি)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "আজীবন, মাতা-পিতা, দুর্ভিক্ষ, বারোমাস, ফুলবাগান, ঘরজামাই, বেঈমান, পথভ্রষ্ট।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১০। তোমার এলাকায় বিদ্যুৎ বিভ্রাটের আশু প্রতিকার চেয়ে যথাযথ কর্তৃপক্ষের নিকট একটি আবেদনপত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, কিতাব ক্রয়ের জন্য টাকা চেয়ে তোমার পিতার নিকট একটি পত্র লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১১। যে কোন একটি বিষয় অবলম্বনে রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) তোমার প্রিয় ব্যক্তিত্ব। (খ) বাংলাদেশের কুটির শিল্প। (গ) ঈদ উৎসব (ঘ) বাংলাদেশের নদ-নদী। (ঙ) ধান।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

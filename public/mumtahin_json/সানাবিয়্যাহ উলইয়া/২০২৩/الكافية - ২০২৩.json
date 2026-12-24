@@ -1,0 +1,216 @@
+{
+ "papers": [
+  {
+   "title": "الكافية - ২০২৩",
+   "folderPath": [
+    "সানাবিয়্যাহ উলইয়া",
+    "২০২৩"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/ ٢٠٢٣م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "المرحلة: الثانوية العليا # المادة: علم النحو # التاريخ: ٨ شعبان/ ١ مارس # الوقت: ثلاث ساعات ونصف # الكتاب : كافية",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب # (أجيبي عن ثلاث فقط)",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الأول:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "فالمعرب المركب الذي لم يشبه مبني الأصل وحكمه أن يختلف آخره باختلاف العوامل لفظا أو تقديرا.... و أنواعه رفع ونصب وجر فالرفع علم الفاعلية والنصب علم المفعولية والجر علم الإضافة.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه ثم عرّفي الإعراب",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : عرّفي الكلمة وبيّني فوائد القيود",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : قوله: \"وكلا مضافا إلى مضمر\" – أوضحي ممثلة",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : بيّني محل إعراب \"لفظا أو تقديرا\"",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثاني:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وأصل المبتدأ التقديم ومن ثم جاز في داره زيد وامتنع صاحبها في الدار وقد يكون المبتدأ نكرة إذا تخصصت بوجه ما.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه ثم أوضحي وجه الجواز في \"في داره زيد\" ووجه الامتناع في \"صاحبها في الدار\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : اذكري مثالين للتخصص مع إيضاح التخصص",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : قوله: مثل \"الذي يأتيني أو في الدار فله درهم\" أوضحي المثال مع ذكر الممثل له",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : أعربي قوله: \"الهلال والله\"",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثالث:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "التمييز ما يرفع الإبهام المستقر عن ذات مذكورة أو مقدرة فالأول عن مفرد مقدار غالبا إما في عدد نحو عشرون درهما وسويتي وإما في غيره نحو رطل زيتا ومنوان سمنا وقفيزان برا وعلى التمرة مثلها زبدا.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه ثم أعربي \"وعلى التمرة مثلها زبدا\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : كم صورة يكون فيها المستثنى منصوبا وما هي؟ بيّني ممثلة",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : قوله: \"وغير صفة حملت على إلا في الاستثناء\" – أوضحي",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : عرّفي المستثنى المتصل",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الرابع:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "المصدر اسم للحدث الجاري على الفعل وهو من الثلاثي المجرد سماع ومن غيره قياس ويعمل عمل فعله ماضيا وغيره إذا لم يكن مفعولا مطلقا ولا يتقدم معموله عليه ولا يضمر فيه.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّلي النص وترجميه و أوضحي قوله: \"إذا لم يكن مفعولا مطلقا\"",
+     "direction": "rtl",
+     "marks": "١٤"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما عملُ اسم الفاعل وما شرطه؟ بيّني ممثلة",
+     "direction": "rtl",
+     "marks": "١٠"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : عرّفي الصفة المشبهة وبيّني فوائد القيود",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "subheading",
+     "content": "د : متى يجوز قوله: \"يوسف أحسن إخوته\" ومتى لا يجوز؟",
+     "direction": "rtl",
+     "marks": "٣"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الخامس: أجيبي عن أيّ أربع شئت:",
+     "direction": "rtl",
+     "marks": "٣٢"
+    },
+    {
+     "type": "subheading",
+     "content": "١ : اذكري أقسام البدل ممثلة",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٢ : اكتبي صيغ أفعال القلوب",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٣ : كم صورة لاستعمال أيّ وأيّة وما هي؟ اذكري",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٤ : قوله: فنوح منصرف وشتر وإبراهيم ممتنع – أوضحي",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٥ : علامَ استشهد المصنف رح بـ\"سلام عليك\" وكيف؟ بيّني",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٦ : اذكري أنواع التنوين ممثلة",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "٧ : حروف الإيجاب كم هي وما هي؟",
+     "direction": "rtl",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

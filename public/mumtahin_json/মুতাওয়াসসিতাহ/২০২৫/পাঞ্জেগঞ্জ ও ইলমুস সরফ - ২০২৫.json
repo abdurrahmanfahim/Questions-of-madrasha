@@ -1,0 +1,178 @@
+{
+ "papers": [
+  {
+   "title": "পাঞ্জেগঞ্জ ও ইলমুস সরফ - ২০২৫",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২৫"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৮তম কেন্দ্রীয় পরীক্ষা ১৪৪৬ হিজরী/২০২৫ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ইলমুস সরফ # কিতাব: পাঞ্জেগঞ্জ ও 'ইলমুস সরফ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৫ শা'বান/ ৫ ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কাকে বলে মিছালসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) صحيح (٢) ناقص يائي (٣) لفيف مفروق (٤) حرف علّت",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের শব্দগুলোর মধ্য হতে যে কোন ৮টি শব্দের صحيح - مهموز - معتل ও مضاعف-এর প্রকার নির্ণয় কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "حَكِيْمٌ - سَائِلٌ - قَاضٍ - جَفَّ - زمزم - مقام - مُصَلًّى - عِدَةٌ - مُرِيٌ - لَطِيْفٌ.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নিচের যে কোন ৪টি লফযের باب - بحث - صيغہ ও অর্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "قِنَّ - لَا تَرْضَيْ - لِ - مَجِيْءٌ - لَمْ تَرَ - رُمُوْا",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) مهموز-এর প্রথম ও দ্বিতীয় কায়দা উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নিচের যে কোন ৪টি লফযের صيغہ ও بحث লিখে تعليل কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "دُعِيَا - مَعْنًى - سَلَا - خَافَنَ - مُسْتَجَابٌ - لَا تَفِرَّنَّ",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) الدَّعْوَةُ (আহ্বান করা) মাসদার দ্বারা صرف صغير হারাকাতসহ লিখে অর্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নিচের যে কোন ৪টি লফযের صيغہ ও بحث লিখে تعليل এর قاعده লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "ذَابَاتُ - تُدْعٰى - رَ - قُوْلِيْ - مُسَمًّى - اِتَّهَمْنَ - خِيْفُوْا",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) التَّرْبِيَةُ (প্রতিপালন করা) মাসদার দ্বারা نفي جحد بلم در فعل مستقبل معروف-এর گردان অর্থসহ লেখ।",
+     "direction": "rtl",
+     "marks": "১৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যে কোন ৪টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "১. مزيد فيه কাকে বলে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "২. تعليل কর: لَا تَطْوِ",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "৩. اسم جامد কাকে বলে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৪. يَهَبُ-তে تعليل হয়েছে, কিন্তু يَوْعَثُ-তে تعليل হয়নি, এর কারণ উল্লেখ কর।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৫. تَلَقٍّ ও اِلْتِقَاءٌ মূলতঃ কী ছিল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "৬. لا تقولنّ কী কী صيغہ হতে পারে? উল্লেখ কর।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের শব্দগুলোর ভুল সংশোধন করে باب ও بحث - صيغہ লেখ: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "أَحْمِدُ - لَيَبُلَّنَّ - مِرَاءٍ - اِضْرَعُنَّ - لَا تَبِيْعْنَانِّ",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}

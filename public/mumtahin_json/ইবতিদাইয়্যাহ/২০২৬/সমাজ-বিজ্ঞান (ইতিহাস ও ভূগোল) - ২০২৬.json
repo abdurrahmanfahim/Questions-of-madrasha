@@ -1,0 +1,368 @@
+{
+ "papers": [
+  {
+   "title": "সমাজ-বিজ্ঞান (ইতিহাস ও ভূগোল) - ২০২৬",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৬"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরি/২০২৬ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়া # বিষয়: ইতিহাস, ভূগোল ও সমাজ (৫ম)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৪ শা'বান/ ২৪ জানুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ # ইতিহাস পাঠ",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। সঠিক উত্তর লেখ। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোন অভিযান থেকে সুলতান মাহমুদ আর্থিকভাবে সবচেয়ে বেশি লাভবান হন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) মুলতান অভিযান। (ii) কনৌজ অভিযান। (iii) কালিঞ্জের অভিযান। (iv) সোমনাথ অভিযান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কে ভারতের তোতাপাখি নামে পরিচিত?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) মির্জা গালিব। (ii) তানসেন। (iii) আমীর খসরু। (iv) ওস্তাদ আলাউদ্দীন খাঁ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) শেরশাহের শাসনামলে উৎপন্ন শস্যের কত অংশ রাজস্ব হিসেবে ধার্য হতো?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) ১/৩ অংশ। (ii) ৩/৪ অংশ। (iii) ১/৪ অংশ। (iv) ২/৪ অংশ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কে সর্বপ্রথম ফার্সি ভাষায় কোরআন মজিদ অনুবাদ করেছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) মুজাদ্দিদে আলফে সানী (রহ:)। (ii) শাহ ওয়ালিউল্লাহ (রহ:)। (iii) শাহ আবদুল আযীয (রহ:)। (iv) শাহ রফীউদ্দিন (রহ:)।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) বঙ্গভঙ্গ কোন বড় লাটের আমলে হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) লর্ড কর্ণওয়ালিস। (ii) লর্ড কার্জন। (iii) লর্ড ক্লাইভ। (iv) লর্ড মাউন্ট ব্যাটেন।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। শূন্যস্থান পূরণ কর। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সম্রাট বাবরের পিতার নাম——।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) সম্রাট——মনসবদারী প্রথা প্রবর্তন করেন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) হাজী শরীয়তুল্লাহর আন্দোলনকে বলা হয়——।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) ভারতবর্ষ——বছর ব্রিটিশ শাসনে ছিল।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) জাতীয় কংগ্রেসের প্রতিষ্ঠাতার নাম——।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কুতুবুদ্দীন আইবেক কে ছিলেন? তিনি কোথাকার শাসনকর্তা নিযুক্ত হন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) আরবদের সিন্ধু বিজয়ের সময় পূর্বাঞ্চলের শাসনকর্তা ও সিন্ধুর রাজা কে ছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) কোন কোন যুদ্ধে জয়লাভের ফলে সম্রাট বাবরের নেতৃত্বে ভারতে মুঘল শাসন শুরু হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কীভাবে সম্রাট হুমায়ূনের মৃত্যু হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) ফকির বিদ্রোহ কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) মুসলিমলীগ প্রতিষ্ঠার উদ্দেশ্য কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) পাকিস্তান আমলে পূর্ব পাকিস্তানে কী কী বৈষম্য বিরাজ করছিল?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি) [১০×৩=৩০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আরবদের সিন্ধু অভিযানের কারণ ও ফলাফল বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) সুলতান শামসুদ্দীন আলতামাশের রাজ্য শাসনের কৃতিত্ব বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) সম্রাট আওরঙ্গজেবের দাক্ষিণাত্যনীতি পর্যালোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) সিপাহী বিদ্রোহ কী? ইংরেজরা তা কীভাবে দমন করে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) পাকিস্তান আন্দোলনে বাংলাদেশী উলামায়ে কেরামের অবদান কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "ভূগোল ও সমাজ পরিচিতি",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। সত্য বা মিথ্যা নির্ণয় কর: [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) প্রাচীনকালে এক শ্রেণির মানুষের কাছে আগুনের ব্যবহার ছিল অজ্ঞাত।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) শিক্ষা প্রতিষ্ঠানগুলো জাতি গঠনের সূতিকাগার।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বিনা টিকিটে রেলগাড়িতে ভ্রমণ করা সকলের অধিকার।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) আমাদের দেশে শুকনো মৌসুমে পানির তেমন অভাব থাকে না।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) পুকুরে মাছ চাষ করে আমরা পুষ্টি চাহিদা পূরণ করতে পারি।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। শূন্যস্থানে প্রযোজ্য শব্দ বা শব্দসমূহ উত্তরপত্রে লেখ: [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) দলের——দায়িত্ব ছিল সন্তান লালন পালন করা।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) অনেক রাষ্ট্রীয় সম্পদ——ভিত্তি হিসেবে অবদান রাখে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) কাঁচা চামড়া পাকা করার জন্য বাংলাদেশে অনেকগুলো——গড়ে উঠেছে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) বিরাট এলাকা জুড়ে——বেড়ে ওঠা ছোট, বড় বা মাঝারি আকারের অসংখ্য গাছগাছালির সমাবেশকে বন বলে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) ঘূর্ণিঝড়ের সময় বাতাসের টানে সাগর থেকে উঠে আসা বিশাল জলরাশিকে——বলে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সমাজ পরিবর্তনশীল কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) প্রাচীনকালে ফিনিশীয়রা কীভাবে লিখন পদ্ধতির প্রচলন শুরু করে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) প্রশাসনিক কাঠামো কাকে বলে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) যোগাযোগ ব্যবস্থা দ্বারা আমরা কী কী সুবিধা পাই?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) বাংলাদেশের কোন বনাঞ্চলকে পত্র পতনশীল বৃক্ষের বন বলা হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) প্রাকৃতিক দুর্যোগের পর এলাকায় খাদ্যাভাব দেখা দেয় কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) সমবায়ের সুবিধাগুলো কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি) [১০×৩=৩০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) মধ্যযুগে সামাজিক পরিবর্তনের ধারা আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কীভাবে হাট, নগর ও বন্দরের পত্তন হয়েছিল?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বাংলাদেশের প্রধান কৃষি সম্পদগুলো কী কী? যে কোন একটির বিবরণ দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) দুর্যোগজনিত অবস্থা প্রতিকারের পর্যায়গুলো বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) তুমি তোমার এলাকার কোনো উন্নয়ন কর্মকাণ্ডে কীভাবে অংশ নিতে পার?",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

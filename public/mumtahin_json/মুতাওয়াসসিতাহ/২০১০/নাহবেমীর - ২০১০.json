@@ -1,0 +1,196 @@
+{
+ "papers": [
+  {
+   "title": "নাহবেমীর - ২০১০",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০১০"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৩৩তম কেন্দ্রীয় পরীক্ষা-১৪৩১ হি./২০১০ঈ.",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ইলমুন নাহব # কিতাব: নাহবেমীর",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ............ /............ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের বাক্যগুলোর মধ্য হতে যে কোন ৮টি শব্দের اسم ও فعل নির্ণয় কর এবং প্রত্যেকটির علامت বর্ণনা কর। কোনটির মধ্যে একাধিক علامت থাকলে তাও উল্লেখ কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) أخي الصغير يتلو القرآن الكريم (٢) المرأتان اللتان تصليان صالحتان. (٣) ترقدون مطمئنين والكليب واقف بالباب. (٤) إذا دخلت الدار فسلم على أبويك.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের মিছালগুলোতে مركب-এর প্রকার নির্ণয় কর: (যে কোন ৮টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "سمعنا - بعت واشتريت - بلال تلميذ - كوب ماجد يكتب - تالله - خلت بلالا ذكيا - ذو مال - لست بعاقل - صباح مساء - أ عبد العليم - لي قميص - في الدار - حسن محمود - رجل عالم.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) مصغر কাকে বলে? উদাহরণ দিয়ে বুঝিয়ে দাও।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) مبنى اصل ও مشابه কত প্রকার? শুধু প্রকারগুলোর নাম লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নীচের মিছালগুলোতে معرب ও مبنى-এর প্রকার নির্ণয় কর: (যে কোন ৭টি)",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "paragraph",
+     "content": "لننصرنك - لا تكذب - قلم خالد - لزيد أبناء - ذلك الشيخ الذي علمكم - يا مريم أنى لك هذا - إياك نستعين - رويد خالدا - قلم.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের শব্দগুলো ষোলো প্রকারের কোন প্রকার এবং তার ইরাব কী হবে? মিছাল দিয়ে বুঝিয়ে দাও। (৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "أرجل - أخضر - عصافير - رجالي - إدريس - ويل - هدى - مدني - أولى بأس - مخرجي - راض.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কী কী শর্তে اسم مفعول আমল করে? মিছালসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) أقوم ما جلس الأمير বাক্যটির তারকীব লেখ।",
+     "direction": "ltr",
+     "marks": "৪"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) فاعل হিসেবে فعل কখন مؤنث হওয়া ওয়াজিব আর কখন জায়েয? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের শব্দগুলোর শুরুতে لم ও لن ব্যবহার করে হরকতসহ লেখ। (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "৮"
+    },
+    {
+     "type": "paragraph",
+     "content": "اختار - تتدحرج - يهدي - تخشون - تبيعون - يقولان - تريان.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) اسم فعل কয় প্রকার ও কী কী? اسم فعل-এর শব্দগুলো অর্থসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) مستثنى-এর اعراب কয় প্রকার ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের প্রশ্নগুলোর উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(১) حروف زيادت কয়টি ও কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(২) مررت حتى أخل البلد বাক্যটির তারকীব লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৩) صفت بحال موصوف (সরাসরি موصوف-এর صفت) কোন কোন বিষয়ে موصوف-এর مطابق হয়?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৪) لن يقبل من أحدهم ملأ الأرض ذهبا কীসের মিছাল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৫) جاءني زيد الأفضل কীসের মিছাল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৬) يا راككبا سيارة কীসের মিছাল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৭) فأوحينا إليه أن اصنع الفلك কীসের মিছাল?",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}

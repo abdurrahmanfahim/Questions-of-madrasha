@@ -1,0 +1,233 @@
+{
+ "papers": [
+  {
+   "title": "ইংরেজী - ২০২২",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "ইবতিদাইয়্যাহ-৩ (খ) # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "মারহালা : ইবতিদাইয়্যাহ # বিষয় : ইংরেজী # তারিখ: ৮ শা'বান/১২ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান : ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "1. Write the first eight lines of the poem 'Hamd-e-Elahi' from your memory. ('Hamd-e-Elahi' কবিতাটির ১ম ৮ লাইন মুখস্থ লেখ)",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "heading",
+     "content": "2. Write the word meanings in Bengali: (any 10) (শব্দার্থ লেখ: যে কোন ১০টি) [1×10=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Flowing, Grace, Foreigner, Alone, Martyrs, Irrigation, Grateful, Classmate, Historic, Institute, Conference, Slave.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "3. Make sentences with the following words: (any 5) (বাক্য রচনা কর: যে কোন ৫টি) [1×5=5]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Offer, Happy, Put on, Beautiful, Honest, Minister, Motherland.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "4. Answer the following questions: (any 5) (যে কোন ৫টি প্রশ্নের উত্তর দাও) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "a) What do we get from the river ?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "b) Who is a poor student?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "c) What did Mohsin do when the thief entered?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "d) How many times does a Muslim say his prayer?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "e) Why did Maolana Faridpuri stopped studying in Presidency College?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "f) Why must we be grateful to Allah?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "g) Write the name of two Muslim generals of prophet's time.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "5. Fill in the blanks: (শূন্যস্থান পূরণ কর) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "a) The...........twinkle at night.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "b) We see ......... in the sky the rainy season.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "c) ......... falls in winter.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "d) It is the......... that gives us light at day.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "e) A tree gives us ......... in summer.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "6. Translate into English: (any 5) (ইংরেজীতে অনুবাদ কর: যে কোন ৫টি) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "a) তার একটি সুন্দর টুপি আছে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "b) আব্দুর রহিম মাদরাসায় যায়নি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "c) আমি প্রতিদিন কুরআন পড়ি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "d) দয়া করে আমাকে মাফ করুন।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "e) সে কী নামাজ পড়তে থাকবে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "f) তুমি স্কুলে যাওয়ার পর আমি ভাত খেয়েছিলাম।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "g) ফুলটি কী সুন্দর!",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "7. Answer the following questions: (any 2) (যে কোন ২টি প্রশ্নের উত্তর দাও:) [5×2=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "a) What is the Adjective? How many kinds of Adjective? Give example each of them.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "b) What is the past tense? How many kinds of past tense. Give example each of them.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "c) Fill in the blanks with Article. (শূন্যস্থানে Article বসাও:)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) I have ..... cat and a dog. (ii) ..... Padma is a big river. (iii) I read .....Quran every day. (iv) He gave me ..... one taka note. (v) Abul Kalam is.....university student.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "8. Write an application to your principal for a Full free-studentship.",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "Or. Write a letter to your friend inviting him to the marriage ceremony of your sister.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "9. Write a paragraph on any one of the following. (Paragraph লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "a) My Country.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "b) The Cat.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "10. Write an essay on any one of the following: (রচনা লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "15"
+    },
+    {
+     "type": "paragraph",
+     "content": "a) Jute. b) My native village. c) A Journey by Train.",
+     "direction": "ltr"
+    }
+   ]
+  }
+ ]
+}

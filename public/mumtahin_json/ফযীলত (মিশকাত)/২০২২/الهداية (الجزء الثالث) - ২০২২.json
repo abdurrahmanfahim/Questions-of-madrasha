@@ -1,0 +1,241 @@
+{
+ "papers": [
+  {
+   "title": "الهداية (الجزء الثالث) - ২০২২",
+   "folderPath": [
+    "ফযীলত (মিশকাত)",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "الامتحان المركزي الخامس والأربعون عام ١٤٤٣هـ/٢٠٢٢م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "وفاق المدارس العربية بنغلاديش # المرحلة: الفضيلة # المادة : الفقه الإسلامي # الكتاب : الهداية (الجزء الثالث) # التاريخ: ٨ شعبان / ١٢ مارس",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "الوقت: ثلاث ساعات ونصف # الدرجات: مأة والأربعة منها على الإجابة بالعربية والثلاثة على حسن الكتابة وجودة الأسلوب # (أجب عن ثلاث فقط)",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الأول:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وإذا أوجب أحد المتعاقدين البيع فالآخر بالخيار إن شاء قبل في المجلس وإن شاء رده وهذا خيار القبول لأنه لو لم يثبت له الخيار يلزمه حكم العقد من غير رضاه وإذا لم يفد الحكم بدون قبول الآخر فللموجب أن يرجع لخلوه عن إبطال حق الغير.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما معنى البيع لغة واصطلاحا ومتى يجوز بيع الطعام والحبوب مجازفة ومتى لا يجوز؟ بيّن مدلّلا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما حكم البيع والسلم بإناء بعينه لا يعرف مقداره؟ بيّن مع الوجه",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : كم قسما للبيع باعتبار المبيع وما هي؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثاني:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ولا يجوز أن يبيع ثمرة ويستثنى منها أرطالا معلومة خلافا لمالك رح لأن الباقي بعد الاستثناء مجهول بخلاف ما إذا باع واستثنى نخلا معينا لأن الباقي معلوم بالمشاهدة قال قالوا هذا رواية الحسن وهو قول الطحاوي رح.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما الاختلاف في بيع الحنطة في سنبلها والباقلي في قشره؟ اكتب مدلّلا مرجّحا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : على مَن أجرة الكيال وناقد الثمن؟ بيّن مع الوجه",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : هل يمنع خيار البائع خروج المبيع عن ملكه؟ بيّن مع الوجه",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثالث:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "قال ولا يجوز بيع السمك قبل أن يصطاد لأنه باع ما لا يملكه ولا في حظيرة إذا كان لا يؤخذ إلا بصيد لأنه غير مقدور التسليم ومعناه إذا أخذه ثم ألقاه فيها ولو كان يؤخذ من غير حيلة جاز.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما معنى المزابنة والمحاقلة وما الاختلاف في حكمهما؟ بيّن مدلّلا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : عند مَن يجوز بيع النحل وعند مَن لا؟ اكتب مع بيان الوجه",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : هل يجوز بيع شعور الإنسان والانتفاع به؟ اذكر مدلّلا",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الرابع:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وهلاك الثمن لا يمنع صحة الإقالة وهلاك المبيع يمنع عنها لأن رفع البيع يستدعي قيامه وهو قائم بالمبيع دون الثمن فإن هلك بعض المبيع جازت الإقالة في الباقي لقيام المبيع فيه وإن تقايضا تجوز الإقالة بعد هلاك أحدهما.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : بيّن حكم بيع الكلب والفهد والسباع مع ذكر الاختلاف مدلّلا مرجّحا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما حكم تعليق الكفالة بالشروط؟ اكتب مدلّلا",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : ما هي الشرائط لولاية القاضي؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الخامس:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "أ : أجب عن أيّ ثلاث شئت : (١٥=٥×٣)",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "- ١ : هل يثبت خيار الرؤية لمن باع ما لم يره؟ اكتب مدلّلا",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٢ : من باع عينا على أن لا يسلمه إلى رأس الشهر فما الحكم؟ بيّن مع الوجه",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٣ : هل يملك المشتري المبيع في البيع الفاسد إذا قبضه؟ اكتب الاختلاف فيه",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٤ : اثبت جواز المرابحة والتولية",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٥ : ما معنى الصرف وما حكم التصرف في ثمن الصرف قبل قبضه؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : أجب عن أيّ أربع شئت : (١٦=٤×٤)",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "- ١ : هل ينعقد البيع والنكاح بلفظ المستقبل؟ بيّن مع إيضاح الفرق بينهما",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٢ : ما معنى ضربة القانص وما حكم بيعها؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٣ : ما الفرق بين الثمن والقيمة؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٤ : ما معنى الربا وما هي العلة لحرمة الربا؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٥ : ما معنى الشهادة وما حكمها؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٦ : بيّن معنى رب السلم والمسلم إليه والمسلم فيه ورأس المال",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}

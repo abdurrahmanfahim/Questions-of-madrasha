@@ -1,0 +1,238 @@
+{
+ "papers": [
+  {
+   "title": "ইংরেজী - ২০২৪",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৪"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৭তম কেন্দ্রীয় পরীক্ষা ১৪৪৫ হিজরী/২০২৪ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়্যাহ # বিষয়: ইংরেজী",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৬ শা'বান/ ১৭ ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান : ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "1. Write the first eight lines of the poem 'The Grace of Heaven' from your memory.",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "('The Grace of Heaven' কবিতাটির ১ম ৮ লাইন মুখস্থ লেখ)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "2. Write the word meanings in Bengali: (any 10) (শব্দার্থ লেখ: যে কোন ১০টি) [1×10=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Shower, Politely, Education, Title, Suddenly, Soul, Jungle, Pleasure, Honourable, Passenger, People, Fortunate, Dictionary.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "3. Make sentences with the following words: (any 5) (বাক্য রচনা কর: যে কোন ৫টি) [1×5=5]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Happy, Classmate, Exercise, Recite, Almighty, Matter, Governor.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "4. Answer the following questions: (any 5) (যে কোন ৫টি প্রশ্নের উত্তর দাও) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) What does the tree give us?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) Who is Rashed?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) Why do you go to market?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(d) When the thief entered in Mohsin's room?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(e) Where is Lalbagh Shahi Masjid?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(f) How does a dictionary help us learning Our lessons?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(g) When A. K. Fazlul Haque was born?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "5. Put appropriate word/words in the blank space. (শূন্যস্থান পূরণ কর) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) There was a Sultan in _______ .",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) His name was _______ .",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) In his early life he was a _______ .",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(d) One day he found a _______ in the Jungle.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(e) Allah _______ this kind act of Sabuktagin.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "6. Translate into English: (any 5) (ইংরেজীতে অনুবাদ কর: যে কোন ৫টি) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) তুমি একটি উপহার পাবে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) তোমার কয়টি জামা আছে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) চাঁদ রাতে কিরণ দেয়।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(d) এখান থেকে মাদরাসা কত দূর?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(e) সময় নষ্ট কর না।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(f) সূর্য ডুবার পূর্বে তুমি কাজটি শেষ করবে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(g) সে না আসা পর্যন্ত আমি তার জন্য অপেক্ষা করছিলাম।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "7. Answer the following questions: (any 2) (যে কোন ২টি প্রশ্নের উত্তর দাও:) [5×2=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) What is Syllable? How many Kinds of Syllable? Name them with example.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) Change the Numbers. (any-5)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "Tree, Stomach, Fly, Monkeys, Thief, Teeth, Mouse.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) Change the Genders. (any-5)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "Daughter, Bull, Bear, Fox, Bitch, Hero, Cargo.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "8. Write an application to your Muhtamim for early leave.",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "Or. Write a letter to your father asking for money to buy books.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "9. Write a paragraph on any one of the following. (Paragraph লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) Your Garden (b) The Mango",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "10. Write an essay on any one of the following: (রচনা লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "15"
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) Rice. (b) Your Daily Life. (c) A Journey by Boat.",
+     "direction": "ltr"
+    }
+   ]
+  }
+ ]
+}

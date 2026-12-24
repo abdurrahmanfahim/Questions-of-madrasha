@@ -1,0 +1,239 @@
+{
+ "papers": [
+  {
+   "title": "ইংরেজী - ২০২৫",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২৫"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৮তম কেন্দ্রীয় পরীক্ষা ১৪৪৬ হিজরী/২০২৫ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: ইবতিদাইয়া # বিষয়: ইংরেজী",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৫শা'বান/ ৫ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "1. Write the first eight lines of the poem 'Hamd-e-Elahi' from your memory.",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "('Hamd-e-Elahi' কবিতাটির প্রথম ৮ লাইন মুখস্থ লেখ)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "2. Write the meanings of the words in Bengali: (any 10) (শব্দগুলোর বাংলা অর্থ লেখ: যে কোন ১০টি) [1×10=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Mountain, Grateful, Foreigner, Lawyer, Agriculture, Minister, Alone, Sacrifice, Charming, Sweet, Sustain, Indeed.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "3. Make sentences with the following words: (any 5) (বাক্য রচনা কর: যে কোন ৫টি) [1×5=5]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "Honourable, Put on, Believe, Earth, Costly, Dictionary, Suddenly.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "4. Answer to the following questions: (any 5) (যে কোন ৫টি প্রশ্নের উত্তর দাও) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) What do we get from river?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) Who is a poor student?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) Why did Mohsin help the thief?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(d) How many fingers do you have?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(e) Why did Maolana Faridpuri stop studying in Presidency College?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(f) How will you use a Dictionary?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(g) Write names of two great Islamic Scholars of foreign countries?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "5. Put the following adjectives in the blank spaces correctly. [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(শূন্যস্থানে সঠিক adjective ব্যবহার কর)",
+     "direction": "ltr"
+    },
+    {
+     "type": "table",
+     "rows": [
+      [
+       "black",
+       "white",
+       "golden",
+       "gentle",
+       "cold",
+       "green"
+      ]
+     ],
+     "hasHeader": false,
+     "showBorder": true,
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "Rashed is a boy. His hair is..........but when he will grow old, his hair will turn into........ Bangladesh is a.........country. It produces..........fiber jute. Here winter brings ........wind and summer brings hot weather.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "6. Translate into English: (any 5) (ইংরেজীতে অনুবাদ কর: যে কোন ৫টি) [2×5=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) আবু বকরের একটি বিড়াল আছে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) আমার কোন কলম নেই।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) গরু ঘাস খেয়ে জীবন ধারণ করে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(d) বাংলাদেশীরা সাহসী জাতি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(e) দৃশ্যটি কী মনোরম!",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(f) জেলেরা নদীতে মাছ ধরছে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(g) তিন দিন ধরে বৃষ্টি হচ্ছে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "7. Answer to the following questions: (any 2) (যে কোন ২টি প্রশ্নের উত্তর দাও:) [5×2=10]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) What is parts of speech? How many kinds of it? Name them with examples.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(b) Change the degree of the following words. (any-5)",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "Deep, Bad, Famous, Hard, Useful, Quick, High.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(c) Fill in the blanks with article.",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) I have.....cat and a dog. (ii)......Padma is a big river. (iii) I read ........Quran every day. (iv) He gave me......one taka note. (v) Abul Kalam is......University student.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "8. Write an application to your principal for a full free-studentship.",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "Or. Write a letter to your friend inviting him to the marriage ceremony of your sister.",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "9. Write a paragraph on any one of the following. (Paragraph লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "10"
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) My Country (b) Milk",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "10. Write an essay on any one of the following: (রচনা লেখ: যে কোন ১টি)",
+     "direction": "ltr",
+     "marks": "15"
+    },
+    {
+     "type": "paragraph",
+     "content": "(a) The Cow (b) My Native Village. (c) The Season you like best.",
+     "direction": "ltr"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "papers": [
+  {
+   "title": "شرح الوقاية - ২০২৩",
+   "folderPath": [
+    "সানাবিয়্যাহ উলইয়া",
+    "২০২৩"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/ ٢٠٢٣م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "المرحلة: الثانوية العليا # المادة: الفقه الإسلامي # التاريخ: ٢ شعبان/ ٢٣ فبراير # الوقت: ثلاث ساعات ونصف # الكتاب: شرح الوقاية",
+     "direction": "rtl"
+    },
+    {
+     "type": "instruction",
+     "content": "الدرجات: مأة والأربعة منها على الإجابة بالعربية والثلاثة على حسن الكتابة وجودة الأسلوب # (أجب عن ثلاث فقط)",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الأول:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "هذا حل المواضع المغلقة من وقاية الرواية في مسائل الهداية التي ألفها جدي وأستاذي مولانا الأعظم أستاذ علماء العالم برهان الشريعة والحق والدين محمود بن صدر الشريعة جزاه الله عني وعن جميع المسلمين خير الجزاء لأجل حفظي.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه ثم بيّن محل إعراب \"خير الجزاء\"",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : اكتب اختلاف الأئمة الكرام في دخول المرفقين والكعبين في حكم الغَسل مدلّلا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : اذكر وجه تاليف \"شرح الوقاية\"",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : لم افتتح الماتن رح كتابه بالآية الكريمة؟ بيّن",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثاني:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "والقيء فقال دما رقيقا إن ساوى البزاق أو مرة أو طعاما أو ماء أو علقا إن كان ملأ الفم لا بلغما أصلا وينقض صاعده ملأ الفم عند أبي يوسف رح وهو يعتبر الاتحاد في المجلس ومحمد رح في السبب فيجمع ما قاء قليلا قليلا وما ليس بحدث ليس بنجس.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : قوله: ما ليس بحدث ليس بنجس- اشرح على نهج الشارح العلام رح",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما حكم الأذان للصلوات الخمس وما حكم الأذان قبل الفجر؟ فصّل",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : ما هي الأقوال في تفسير العمل الكثير؟ اذكر",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الثالث:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "من شرع في فرض فأقيمت له إن لم يسجد للركعة الأولى أو سجد وهو في غير الرباعي أو فيه وضم إليها أخرى قطع واقتدى وإن صلى ثلاثا منه يتمه ثم يقتدي متنفلا إلا في العصر.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه وأوضح الاستثناء في قوله: إلا في العصر",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : ما معنى الزكاة وما نصاب الإبل للزكاة؟ اذكر مرتبا",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما حكم صوم النذر وما تحقيق الشارح رح فيه؟ بيّن",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : على مَن يجب الحج وما حكم جاحده؟",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الرابع:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "وشرط سماع كل واحد منهما لفظ الآخر وحضور حرين أو حر وحرتين مكلفين مسلمين سامعين معا لفظهما فلا يصح إن سمعا متفرقين وصح عند فاسقين أو محدودين في قذف.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٨"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : قوله: فيحرم منه ما يحرم من النسب إلا أم أخته وأخيه – اشرح النص على نهج الشارح العلام رح",
+     "direction": "rtl",
+     "marks": "١٢"
+    },
+    {
+     "type": "subheading",
+     "content": "ج : ما معنى الطلاق وكم قسما له وما هي؟",
+     "direction": "rtl",
+     "marks": "٦"
+    },
+    {
+     "type": "subheading",
+     "content": "د : عرّف الطلاق الصريح والكنائي ممثلا",
+     "direction": "rtl",
+     "marks": "٥"
+    },
+    {
+     "type": "heading",
+     "content": "السؤال الخامس:",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ويعتبر المنشورة لو أشار ببطونها ولو أشار بظهورها فالمضمومة لأنه إذا أشير بالأصابع المنشورة فالعادة أن يكون بطن الكف في جانب المخاطب وإذا عقد بالأصابع يكون بطن الكف في جانب العاقد.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "أ : شكّل النص وترجمه",
+     "direction": "rtl",
+     "marks": "٧"
+    },
+    {
+     "type": "subheading",
+     "content": "ب : أجب عن أيّ ستّ شئت: ٦×٤=٢٤",
+     "direction": "rtl",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "- ١ : ما حكم التوضأ بالماء المنتن؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٢ : ما حكم نقض الضفيرة عند الغسل للمرأة والرجل؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٣ : ما معنى الاعتكاف لغة وشرعا وما حكمه؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٤ : يوم الشك ما هو وما حكم الصوم فيه؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٥ : ما معنى الظهار وما كفّارته؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٦ : ما الاختلاف في مدة الرضاع ؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٧ : ما الفرق بين نكاح المتعة والنكاح المؤقّت؟",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "- ٨ : مَن الناشزة وما حكم نفقتها إن خرجت من بيت الزوج؟",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}

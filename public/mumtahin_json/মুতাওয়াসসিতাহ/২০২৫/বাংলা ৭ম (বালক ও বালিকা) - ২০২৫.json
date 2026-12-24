@@ -1,0 +1,253 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা ৭ম (বালক ও বালিকা) - ২০২৫",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২৫"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৮তম কেন্দ্রীয় পরীক্ষা ১৪৪৬ হিজরী/২০২৫ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "মারহালা: মুতাওয়াসসিতাহ # বিষয়: বাংলা (৭ম) সাহিত্য ও ব্যাকরণ # তারিখ: ১০ শা'বান/ ১০ ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[ সাহিত্য সওগাত - ৬০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি)",
+     "direction": "ltr",
+     "marks": "৩০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) দারুন নদওয়া কী? এখানে বৈঠকে কী কী সিদ্ধান্ত হয়েছিল? বিস্তারিত লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) খলীফা উমর (রা:) রাত্রিবেলা দরিদ্র রমণীর ঘরে যে দৃশ্য দেখতে পেলেন, তার বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'মক্কা বিজয়' রচনায় হযরত মুহাম্মদ সা.-এর চরিত্রের যে পরিচয় পাওয়া যায় তা আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) 'রসুল প্রশস্তি' কবিতায় কার প্রশস্তি করা হয়েছে, কেন? আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) দাসের জীবনের অসারতা আর শহীদী মর্যাদার সুউচ্চ চেতনা সম্পর্কে কবির দৃষ্টিভঙ্গি উল্লেখ কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। প্রসঙ্গ উল্লেখ পূর্বক ব্যাখ্যা কর: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যে ব্যক্তি মানুষের প্রতি দয়া করে না, আল্লাহও তার প্রতি দয়া করেন না।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) মসী ও লেখনী অধিকার করিল শোণিত এবং তরবারির স্থান।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) তাই তো তোমায় ভালোবাসি, তোমার গানে বাজাই বাঁশি, পরাণ ভরে পান করি হায়, তোমার সুধাবাটি।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। সংক্ষেপে উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) 'সায়েদ আহমদ কবীর' কে? তিনি হযরত শাহ জালালের (র:) কী ছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) মানব জীবনের আদর্শগুলো কী কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'এখানে সে স্বাধীন, স্বতন্ত্র' কোথায়, কে স্বাধীন স্বতন্ত্র?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) লেখক গাড়ি ফেল করলেন কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) কাণ্ডারী কোন অবস্থার মাঝে নৌকা ভাসিয়েছে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) পল্লীবর্ষা কবিতার মেঘের রূপ বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ ব্যাকরণ - ৪০ ] (যে কোন ৪টি প্রশ্নের উত্তর দাও:)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। ভাষা বলতে কী বুঝ? সাধু ও চলিত ভাষার পার্থক্য নির্ণয় কর।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। যে কোন ২টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) ব্যাসবাক্যসহ সমাস নির্ণয় কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ডালভাত, মহাজন, পাঁচফোড়ন, প্রাণপ্রিয়, যথারীতি, রত্নগর্ভা, গায়ে হলুদ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নিচের বিশেষ্যগুলোকে বিশেষণ বানাও: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "সোনা, শরৎ, পরিবার, শরীর, বাংলাদেশ, ধর্ম, সমুদ্র।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) এক কথায় প্রকাশ কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "অনেকের মাঝে একজন। অন্তিমকাল উপস্থিত যার। আদব জানে না যে। একই সময়ে বর্তমান। নূপুরের ধ্বনি। দমন করা যায় না যা। ফল পাকলে যে গাছ মরে যায়।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। নিচের বাগধারাগুলোর অর্থ লিখে বাক্য রচনা কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অক্ষরে অক্ষরে, আমড়া কাঠের ঢেঁকি, উভয় সংকট, একাই একশ, কেঁচো খুঁড়তে সাপ, খিচুড়ি পাকানো, গাছে কাঁঠাল গোঁফে তেল।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। ভাব সম্প্রসারণ কর:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "মঙ্গল করিবার শক্তিই ধন, বিলাস ধন নহে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, পুষ্প আপনার জন্য ফোটে না।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। মাদরাসা থেকে বিদায় নেওয়ার প্রাক্কালে তোমার মনের অবস্থা বর্ণনা করে বন্ধুর কাছে একটি পত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, দরিদ্র তহবিল থেকে সাহায্য প্রাপ্তির আবেদন জানিয়ে তোমার মাদরাসার মুহতামিম সাহেবের কাছে একটি দরখাস্ত লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। নিচের যে কোন একটি বিষয় অবলম্বনে অনূর্ধ্ব ২০০ শব্দের একটি রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আদর্শ মহামানব হযরত মুহাম্মদ সা.।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বাংলাদেশের সোনালী আঁশ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) মানব সভ্যতায় কাগজের অবদান।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) শৃঙ্খলা ও নিয়মানুবর্তিতা।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

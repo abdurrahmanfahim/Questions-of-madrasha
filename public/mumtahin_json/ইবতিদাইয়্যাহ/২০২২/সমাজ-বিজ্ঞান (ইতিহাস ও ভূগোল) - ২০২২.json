@@ -1,0 +1,393 @@
+{
+ "papers": [
+  {
+   "title": "সমাজ-বিজ্ঞান (ইতিহাস ও ভূগোল) - ২০২২",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "ইবতিদাইয়্যাহ-৬ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা : ইবতিদাইয়্যাহ # বিষয় : সমাজ-বিজ্ঞান (ইতিহাস ও ভূগোল)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ১২শা'বান/১৬ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান : ১০০ # 'ক' বিভাগ : ইতিহাস",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ১। সঠিক উত্তরটি উত্তরপত্রে লেখ। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোন অভিযান থেকে সুলতান মাহমুদ আর্থিকভাবে সবচেয়ে বেশি লাভবান হন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) মুলতান অভিযান। (ii) কনৌজ অভিযান। (iii) কালিঞ্জের অভিযান। (iv) সোমনাথ অভিযান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) দিল্লিতে সর্বপ্রথম কোন মহিলা সিংহাসনে অধিষ্ঠিত হন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) সুলতানা রাজিয়া। (ii) নূরজাহান। (iii) চাঁদ সুলতানা। (iv) ইন্দিরা গান্ধী।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) ইসলাম খান বাংলার রাজধানী রাজমহল থেকে কোথায় স্থানান্তর করেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) চট্টগ্রাম। (ii) সোনারগাঁও। (iii) ঢাকা। (iv) রাজবাড়ি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কে সর্বপ্রথম ফার্সি ভাষায় কুরআন মজিদের অনুবাদ করেছিলেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) মুজাদ্দিদে আলফে সানী (রহ.)। (ii) শাহ ওয়ালিউল্লাহ (রহ.)। (iii) শাহ আবদুল আযীয (রহ.)। (iv) শাহ রফী উদ্দিন (রহ.)।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) হাজী শরীয়তুল্লাহ (রহ:)-এর আন্দোলনকে বলা হয়-",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) ফকির আন্দোলন। (ii) ফরায়েজী আন্দোলন। (iii) নীল আন্দোলন। (iv) স্বাধীনতা আন্দোলন।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ২। শূন্যস্থানে প্রযোজ্য শব্দ বা শব্দসমূহ উত্তরপত্রে লেখ। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) দিল্লির কুতুব মিনারের নির্মাণ কাজ শেষ করেন .........।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) উত্তর আফ্রিকার পর্যটক ......... আলাউদ্দীন খিলজীকে দিল্লির শ্রেষ্ঠ সুলতান বলে বর্ণনা করেছেন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) মুহাম্মদ বিন তুঘলক......... দাক্ষিণাত্যের দেবগিরিতে রাজধানী স্থানান্তর করেন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) বাংলা পুনর্দখলের জন্য ফিরোজশাহ তুঘলক......... ও সেকান্দার শাহের বিরুদ্ধে অভিযান করেন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) সুলতান............সরল ও অনাড়ম্বর জীবন যাপনের জন্য ফকির বাদশাহ নামে পরিচিত।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৩। সংক্ষেপে উত্তর দাও :(যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সিংহলের রাজার পাঠানো উপঢৌকন কোথায় এবং কাদের দ্বারা লুণ্ঠিত হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) আলতামাশ কেন তাঁর কন্যা রাজিয়াকে উত্তরাধিকারী মনোনীত করেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) কীভাবে সম্রাট হুমায়ুনের মৃত্যু হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) ফকির বিদ্রোহ কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) সম্রাট আওরঙ্গজেব পর্যন্ত মুঘল সম্রাটদের নাম ধারাবাহিকভাবে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) গিয়াসুদ্দীন তুঘলক কীভাবে বাংলাকে তিন ভাগে ভাগ করেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) সুলতান মাহমুদের অভিযানকালে পাঞ্জাব ও কনৌজের রাজাদের নাম কী ছিল?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৪। রচনামূলক প্রশ্নের উত্তর দাও : (যে কোন ৩টি) [১০×৩=৩০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) আরবদের সিন্ধু অভিযানের কারণ ও ফলাফল বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কুতুবুদ্দীন আইবেকের সংক্ষিপ্ত জীবনী ও কৃতিত্ব বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) মুঘল সাম্রাজ্যের প্রতিষ্ঠাতা কে? তিনি কীভাবে এ সাম্রাজ্য প্রতিষ্ঠা করেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) শাহ ওয়ালিউল্লাহ মুহাদ্দিসে দেহলবী রহ. এর জীবনী আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) ফরায়েজী আন্দোলনের বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "'খ' বিভাগ : ভূগোল",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৫। সঠিক উত্তরটি উত্তরপত্রে লেখ। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোনটি ব্যক্তিগত সম্পদ ?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) বিদ্যালয়। (ii) নদী। (iii) কৃষকের জমি। (iv) রেলগাড়ি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বাংলাদেশের প্রধান খনিজ সম্পদ কোনটি?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) চুনা পাথর। (ii) কয়লা। (iii) প্রাকৃতিক গ্যাস। (iv) খনিজ তেল।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বাংলাদেশের প্রধান বৃহৎ শিল্প কোনটি?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) ঔষধ শিল্প। (ii) চিনি শিল্প। (iii) পাট শিল্প। (iv) কাগজ শিল্প।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) বাংলাদেশের সম্পদগুলোকে প্রধানত কয় শ্রেণিতে ভাগ করা যায়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) তিন শ্রেণিতে। (ii) চার শ্রেণিতে। (iii) পাঁচ শ্রেণিতে। (iv) ছয় শ্রেণিতে।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) কোনটি রাষ্ট্রীয় সম্পদ?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(i) রাস্তাঘাট। (ii) তাঁতির তাঁত। (iii) জেলের জাল। (iv) পারিবারিক বাগান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৬। শূন্যস্থানে প্রযোজ্য শব্দ বা শব্দসমূহ উত্তরপত্রে লেখ। [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) ব্যক্তির ......... সাধনের জন্যই সমাজ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) অনেক রাষ্ট্রীয় সম্পদ ......... ভিত্তি হিসেবে অবদান রাখে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) তামাকের ........ স্বাস্থ্যের জন্য খুব ক্ষতিকর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) ........পৃথিবীর বৃহত্তম পাটকল।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) তাঁত শিল্প বাংলাদেশের একটি ঐতিহ্যবাহী .........শিল্প।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৭। সংক্ষেপে উত্তর দাও (যে কোন ৫টি) : [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) মানুষকে সামাজিক জীব বলা হয় কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) প্রাচীনকালে ফিনিশীয়রা কীভাবে লিখন পদ্ধতির প্রচলন শুরু করে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) রাষ্ট্র পরিচালনা ও উন্নত জীবন যাপনের জন্য কয়টি গুণ থাকা প্রয়োজন? গুণগুলো কী কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) যাতায়াত ব্যবস্থা দ্বারা আমরা কী কী সুবিধা পাই?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) পরিবেশ সংরক্ষণে গাছপালা কীভাবে সাহায্য করে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) প্রাচীনকালের মানুষের বাসস্থান কী রকম ছিল?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) বাংলাদেশে কয়টি প্রশাসনিক বিভাগ রয়েছে? সেগুলো কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন : ৮। রচনামূলক প্রশ্নের উত্তর দাও : (যে কোন ৩টি) [১০×৩=৩০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) মধ্যযুগে সামাজিক পরিবর্তনের ধারা আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) ধাতুর তৈরি যন্ত্রপাতি ও হাতিয়ারসমূহের সাথে পাথরের তৈরি যন্ত্রপাতি ও হাতিয়ারসমূহের তুলনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নাগরিক হিসেবে আমাদের রাষ্ট্রের প্রতি কী কী কর্তব্য রয়েছে? সংক্ষেপে উল্লেখ কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) রাষ্ট্রীয় সম্পদ কীভাবে ব্যবহার ও সংরক্ষণ করা উচিত?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) বাংলাদেশের প্রধান কৃষি সম্পদ কী কী? এগুলোর যে কোন একটির বিবরণ দাও।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

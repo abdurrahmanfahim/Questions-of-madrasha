@@ -1,0 +1,264 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা ৭ম (বালক ও বালিকা) - ২০২৩",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২৩"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৬তম কেন্দ্রীয় পরীক্ষা ১৪৪৪ হিজরী/২০২৩ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "মারহালা: মুতাওয়াসসিতাহ # বিষয়: বাংলা (৭ম) সাহিত্য ও ব্যাকরণ # তারিখ: ৮ শা'বান/ ১ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[ সাহিত্য সওগাত - ৬০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। যে কোন ৩টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "৩০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) 'শাসকের সেবা' রচনা অবলম্বনে হযরত ওমর (রা.)-এর চরিত্র মাহাত্ম্য বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) সৃষ্টির সেবা সম্পর্কে ইসলামের নির্দেশ কী? আলোচনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) হযরত মুহাম্মদ (সা.) কীভাবে মক্কা বিজয় করলেন তা সংক্ষেপে লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কবি পল্লীবর্ষার যে রূপ বর্ণনা করেছেন তা নিজের ভাষায় লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) 'আহ্বান' কবিতার সারমর্ম লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। প্রসঙ্গ উল্লেখ পূর্বক ব্যাখ্যা কর: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) বিশ্ববাসী, আনন্দ সংবাদ শ্রবণ কর, শান্তির বার্তাবহ আসিতেছেন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) বিশ্বস্রষ্টাকে উপলব্ধি করাই জীবনের পরম আদর্শ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) অতীত মোদের গৌরবভরা, উজ্জ্বল বর্তমান,",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "ভবিষ্যতের দিশারী আমরা খালেদের খান্দান।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। সংক্ষেপে উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোন ঘটনায় সুরাকা ইসলাম কবুল করল এবং কীভাবে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) স্পেনে কীভাবে স্ত্রী শিক্ষা সম্প্রসারিত হয়েছিল?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'পুস্তকের ব্যাপারেও সমবায়নীতি আবশ্যক' কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কোন দৃশ্য দেখে মনে হয়েছিল যেন বেহেশত দুনিয়ায় নেমে এসেছে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) জুম'আর দিনে মুমিন কীভাবে দু'জাহানের সফলতা খুঁজে পায়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) কবি বাংলাদেশের কিশোরদের কাছে কী কী আশা করেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ ব্যাকরণ - ৪০ ] (৪ নং প্রশ্নসহ যে কোন ৪টি প্রশ্নের উত্তর দাও:)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। ব্যাকরণের সংজ্ঞা দাও। ব্যাকরণের প্রয়োজনীয়তা লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। যে কোন ২টি প্রশ্নের উত্তর দাও:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) সন্ধি বিচ্ছেদ কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "চাষাবাদ, বজ্জাত, কারাগার, পদ্ধতি, নিশ্ছিদ্র, উত্থাপন, বৃষ্টি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কারক ও বিভক্তি নির্ণয় কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "<u>আবদুর রহিম</u> <u>মাদরাসায়</u> যায়। <u>ফুলে</u> মধু আছে। <u>ট্রেন</u> <u>ঢাকা</u> ছাড়ল। <u>খালেদকে</u> চা দাও। <u>টাকায়</u> কি না হয়। <u>তৃষ্ণার্তকে</u> পানি দাও। <u>কাচের</u> জিনিস সহজে ভেঙ্গে যায়।",
+     "direction": "ltr"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) বাক্য সংকোচন কর: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "অশ্বের চালক। আয় অনুসারে ব্যয় করে যে। কোথাও উঁচু কোথাও নিচু। চৈত্র মাসের ফসল। তীর ছোঁড়ে যে। পূর্বে ঘটেনি যা। সেবা করার ইচ্ছা।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। নিচের শব্দগুলোর ২টি করে প্রতিশব্দ লেখ: (যে কোন ৫টি)",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অন্ধকার, কিরণ, অগ্নি, আকাশ, কন্যা, চন্দ্র, পর্বত।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। ভাব সম্প্রসারণ কর:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "পরিশ্রম সৌভাগ্যের প্রসূতি।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, কীর্তিমানের মৃত্যু নাই।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। মাদরাসার কোনো অনুষ্ঠানের বিবরণ দিয়ে বন্ধুর নিকট একটি পত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, তোমার গ্রামে নলকূপ স্থাপনের জন্য চেয়ারম্যান সাহেবের নিকট একখানা দরখাস্ত লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। নিচের যে কোন একটি বিষয় অবলম্বনে অনূর্ধ্ব ২০০ শব্দের একটি রচনা লেখ:",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) হযরত আবু বকর সিদ্দিক রা.।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) পল্লী উন্নয়ন।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) শরীরচর্চা।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) কম্পিউটার বিজ্ঞানের বিস্ময়কর অবদান।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) শীতের সকাল।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

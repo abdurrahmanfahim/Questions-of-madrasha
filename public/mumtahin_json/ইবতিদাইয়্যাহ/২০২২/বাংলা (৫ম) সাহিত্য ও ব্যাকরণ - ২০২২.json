@@ -1,0 +1,254 @@
+{
+ "papers": [
+  {
+   "title": "বাংলা (৫ম) সাহিত্য ও ব্যাকরণ - ২০২২",
+   "folderPath": [
+    "ইবতিদাইয়্যাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ — বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "ইবতিদাইয়্যাহ-৪ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "মারহালা : ইবতিদাইয়্যাহ # বিষয় : বাংলা (৫ম) সাহিত্য ও ব্যাকরণ # তারিখ: ৯ শা'বান/ ১৩ মার্চ # সময় : ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান : ১০০",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "[ সাহিত্য : মান - ৬০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১। কবির নামসহ 'মুনা'জাত' অথবা 'উত্তম ও অধম' কবিতার প্রথম ৮ লাইন মুখস্থ লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২। শব্দার্থ লেখ : (যে কোন ১০টি) [১×১০=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "পৌত্তলিক, চরণে, জনপদ, মন্থন, ইত্যবসরে, ভূধর, বলিষ্ঠ, আনত, রোমাঞ্চ, কিরণ, অঙ্কুর, নাস্তিকতা।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩। বাক্য রচনা কর : (যে কোন ৫টি) [১×৫=৫]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "প্রসার, প্রতাপ, প্রকৃত, পিপাসিত, দ্বারে, ফ্যাশন, ক্রোশ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪। যে কোন ৩টি প্রশ্নের উত্তর দাও : [৬×৩=১৮]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) 'নদীর সঙ্গে এ দেশের মানুষের গভীর মিতালি' কথাটির অর্থ কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) হযরত আলী (রা:) কে 'আসাদুল্লাহ' উপাধি দেওয়া হল কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) 'অ্যাপোলো-১১' এর চাঁদে অভিযানের সংক্ষিপ্ত বর্ণনা দাও।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) 'নয়া যমানা' কবিতার আলোকে বর্তমানে আমাদের মুসলিমদের অবস্থা বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) 'আজান' কবিতাটির সারমর্ম নিজের ভাষায় লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও : (যে কোন ৫টি) [২×৫=১০]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কোন চারটি কথা নবীজী (সা:) বিশেষভাবে মনে রাখতে বলেছেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) আবদুল করিম দোকান ছেড়ে বাড়ি গেল না কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) পল্লী সাহিত্য অবহেলিত কেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) বীজ কীভাবে দেশ থেকে দেশান্তরে ছড়িয়ে পড়ে?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) আজান শুনলে মনের কী অবস্থা হয়?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(চ) শিক্ষক হঠাৎ ভেবে কী বললেন?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "(ছ) কি কাজ করলে সোনার মতো দামী হওয়া যায় এবং রাজার সম্মান লাভ করা যায়?",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ : (যে কোন ১টি) [১×৭=৭]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) পল্লী সাহিত্যে পল্লী জননীর সকল সন্তানেরই সমান অধিকার।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) প্রাণের চেয়ে মান বড়, আমি বোঝাব শাহানশাহে।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "instruction",
+     "content": "[ ব্যাকরণ : মান - ৪০ ]",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৭। যে কোন ২টি প্রশ্নের উত্তর দাও : [৬×২=১২]",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) গঠন অনুসারে বাক্য কত প্রকার ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কারক কাকে বলে? উহা কত প্রকার ও কী কী?",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) সন্ধি বিচ্ছেদ কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "কারাগার, শুভেচ্ছা, নবোঢ়া, অত্যাচার, নায়ক, যাবজ্জীবন, বিজ্ঞ, সংলাপ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৮। বাক্য সংকোচন কর : (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "আপনার রঙ লুকায় যে। একই গুরুর শিষ্য। গুণীর কদর করেন যিনি। দিবসের মধ্যভাগ। ময়ূরের ডাক। যার চক্ষু লজ্জা নেই। যার কাজ করার শক্তি আছে। যে দেশকে ভালবাসে। হনন করার ইচ্ছা।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৯। তোমার মাদরাসার কোন অনুষ্ঠানের বিবরণ জানিয়ে বন্ধুর নিকট একটি পত্র লেখ।",
+     "direction": "ltr",
+     "marks": "১০"
+    },
+    {
+     "type": "paragraph",
+     "content": "অথবা, ছাড়পত্র চেয়ে তোমার মাদরাসার মুহতামিম সাহেবের নিকট একটি আবেদনপত্র লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১০। যে কোন একটি বিষয় অবলম্বনে রচনা লেখ :",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) পাট",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) ছাত্র জীবনের দায়িত্ব ও কর্তব্য",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) পিতা-মাতার প্রতি কর্তব্য",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঘ) ঋতুরাজ বসন্ত",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ঙ) আমাদের গ্রাম।",
+     "direction": "ltr",
+     "marks": null
+    }
+   ]
+  }
+ ]
+}

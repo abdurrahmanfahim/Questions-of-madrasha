@@ -1,0 +1,212 @@
+{
+ "papers": [
+  {
+   "title": "নাহবেমীর - ২০১৭",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০১৭"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪০তম কেন্দ্রীয় পরীক্ষা-১৪৩৮ হি./২০১৭ঈ.",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ইলমুন নাহব # কিতাব: নাহবেমীর",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ............ /............ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের বাক্যগুলোর মধ্য হতে ৪টি اسم ও ৪টি فعل নির্ণয় কর এবং প্রত্যেকটির علامت বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) سيقول السفهاء من الناس (٢) قد ضربوا في داركم (٣) المسلمون سوف ينصرون (٤) المعلمان الجديدان في المدرسة (٥) اقرئوا كتبكم (٦) هو رجل كوفي (٧) فليعبدوا رب هذا البيت.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নীচের মিছালগুলোতে مركب غير مفيد ও مركب مفيد-এর প্রকার নির্ণয় কর: (যে কোন ৬টি)",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) نصر أبي (٢) هذا الكتاب (٣) افعل ما شئت (٤) هل بلغت؟ (٥) لعل أمي حاضرة (٦) المروحة الجديدة (٧) كتاب راشد (٨) محمود حسن (٩) راهويه.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) الحمد لله বাক্যটি خبرية না انشائية নির্ণয় করে তারকীব কর।",
+     "direction": "ltr",
+     "marks": "৪"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের মিছালসমূহ হতে ৪টি معرب ও ৪টি مبنى-এর প্রকার নির্ণয় কর:",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) أولئك على هدى من ربهم (٢) المؤمنات يشهدن (٣) لا إكراه في الدين (٤) يا خادم تعال (٥) ما كتب أحمد إلى الآن (٦) كتابي (٧) اهدنا الصراط المستقيم.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) مؤنث কাকে বলে? علامت مؤنث কয়টি ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) لفظا (শাব্দিকভাবে) جمع কত প্রকার ও কী কী? উদাহরণসহ বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": "৪"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের শব্দগুলো ১৬ প্রকারের কোন প্রকার এবং এগুলোর اعراب কী? মিছাল দ্বারা বুঝিয়ে দাও: (যে কোনো ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "لقمان - مخطوبات - سوداء - أبو الهاشم - الداعي - ولي - مفلحون - هزوا - غلامان.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) কাকে বলে? মিছালসহ লেখ: (যে কোনো ৪টি)",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) مفرد (٢) مسند (٣) تمنى (٤) مفعول ما لم يسم فاعله (٥) مفعول له (٦) مؤنث لفظي (٧) جمع كثرت.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) لائے نفى جنس কাকে বলে এবং কী কী আমল করে? نكره مفرد কাকে বলে? مفرد শব্দটি কয়টি বিষয়ের বিপরীতে ব্যবহার হয় এবং তা কী কী?",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) افعال مدح و ذم-এর فاعل-এর জন্যে কী কী শর্ত? মিছালসহ উল্লেখ কর।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) নীচের বাক্যগুলোতে হরকত লাগিয়ে কীসের মিছাল উল্লেখ কর: (যে কোন ২টি)",
+     "direction": "ltr",
+     "marks": "৪"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) جاءني ذو ضربك (٢) ضرب زيد رأسه (٣) ذهب بكر أبو عمرو (٤) أسلمت لأدخل الجنة.",
+     "direction": "rtl"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নীচের প্রশ্নগুলোর উত্তর দাও: (যে কোন ৪টি)",
+     "direction": "ltr",
+     "marks": "১৬"
+    },
+    {
+     "type": "paragraph",
+     "content": "(১) جملہ ظرفیہ কাকে বলে?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(২) صلہ কাকে বলে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৩) فعل কখন تمييز-কে نصب দেয়?",
+     "direction": "rtl"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৪) تاکید কত প্রকার ও কী কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৫) عطف بيان কাকে বলে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৬) غير منصرف কাকে বলে?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "(৭) يا راكبا سيارة কীসের মিছাল?",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) তারকীব কর: (যে কোন ৩টি)",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "paragraph",
+     "content": "(١) والله لأضربن زيدا (٢) أسلمت كي أدخل الجنة (٣) يا رجلا خذ بيدي (٤) جاءني القوم حاشا زيد (٥) أريد أن تقوم.",
+     "direction": "rtl"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) مستثنى مفرغ কাকে বলে? মিছালসহ বুঝিয়ে দাও।",
+     "direction": "ltr",
+     "marks": "৪"
+    }
+   ]
+  }
+ ]
+}

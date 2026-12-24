@@ -1,0 +1,190 @@
+{
+ "papers": [
+  {
+   "title": "মালাবুদ্দা মিনহু - ২০২২",
+   "folderPath": [
+    "মুতাওয়াসসিতাহ",
+    "২০২২"
+   ],
+   "blocks": [
+    {
+     "type": "school-name",
+     "content": "৪৫তম কেন্দ্রীয় পরীক্ষা ১৪৪৩ হিজরী/২০২২ ঈসাব্দ",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ # (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড) # মারহালা: মুতাওয়াসসিতাহ # বিষয়: ফিক্বহে ইসলামী",
+     "direction": "ltr"
+    },
+    {
+     "type": "instruction",
+     "content": "কিতাব: মা-লা-বুদ্দা মিনহু # তারিখ: ৯ শা'বান/১৩ মার্চ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # (যে কোন ৩টি প্রশ্নের উত্তর দাও)",
+     "direction": "ltr"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ১।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) উযূর সুন্নাতসমূহ লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) গোসলের ফরয কয়টি ও কী কী? উল্লেখ করে গোসলের সুন্নাতসমূহ বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) গোসল ফরয হওয়ার কারণসমূহ বর্ণনা কর।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ২।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) নামায ফরয হওয়ার শর্ত কয়টি ও কী কী? আসর ও মাগরিবের শেষ ওয়াক্ত সম্পর্কে ইমামগণের মতামত কী? লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) নামাযের সুন্নাতসমূহ হতে ১২টি সুন্নাত লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) شروط نماز (নামাযের শর্তসমূহ) কী কী? عورت-এর ব্যাপারে পুরুষ ও মহিলাদের মাঝে পার্থক্যসহ লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৩।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) যাকাত কাদের উপর ফরয? مصارف زكٰوة (যাকাত পাওয়ার উপযুক্ত ব্যক্তি) কে কে? বিস্তারিত লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) مال ضمار কাকে বলে? مال ضمار-এর হুকুম কী? বিস্তারিত লেখ।",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) صاع-এর পরিমাণ সম্পর্কে ইমামগণের মতামত লেখ।",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৪।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "subheading",
+     "content": "(ক) কী কী কারণে রোযা ভঙ্গ হয়, তবে কাফফারা ওয়াজিব হয় না? সাজিয়ে লেখ।",
+     "direction": "ltr",
+     "marks": "১৪"
+    },
+    {
+     "type": "subheading",
+     "content": "(খ) অসুস্থ ও মুসাফিরের জন্য রোযা রাখা কখন উত্তম, কখন অনুত্তম এবং রোযা ভঙ্গ করা কখন জায়েয ও কখন ওয়াজিব?",
+     "direction": "ltr",
+     "marks": "১২"
+    },
+    {
+     "type": "subheading",
+     "content": "(গ) صوم وصال ও صوم دهر ও صيام داود কাকে বলে? এগুলোর হুকুম কী?",
+     "direction": "ltr",
+     "marks": "৬"
+    },
+    {
+     "type": "heading",
+     "content": "প্রশ্ন: ৫।",
+     "direction": "ltr",
+     "marks": null
+    },
+    {
+     "type": "paragraph",
+     "content": "যে কোন ৮টি প্রশ্নের উত্তর দাও: — ৮×৪=৩২",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১. মুসল্লীর শরীরে বা কাপড়ে যদি নাপাক লেগে যায় আর পাক করার জন্য পানির ব্যবস্থা না থাকে, অথবা পানি ব্যবহারের শক্তি না থাকে, তখন নামাযের হুকুম কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "২. উযূ ব্যতীত কুরআন শরীফ স্পর্শ করা, পাঠ করা এবং জানাবাত, হায়েয ও নিফাছ অবস্থায় কুরআন শরীফ পাঠ করা, মসজিদে গমন করা ইত্যাদির হুকুম কী? সুন্দর করে লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৩. ফজরের ফরয নামাযের মাসনূন কিরাআত কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৪. নাবালেগ ছেলের জানাযার দু'আটি আরবীতে লেখ।",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৫. জানাযার নামায পড়া ব্যতীত মৃতকে দাফন করা হলে করণীয় কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৬. মুসাফির ও ঘরে নামায আদায়কারীর আযানের হুকুম কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৭. صوم-এর পারিভাষিক অর্থ কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৮. সাজদায়ে সাহু করার পদ্ধতি কী?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "৯. মৃত্যুমুখে পতিত ব্যক্তির নিকটে কী কী আমল করা উচিত?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১০. মৃত ব্যক্তির ছেলে ও পিতার মধ্যে জানাযার নামাযের ইমামতের জন্য কে অধিক উত্তম?",
+     "direction": "ltr"
+    },
+    {
+     "type": "paragraph",
+     "content": "১১. مسبوق - مدرک - منفرد ও لاحق কাকে বলে?",
+     "direction": "rtl"
+    }
+   ]
+  }
+ ]
+}
