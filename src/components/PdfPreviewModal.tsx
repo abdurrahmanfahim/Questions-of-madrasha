@@ -16,6 +16,7 @@ import {
   FileText,
   Copy,
   Check,
+  MoreVertical,
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -29,6 +30,8 @@ import {
 } from '../utils/markdownDownloader';
 import { MarkdownViewer } from './MarkdownViewer';
 import { AppsPromoStrip } from './AppsPromoStrip';
+import { MumtahinButton } from './MumtahinButton';
+import { canOpenInMumtahin } from '../utils/mumtahinHandoff';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -44,6 +47,8 @@ interface PdfPreviewModalProps {
   isBookmarked: boolean;
   onToggleBookmark: (entryId: string) => void;
   onOpenAppsModal: () => void;
+  onOpenInMumtahin: (entryId: string) => void;
+  openingMumtahinEntryId: string | null;
 }
 
 type ViewerStatus = 'loading' | 'ready' | 'missing' | 'error';
@@ -150,6 +155,8 @@ export function PdfPreviewModal({
   isBookmarked,
   onToggleBookmark,
   onOpenAppsModal,
+  onOpenInMumtahin,
+  openingMumtahinEntryId,
 }: PdfPreviewModalProps) {
   const [mode, setMode] = useState<PreviewMode>(initialMode);
   const [status, setStatus] = useState<ViewerStatus>('loading');
@@ -167,8 +174,10 @@ export function PdfPreviewModal({
   const [mdStatus, setMdStatus] = useState<ViewerStatus>('loading');
   const [mdText, setMdText] = useState<string | null>(null);
   const [mdCopied, setMdCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const wasOpenRef = useRef(false);
 
   // Sync initialMode whenever the modal opens freshly (preserve user's chosen mode across prev/next)
@@ -181,12 +190,28 @@ export function PdfPreviewModal({
     }
   }, [entry, initialMode]);
 
-  // Reset scroll when switching modes or entries
+  // Reset scroll and menu when switching modes or entries
   useEffect(() => {
     scrollContainerRef.current?.scrollTo({ top: 0 });
     setDownloadNotice(null);
     setMdCopied(false);
+    setMenuOpen(false);
   }, [mode, entry]);
+
+  // Close overflow menu on outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (
+        menuContainerRef.current &&
+        !menuContainerRef.current.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [menuOpen]);
 
   // Track viewer container width for crisp fit-width rendering on rotation/resize
   useEffect(() => {
@@ -330,13 +355,19 @@ export function PdfPreviewModal({
   useEffect(() => {
     if (!entry) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (menuOpen) {
+          setMenuOpen(false);
+          return;
+        }
+        onClose();
+      }
       if (e.key === 'ArrowLeft' && canPrev) onNavigate('prev');
       if (e.key === 'ArrowRight' && canNext) onNavigate('next');
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [entry, canPrev, canNext, onClose, onNavigate]);
+  }, [entry, canPrev, canNext, menuOpen, onClose, onNavigate]);
 
   const handleZoomOut = useCallback(() => {
     setZoom((prev) => Math.max(MIN_ZOOM, Math.round((prev - ZOOM_STEP) * 100) / 100));
@@ -430,37 +461,106 @@ export function PdfPreviewModal({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => onToggleBookmark(entry.id)}
-              aria-label={isBookmarked ? 'বুকমার্ক সরান' : 'বুকমার্ক করুন'}
-              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
-                isBookmarked
-                  ? 'border-[var(--bronze)] bg-[var(--surface-subtle)] text-[var(--bronze)]'
-                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <Bookmark className="h-4 w-4" fill={isBookmarked ? 'currentColor' : 'none'} />
-            </button>
+            {canOpenInMumtahin(entry.id) && (
+              <MumtahinButton
+                variant="header"
+                busy={openingMumtahinEntryId === entry.id}
+                onClick={() => onOpenInMumtahin(entry.id)}
+                ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
+              />
+            )}
             <button
               type="button"
               onClick={mode === 'markdown' ? handleDownloadMarkdown : handleDownloadPdf}
-              className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:px-4 sm:text-sm"
+              aria-label={mode === 'markdown' ? 'মার্কডাউন ডাউনলোড করুন' : 'PDF ডাউনলোড করুন'}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-2.5 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4" />
-              <span>{mode === 'markdown' ? 'ডাউনলোড (.md)' : 'ডাউনলোড'}</span>
+              <span className="hidden sm:inline">{mode === 'markdown' ? 'ডাউনলোড (.md)' : 'ডাউনলোড'}</span>
+              <span className="sm:hidden">{mode === 'markdown' ? '.md' : 'PDF'}</span>
             </button>
-            {mode === 'pdf' && status === 'ready' && (
-              <a
-                href={blobUrl || fileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] sm:inline-flex"
-                aria-label="নতুন ট্যাবে খুলুন"
+
+            <div ref={menuContainerRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label="আরও বিকল্প"
+                aria-haspopup="menu"
+                aria-expanded={menuOpen}
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95"
               >
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
+                <MoreVertical className="h-4 w-4" />
+              </button>
+
+              {menuOpen && (
+                <div
+                  role="menu"
+                  className="nav-fade-in absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-xl"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      onToggleBookmark(entry.id);
+                      setMenuOpen(false);
+                    }}
+                    className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
+                  >
+                    <Bookmark
+                      className={`h-4 w-4 shrink-0 ${
+                        isBookmarked ? 'text-[var(--bronze)]' : 'text-[var(--ink-secondary)]'
+                      }`}
+                      fill={isBookmarked ? 'currentColor' : 'none'}
+                    />
+                    <span>{isBookmarked ? 'বুকমার্ক থেকে সরান' : 'বুকমার্কে সংরক্ষণ করুন'}</span>
+                  </button>
+
+                  {mode === 'pdf' ? (
+                    <>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void handleDownloadMarkdown();
+                        }}
+                        className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
+                      >
+                        <FileText className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
+                        <span>মার্কডাউন (.md) ডাউনলোড</span>
+                      </button>
+                      {status === 'ready' && (
+                        <a
+                          href={blobUrl || fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
+                        >
+                          <ExternalLink className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
+                          <span>নতুন ট্যাবে PDF খুলুন</span>
+                        </a>
+                      )}
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        void handleDownloadPdf();
+                      }}
+                      className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
+                    >
+                      <Download className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
+                      <span>PDF ডাউনলোড করুন</span>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={onClose}
@@ -551,33 +651,23 @@ export function PdfPreviewModal({
           )}
 
           {mode === 'markdown' && mdStatus === 'ready' && mdText && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleCopyMarkdown}
-                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                {mdCopied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
-                    <span className="text-[var(--accent)]">কপি হয়েছে</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>কপি</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadMarkdown}
-                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>.md নামান</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleCopyMarkdown}
+              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {mdCopied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <span className="text-[var(--accent)]">কপি হয়েছে</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>কপি করুন</span>
+                </>
+              )}
+            </button>
           )}
         </div>
 
@@ -662,6 +752,10 @@ export function PdfPreviewModal({
 
               {mdStatus === 'ready' && mdText && (
                 <div className="px-3 py-4 sm:px-6 sm:py-6">
+                  <div className="mx-auto mb-3 flex max-w-3xl items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]" />
+                    <span>ব্যবহারের আগে মূল কপির (PDF) সাথে মিলিয়ে নিন।</span>
+                  </div>
                   <MarkdownViewer markdown={mdText} />
                 </div>
               )}

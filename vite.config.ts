@@ -48,8 +48,8 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**'],
-        navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /মখযানুল/, /^\/markdown\//],
+        globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
+        navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {
