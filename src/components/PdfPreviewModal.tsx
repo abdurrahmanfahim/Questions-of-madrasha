@@ -187,6 +187,7 @@ export function PdfPreviewModal({
   const [mdText, setMdText] = useState<string | null>(null);
   const [mdCopied, setMdCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bookmarkToast, setBookmarkToast] = useState<string | null>(null);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const pdfPagesWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -224,6 +225,16 @@ export function PdfPreviewModal({
     setMdCopied(false);
     setMenuOpen(false);
   }, [mode, entry]);
+
+  useEffect(() => {
+    setBookmarkToast(null);
+  }, [entry]);
+
+  useEffect(() => {
+    if (!bookmarkToast) return;
+    const timer = window.setTimeout(() => setBookmarkToast(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [bookmarkToast]);
 
   // Close overflow menu on outside click
   useEffect(() => {
@@ -546,7 +557,7 @@ export function PdfPreviewModal({
 
   const handleDownloadText = async () => {
     setDownloadNotice(null);
-    const result = await downloadEntryText(entry, mdText);
+    const result = await downloadEntryText(entry, markdownCache.get(entry.id) ?? null);
     if (result === 'missing') {
       setDownloadNotice('এই প্রশ্নটির লিখিত ফাইল (.txt) পাওয়া যায়নি।');
     }
@@ -562,6 +573,20 @@ export function PdfPreviewModal({
       setDownloadNotice('কপি করা যায়নি, ডাউনলোড বাটন ব্যবহার করুন।');
     }
   };
+
+  const handleBookmark = () => {
+    setBookmarkToast(isBookmarked ? 'বুকমার্ক থেকে সরানো হলো' : 'বুকমার্কে রাখা হলো');
+    onToggleBookmark(entry.id);
+  };
+
+  const hasMumtahin = canOpenInMumtahin(entry.id);
+  const hasMenu = Boolean(onToggleSelect) || (mode === 'pdf' && status === 'ready');
+  const secondaryAction =
+    'inline-flex cursor-pointer items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95';
+  const barAction = `${secondaryAction} min-h-[56px] min-w-0 flex-1 flex-col gap-1 px-1 text-[11px] leading-tight`;
+  const headerAction = `${secondaryAction} h-9 gap-1.5 whitespace-nowrap px-3 text-xs`;
+  const arrowButton =
+    'inline-flex h-11 w-10 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] disabled:cursor-not-allowed disabled:opacity-35';
 
   const pageNumbers = numPages > 0 ? Array.from({ length: numPages }, (_, i) => i + 1) : [];
 
@@ -610,25 +635,40 @@ export function PdfPreviewModal({
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-            {canOpenInMumtahin(entry.id) && (
-              <MumtahinButton
-                variant="header"
-                busy={openingMumtahinEntryId === entry.id}
-                onClick={() => onOpenInMumtahin(entry.id)}
-                ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
-              />
-            )}
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <button type="button" onClick={handleDownloadPdf} className={headerAction}>
+                <Download className="h-4 w-4" />
+                <span>PDF ডাউনলোড</span>
+              </button>
+              <button type="button" onClick={handleDownloadText} className={headerAction}>
+                <FileText className="h-4 w-4" />
+                <span>টেক্সট ডাউনলোড</span>
+              </button>
+              {hasMumtahin && (
+                <MumtahinButton
+                  variant="header"
+                  busy={openingMumtahinEntryId === entry.id}
+                  onClick={() => onOpenInMumtahin(entry.id)}
+                  ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
+                />
+              )}
+            </div>
+
             <button
               type="button"
-              onClick={mode === 'markdown' ? handleDownloadText : handleDownloadPdf}
-              aria-label={mode === 'markdown' ? 'লিখিত প্রশ্ন (.txt) ডাউনলোড করুন' : 'PDF ডাউনলোড করুন'}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 sm:h-9 sm:px-3.5 sm:text-sm"
+              onClick={handleBookmark}
+              aria-pressed={isBookmarked}
+              aria-label={isBookmarked ? 'বুকমার্ক থেকে সরান' : 'বুকমার্কে রাখুন'}
+              title={isBookmarked ? 'বুকমার্ক থেকে সরান' : 'বুকমার্কে রাখুন'}
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] active:scale-95 sm:h-9 sm:w-9"
             >
-              <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">{mode === 'markdown' ? 'ডাউনলোড (.txt)' : 'ডাউনলোড'}</span>
-              <span className="sm:hidden">{mode === 'markdown' ? '.txt' : 'PDF'}</span>
+              <Bookmark
+                className={`h-5 w-5 ${isBookmarked ? 'text-[var(--bronze)]' : ''}`}
+                fill={isBookmarked ? 'currentColor' : 'none'}
+              />
             </button>
 
+            {hasMenu && (
             <div ref={menuContainerRef} className="relative">
               <button
                 type="button"
@@ -636,7 +676,7 @@ export function PdfPreviewModal({
                 aria-label="আরও বিকল্প"
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95 sm:h-9 sm:w-9"
+                className="inline-flex h-11 w-9 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] active:scale-95 sm:h-9"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -646,24 +686,6 @@ export function PdfPreviewModal({
                   role="menu"
                   className="nav-fade-in absolute right-0 top-[calc(100%+6px)] z-30 w-56 overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1 shadow-xl"
                 >
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      onToggleBookmark(entry.id);
-                      setMenuOpen(false);
-                    }}
-                    className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
-                  >
-                    <Bookmark
-                      className={`h-4 w-4 shrink-0 ${
-                        isBookmarked ? 'text-[var(--bronze)]' : 'text-[var(--ink-secondary)]'
-                      }`}
-                      fill={isBookmarked ? 'currentColor' : 'none'}
-                    />
-                    <span>{isBookmarked ? 'বুকমার্ক থেকে সরান' : 'বুকমার্কে সংরক্ষণ করুন'}</span>
-                  </button>
-
                   {onToggleSelect && (
                     <button
                       type="button"
@@ -679,55 +701,26 @@ export function PdfPreviewModal({
                           isSelected ? 'text-[var(--accent)]' : 'text-[var(--ink-secondary)]'
                         }`}
                       />
-                      <span>{isSelected ? 'ZIP তালিকা থেকে সরান' : 'ZIP তালিকায় যোগ করুন'}</span>
+                      <span>{isSelected ? 'ZIP তালিকা থেকে সরান' : 'ZIP তালিকায় যোগ করুন'}</span>
                     </button>
                   )}
-
-                  {mode === 'pdf' ? (
-                    <>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setMenuOpen(false);
-                          void handleDownloadText();
-                        }}
-                        className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
-                      >
-                        <FileText className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
-                        <span>লিখিত প্রশ্ন (.txt) ডাউনলোড</span>
-                      </button>
-                      {status === 'ready' && (
-                        <a
-                          href={blobUrl || fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          role="menuitem"
-                          onClick={() => setMenuOpen(false)}
-                          className="flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
-                        >
-                          <ExternalLink className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
-                          <span>নতুন ট্যাবে PDF খুলুন</span>
-                        </a>
-                      )}
-                    </>
-                  ) : (
-                    <button
-                      type="button"
+                  {mode === 'pdf' && status === 'ready' && (
+                    <a
+                      href={blobUrl || fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       role="menuitem"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        void handleDownloadPdf();
-                      }}
+                      onClick={() => setMenuOpen(false)}
                       className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-subtle)] sm:text-sm"
                     >
-                      <Download className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
-                      <span>PDF ডাউনলোড করুন</span>
-                    </button>
+                      <ExternalLink className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
+                      <span>নতুন ট্যাবে PDF খুলুন</span>
+                    </a>
                   )}
                 </div>
               )}
             </div>
+            )}
 
             <button
               type="button"
@@ -741,7 +734,7 @@ export function PdfPreviewModal({
         </div>
 
         {/* Mode Switcher + Clean Flat Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] sm:px-6">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] sm:px-6">
           <div
             role="tablist"
             aria-label="প্রিভিউ ফরম্যাট"
@@ -777,7 +770,7 @@ export function PdfPreviewModal({
           </div>
 
           {mode === 'pdf' && status === 'ready' && numPages > 0 && (
-            <div className="flex items-center gap-0.5">
+            <div className="ml-auto hidden items-center gap-0.5 sm:flex">
               <span className="mr-2 hidden font-medium tabular-nums sm:inline">মোট {numPages} পৃষ্ঠা</span>
               <button
                 type="button"
@@ -822,21 +815,31 @@ export function PdfPreviewModal({
             <button
               type="button"
               onClick={handleCopyText}
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:min-h-[32px]"
+              aria-label="লেখা কপি করুন"
+              className="ml-auto inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:min-h-[32px]"
             >
               {mdCopied ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="text-[var(--accent)]">কপি হয়েছে</span>
+                  <span className="hidden text-[var(--accent)] sm:inline">কপি হয়েছে</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" />
-                  <span>কপি করুন</span>
+                  <span className="hidden sm:inline">কপি করুন</span>
                 </>
               )}
             </button>
           )}
+
+          <div className="flex shrink-0 items-center sm:hidden">
+            <button type="button" disabled={!canPrev} onClick={() => onNavigate('prev')} aria-label="আগের প্রশ্ন" className={arrowButton}>
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" disabled={!canNext} onClick={() => onNavigate('next')} aria-label="পরের প্রশ্ন" className={arrowButton}>
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {downloadNotice && (
@@ -954,8 +957,36 @@ export function PdfPreviewModal({
           )}
         </div>
 
-        {/* Footer Prev / Next Navigation (promo-free for focused reading) */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] text-xs text-[var(--ink-muted)] sm:px-6 sm:py-2">
+        {bookmarkToast && (
+          <div role="status" className="pointer-events-none relative h-0">
+            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--ink)] px-4 py-2 text-xs font-semibold text-[var(--surface)] shadow-lg">
+              {bookmarkToast}
+            </span>
+          </div>
+        )}
+
+        {/* Mobile action bar: every main action is labelled and always visible */}
+        <div className="flex items-stretch gap-2 border-t border-[var(--border)] bg-[var(--canvas)] px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] sm:hidden">
+          <button type="button" onClick={handleDownloadPdf} className={barAction}>
+            <Download className="h-5 w-5" />
+            <span>PDF ডাউনলোড</span>
+          </button>
+          <button type="button" onClick={handleDownloadText} className={barAction}>
+            <FileText className="h-5 w-5" />
+            <span>টেক্সট ডাউনলোড</span>
+          </button>
+          {hasMumtahin && (
+            <MumtahinButton
+              variant="bar"
+              busy={openingMumtahinEntryId === entry.id}
+              onClick={() => onOpenInMumtahin(entry.id)}
+              ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
+            />
+          )}
+        </div>
+
+        {/* Desktop footer: previous / next */}
+        <div className="hidden sm:flex items-center justify-between border-t border-[var(--border)] bg-[var(--canvas)] px-3 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] text-xs text-[var(--ink-muted)] sm:px-6 sm:py-2">
           <button
             type="button"
             disabled={!canPrev}

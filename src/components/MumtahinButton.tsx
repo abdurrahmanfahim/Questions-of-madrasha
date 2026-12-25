@@ -4,7 +4,7 @@ import { MUMTAHIN_LOGO_PATH } from '../utils/mumtahinHandoff';
 interface MumtahinButtonProps {
   onClick: () => void;
   busy?: boolean;
-  variant?: 'icon' | 'header';
+  variant?: 'icon' | 'header' | 'bar';
   ariaLabel?: string;
   sizeClass?: string;
 }
@@ -16,6 +16,27 @@ export function MumtahinButton({
   ariaLabel = 'মুমতাহিনে প্রশ্ন তৈরি করুন',
   sizeClass = 'h-8 w-8',
 }: MumtahinButtonProps) {
+  if (variant === 'bar') {
+    return (
+      <button
+        type="button"
+        disabled={busy}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className="inline-flex min-h-[56px] min-w-0 flex-[1.4] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-1 text-[11px] font-semibold leading-tight text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95 disabled:opacity-60"
+      >
+        <span className="inline-flex h-5 w-5 items-center justify-center overflow-hidden rounded bg-white p-0.5">
+          {busy ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#14532d]" />
+          ) : (
+            <img src={MUMTAHIN_LOGO_PATH} alt="" width={18} height={18} referrerPolicy="no-referrer" className="h-full w-full object-contain" />
+          )}
+        </span>
+        <span>এই প্রশ্ন তৈরি করুন</span>
+      </button>
+    );
+  }
+
   if (variant === 'header') {
     return (
       <button
