@@ -11,6 +11,10 @@ export interface PromotedApp {
   englishName: string;
   monogram: string;
   shortFocus: string;
+  /** One-line benefit shown in the banner and on the app card. */
+  headline: string;
+  /** Brand colour: dark enough for white button text. */
+  color: string;
   tagline: string;
   priceLabel: string;
   accessNote: string;
@@ -68,6 +72,8 @@ export const DEVELOPER_PROFILE = {
 export const PROMOTED_APPS: PromotedApp[] = [
   {
     id: 'mumtahin',
+    headline: 'মোবাইলেই বানান প্রশ্নপত্র',
+    color: '#1d7368',
     name: 'মুমতাহিন',
     englishName: 'Mumtahin',
     monogram: 'মু',
@@ -89,6 +95,8 @@ export const PROMOTED_APPS: PromotedApp[] = [
   },
   {
     id: 'khateeb',
+    headline: 'বয়ান লিখুন, গুছিয়ে রাখুন',
+    color: '#8a5a12',
     name: 'খতিব',
     englishName: 'Khateeb',
     monogram: 'খ',
@@ -110,6 +118,8 @@ export const PROMOTED_APPS: PromotedApp[] = [
   },
   {
     id: 'munshee',
+    headline: 'ফল, হাজিরা আর ফি এক জায়গায়',
+    color: '#2f5cb0',
     name: 'মুনশি',
     englishName: 'Munshee',
     monogram: 'ম',
@@ -131,6 +141,8 @@ export const PROMOTED_APPS: PromotedApp[] = [
   },
   {
     id: 'camelang',
+    headline: 'খেলতে খেলতে আরবি শিখুক ছোটরা',
+    color: '#b34a18',
     name: 'Camelang',
     englishName: 'Camelang',
     monogram: 'C',

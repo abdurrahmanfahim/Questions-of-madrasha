@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, ExternalLink, Phone, MessageCircle } from 'lucide-react';
+import { X, ExternalLink, Phone, MessageCircle, Check } from 'lucide-react';
 import { PROMOTED_APPS, type PromotedApp } from '../data/siteConfig';
 import { AppLogoMark } from './AppBannerCarousel';
 import { BottomSheet } from './BottomSheet';
@@ -170,129 +170,88 @@ export function AppsShowcaseModal({
       scrollRef={scrollContainerRef}
       onBodyScroll={handleScroll}
     >
-      <div className="divide-y divide-[var(--border)]">
-        {PROMOTED_APPS.map((app, index) => (
+      <div className="space-y-4 pb-2">
+        {PROMOTED_APPS.map((app) => (
           <article
             key={app.id}
             ref={(el) => {
               cardRefs.current[app.id] = el;
             }}
             id={`app-card-${app.id}`}
-            className={index === 0 ? 'pb-6 pt-1' : 'py-6'}
+            className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
           >
-            <div className="flex items-start gap-3">
+            <div
+              className="flex items-center gap-3 p-4"
+              style={{
+                background: `linear-gradient(120deg, color-mix(in srgb, ${app.color} 20%, var(--surface)), color-mix(in srgb, ${app.color} 5%, var(--surface)))`,
+              }}
+            >
               <AppLogoMark app={app} size="md" />
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-bold text-[var(--ink)] sm:text-lg">
-                  {app.name}
-                  {app.name !== app.englishName && (
-                    <span className="ml-1.5 text-xs font-normal text-[var(--ink-muted)]">
-                      {app.englishName}
-                    </span>
-                  )}
+                <p className="text-xs font-semibold text-[var(--ink-muted)]">{app.name}</p>
+                <h3 className="text-base font-bold leading-snug text-[var(--ink)] sm:text-lg">
+                  {app.headline}
                 </h3>
-                <p className="mt-0.5 text-xs font-medium text-[var(--bronze)]">
-                  {app.priceLabel}
-                </p>
-                {app.accessNote && (
-                  <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                    {app.accessNote}
-                  </p>
-                )}
               </div>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              {app.tagline}
-            </p>
+            <div className="space-y-3 p-4">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">{app.tagline}</p>
 
-            <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-              {app.features.map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span
-                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--ink-muted)]"
-                    aria-hidden="true"
-                  />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="space-y-2 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                {app.features.map((feat) => (
+                  <li key={feat} className="flex items-start gap-2">
+                    <Check
+                      className="mt-1 h-3.5 w-3.5 shrink-0"
+                      style={{ color: `color-mix(in srgb, ${app.color} 70%, var(--ink))` }}
+                      aria-hidden="true"
+                    />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <a
-                href={app.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] active:scale-95"
-              >
-                <span>{app.domainLabel}</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <div className="rounded-xl bg-[var(--surface-subtle)] px-3 py-2 text-xs leading-relaxed">
+                <p className="font-semibold text-[var(--ink)]">মূল্য: {app.priceLabel}</p>
+                {app.accessNote && <p className="text-[var(--ink-muted)]">{app.accessNote}</p>}
+              </div>
 
-              {app.contactPhone && (
-                <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <a
-                    href={app.contactPhone.telHref}
-                    className="inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--accent)]"
-                    title={`যোগাযোগ: ${app.contactPhone.display}`}
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    <span className="tabular-nums">{app.contactPhone.display}</span>
-                  </a>
-                  <a
-                    href={app.contactPhone.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap font-semibold text-[var(--accent)] transition-colors hover:underline"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    <span>হোয়াটসঅ্যাপ</span>
-                  </a>
-                </div>
-              )}
+              <div className="flex gap-2">
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold text-white hover:opacity-90 active:scale-95"
+                  style={{ backgroundColor: app.color }}
+                >
+                  <span>অ্যাপ খুলুন</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                {app.contactPhone && (
+                  <>
+                    <a
+                      href={app.contactPhone.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="হোয়াটসঅ্যাপে যোগাযোগ"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--accent)]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={app.contactPhone.telHref}
+                      aria-label={`ফোন করুন ${app.contactPhone.display}`}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--accent)]"
+                    >
+                      <Phone className="h-4 w-4" />
+                    </a>
+                  </>
+                )}
+              </div>
+              <p className="text-center text-[11px] text-[var(--ink-muted)]">{app.domainLabel}</p>
             </div>
           </article>
         ))}
-      </div>
-
-      {/* Summary Comparison Table (clean hairline rows) */}
-      <div className="mt-4 border-t border-[var(--border-strong)] pt-5">
-        <h3 className="mb-3 text-sm font-bold text-[var(--ink)]">সংক্ষিপ্ত তুলনা</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-xs">
-            <thead className="border-b border-[var(--border-strong)] text-[var(--ink-muted)]">
-              <tr>
-                <th className="whitespace-nowrap px-2 py-2.5 font-semibold">অ্যাপ</th>
-                <th className="px-2 py-2.5 font-semibold">মূল ফোকাস</th>
-                <th className="px-2 py-2.5 font-semibold">ব্যবহার / সুবিধা</th>
-                <th className="px-2 py-2.5 font-semibold">মূল্য</th>
-                <th className="whitespace-nowrap px-2 py-2.5 font-semibold">ঠিকানা</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)] text-[var(--ink-secondary)]">
-              {PROMOTED_APPS.map((app) => (
-                <tr key={app.id}>
-                  <td className="whitespace-nowrap px-2 py-2.5 font-semibold text-[var(--ink)]">
-                    {app.name}
-                  </td>
-                  <td className="px-2 py-2.5">{app.shortFocus}</td>
-                  <td className="px-2 py-2.5">{app.accessNote}</td>
-                  <td className="px-2 py-2.5">{app.priceLabel}</td>
-                  <td className="whitespace-nowrap px-2 py-2.5">
-                    <a
-                      href={app.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-[var(--accent)] underline underline-offset-2"
-                    >
-                      {app.domainLabel}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </div>
     </BottomSheet>
   );
