@@ -12,7 +12,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { BOOKS, JAMATS } from '../data/catalog';
-import { UPLOAD_CONFIG } from '../data/siteConfig';
+import { DEVELOPER_PROFILE, UPLOAD_CONFIG } from '../data/siteConfig';
 import { BottomSheet } from './BottomSheet';
 
 const CUSTOM_VALUE = '__custom__';
@@ -296,7 +296,9 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
               প্রশ্নপত্র জমা দিন
             </h2>
             <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-              বোর্ড, জামাত, কিতাব ও সাল দিয়ে PDF বা স্পষ্ট ছবি আপলোড করুন।
+              {isEndpointConfigured
+                ? 'বোর্ড, জামাত, কিতাব ও সাল দিয়ে PDF বা স্পষ্ট ছবি আপলোড করুন।'
+                : 'আপনার সংগ্রহের প্রশ্নপত্র দিয়ে ভান্ডার সমৃদ্ধ করুন।'}
             </p>
           </div>
           <button
@@ -346,17 +348,22 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
                 </button>
               </div>
             </div>
+          ) : !isEndpointConfigured ? (
+            <div className="space-y-4 py-4 text-center">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                সরাসরি আপলোড এখনো চালু হয়নি। প্রশ্নপত্রের PDF বা স্পষ্ট ছবি হোয়াটসঅ্যাপে পাঠিয়ে দিন, সাথে বোর্ড, জামাত, কিতাব ও সাল লিখবেন।
+              </p>
+              <a
+                href={`${DEVELOPER_PROFILE.licensePhone.whatsappHref}?text=${encodeURIComponent('প্রশ্নপত্র জমা দিতে চাই।\nবোর্ড:\nজামাত:\nকিতাব:\nসাল:')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+              >
+                হোয়াটসঅ্যাপে পাঠান
+              </a>
+            </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              {!isEndpointConfigured && (
-                <div className="flex items-start gap-2.5 border-b border-[var(--border)] pb-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
-                  <span>
-                    সরাসরি আপলোড সুবিধাটি বর্তমানে প্রস্তুত হচ্ছে। চালু হলে এখান থেকেই PDF বা স্পষ্ট ছবি জমা দেওয়া যাবে।
-                  </span>
-                </div>
-              )}
-
               {/* Honeypot field against bots */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="sq-website">Website</label>

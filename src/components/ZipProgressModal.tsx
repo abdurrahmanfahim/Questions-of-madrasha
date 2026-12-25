@@ -1,3 +1,4 @@
+import { toBn } from '../utils/bn';
 import { X, CheckCircle2, AlertTriangle } from 'lucide-react';
 import type { ZipProgressState } from '../utils/zipDownloader';
 
@@ -41,10 +42,10 @@ export function ZipProgressModal({ state, onCancel, onClose }: ZipProgressModalP
 
         <div className="mb-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
           <span className="tabular-nums">
-            প্রক্রিয়াজাত: {state.processed} / {state.total} · যুক্ত হয়েছে: {state.added}
+            প্রক্রিয়াজাত: {toBn(state.processed)} / {toBn(state.total)} · যুক্ত হয়েছে: {toBn(state.added)}
           </span>
           <span className="font-mono font-semibold text-[var(--ink)] tabular-nums">
-            {state.percent}%
+            {toBn(state.percent)}%
           </span>
         </div>
 
@@ -59,7 +60,7 @@ export function ZipProgressModal({ state, onCancel, onClose }: ZipProgressModalP
           <div className="mb-4 flex items-start gap-2.5 text-sm text-[var(--accent)]">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              সফলভাবে {state.added}টি PDF ফাইল ZIP হিসেবে ডাউনলোড শুরু হয়েছে।
+              সফলভাবে {toBn(state.added)}টি PDF ফাইল ZIP হিসেবে ডাউনলোড শুরু হয়েছে।
             </span>
           </div>
         )}
@@ -68,7 +69,7 @@ export function ZipProgressModal({ state, onCancel, onClose }: ZipProgressModalP
           <div className="mb-4 flex items-start gap-2 rounded-lg bg-[var(--surface-subtle)] p-3 text-xs text-[var(--ink-secondary)]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--bronze)]" />
             <span>
-              {state.missing.length}টি প্রশ্নপত্র এখনো যুক্ত না থাকায় এই ZIP-এ যোগ করা যায়নি।
+              {toBn(state.missing.length)}টি প্রশ্নপত্র এখনো যুক্ত না থাকায় এই ZIP-এ যোগ করা যায়নি।
             </span>
           </div>
         )}

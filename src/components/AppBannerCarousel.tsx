@@ -264,7 +264,7 @@ export function AppBannerCarousel({
         <div
           role="tablist"
           aria-label="অ্যাপ স্লাইড সূচক"
-          className="absolute inset-x-0 bottom-1.5 flex items-center justify-center gap-1.5"
+          className="absolute inset-x-0 -bottom-1.5 flex items-center justify-center"
         >
           {slides.map((app, idx) => {
             const active = idx === activeIndex;
@@ -279,12 +279,14 @@ export function AppBannerCarousel({
                   e.stopPropagation();
                   goTo(idx);
                 }}
-                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                  active
-                    ? 'w-5 bg-[var(--accent)]'
-                    : 'w-1.5 bg-[var(--border-strong)] hover:bg-[var(--ink-muted)]'
-                }`}
-              />
+                className="inline-flex h-7 min-w-7 cursor-pointer items-center justify-center"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    active ? 'w-5 bg-[var(--accent)]' : 'w-1.5 bg-[var(--border-strong)]'
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

@@ -1,3 +1,4 @@
+import { toBn } from '../utils/bn';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   X,
@@ -149,7 +150,7 @@ function PdfPageCanvas({ pdfDoc, pageNumber, containerWidth, zoom }: PdfPageCanv
       )}
       {renderFailed && (
         <div className="flex h-40 w-64 items-center justify-center p-4 text-center text-xs text-neutral-600">
-          পৃষ্ঠা {pageNumber} লোড করতে সমস্যা হয়েছে।
+          পৃষ্ঠা {toBn(pageNumber)} লোড করতে সমস্যা হয়েছে।
         </div>
       )}
     </div>
@@ -649,7 +650,7 @@ export function PdfPreviewModal({
                   variant="header"
                   busy={openingMumtahinEntryId === entry.id}
                   onClick={() => onOpenInMumtahin(entry.id)}
-                  ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
+                  ariaLabel={`${entry.bookName} ${toBn(entry.year)} মুমতাহিনে তৈরি করুন`}
                 />
               )}
             </div>
@@ -771,7 +772,7 @@ export function PdfPreviewModal({
 
           {mode === 'pdf' && status === 'ready' && numPages > 0 && (
             <div className="ml-auto hidden items-center gap-0.5 sm:flex">
-              <span className="mr-2 hidden font-medium tabular-nums sm:inline">মোট {numPages} পৃষ্ঠা</span>
+              <span className="mr-2 hidden font-medium tabular-nums sm:inline">মোট {toBn(numPages)} পৃষ্ঠা</span>
               <button
                 type="button"
                 onClick={handleZoomOut}
@@ -980,7 +981,7 @@ export function PdfPreviewModal({
               variant="bar"
               busy={openingMumtahinEntryId === entry.id}
               onClick={() => onOpenInMumtahin(entry.id)}
-              ariaLabel={`${entry.bookName} ${entry.year} মুমতাহিনে তৈরি করুন`}
+              ariaLabel={`${entry.bookName} ${toBn(entry.year)} মুমতাহিনে তৈরি করুন`}
             />
           )}
         </div>

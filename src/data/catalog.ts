@@ -35,7 +35,10 @@ export interface QuestionEntry {
   relativePath: string;
 }
 
-export const JAMATS: Jamat[] = rawCatalog.jamats;
+// Jamats without any paper are listed last.
+export const JAMATS: Jamat[] = [...rawCatalog.jamats].sort(
+  (a, b) => Number(a.entryCount === 0) - Number(b.entryCount === 0)
+);
 export const BOOKS: Book[] = rawCatalog.books;
 export const ENTRIES: QuestionEntry[] = rawCatalog.entries;
 

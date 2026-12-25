@@ -1,3 +1,4 @@
+import { toBn } from '../utils/bn';
 import {
   Eye,
   FileText,
@@ -56,7 +57,7 @@ export function QuestionActionSheet({
     <BottomSheet
       isOpen={Boolean(entry)}
       onClose={onClose}
-      ariaLabel={`${entry.bookName} ${entry.year} বিকল্পসমূহ`}
+      ariaLabel={`${entry.bookName} ${toBn(entry.year)} বিকল্পসমূহ`}
       zIndexClass="z-[70]"
       maxWidthClass="max-w-md"
       bodyClassName="px-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-2 sm:px-4 sm:pb-4"

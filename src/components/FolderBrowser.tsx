@@ -1,3 +1,4 @@
+import { toBn } from '../utils/bn';
 import { Fragment, useState } from 'react';
 import {
   ChevronRight,
@@ -73,7 +74,7 @@ export function FolderBrowser({
     return (
       <section aria-labelledby="folders-heading" className="mx-auto max-w-5xl px-4 py-3 sm:px-6 sm:py-6">
         <h1 id="folders-heading" className="sr-only">
-          জামাত তালিকা — {JAMATS.length}টি ফোল্ডার, {ENTRIES.length}টি প্রশ্ন
+          জামাত তালিকা — {toBn(JAMATS.length)}টি ফোল্ডার, {toBn(ENTRIES.length)}টি প্রশ্ন
         </h1>
 
         <div className="space-y-4">
@@ -98,7 +99,7 @@ export function FolderBrowser({
                           <span className="block text-left">{jamat.arabicName}</span>
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                          {jamat.bookCount}টি কিতাব · {jamat.entryCount}টি প্রশ্ন
+                          {toBn(jamat.bookCount)}টি কিতাব · {toBn(jamat.entryCount)}টি প্রশ্ন
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
@@ -156,7 +157,7 @@ export function FolderBrowser({
           <span aria-hidden="true">/</span>
           <span className="truncate font-semibold text-[var(--ink)]">{activeJamat.name}</span>
           <span className="ml-auto font-mono tabular-nums">
-            {jamatBooks.length}টি কিতাব · {jamatEntries.length}টি প্রশ্ন
+            {toBn(jamatBooks.length)}টি কিতাব · {toBn(jamatEntries.length)}টি প্রশ্ন
           </span>
         </nav>
 
@@ -174,7 +175,7 @@ export function FolderBrowser({
                 এই জামাতের লিখিত প্রশ্ন (.txt)
               </p>
               <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                {textPack.recordCount}টি প্রশ্ন · {textPack.sizeLabel}
+                {toBn(textPack.recordCount)}টি প্রশ্ন · {toBn(textPack.sizeLabel)}
               </p>
             </div>
             <button
@@ -250,7 +251,7 @@ export function FolderBrowser({
                               </p>
                             )}
                             <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                              {book.years.length}টি প্রশ্ন · {yearRange}
+                              {toBn(book.years.length)}টি প্রশ্ন · {toBn(yearRange)}
                             </p>
                           </div>
                           <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
@@ -339,7 +340,7 @@ export function FolderBrowser({
           </button>
         ) : (
           <span className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-            {bookEntries.length}টি প্রশ্নপত্র
+            {toBn(bookEntries.length)}টি প্রশ্নপত্র
           </span>
         )}
 
@@ -380,7 +381,7 @@ export function FolderBrowser({
                             className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
                           />
                           <span className="font-mono text-[17px] font-semibold text-[var(--ink)] tabular-nums">
-                            {entry.year}
+                            {toBn(entry.year)}
                           </span>
                           {bookmarked && (
                             <Bookmark
@@ -403,7 +404,7 @@ export function FolderBrowser({
                         <span className="flex min-w-0 items-center gap-3">
                           <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-colors group-hover:text-[var(--accent)]" />
                           <span className="font-mono text-[17px] font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
-                            {entry.year}
+                            {toBn(entry.year)}
                           </span>
                           {bookmarked && (
                             <Bookmark

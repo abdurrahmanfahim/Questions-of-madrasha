@@ -168,3 +168,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The header draws its own clear button. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}

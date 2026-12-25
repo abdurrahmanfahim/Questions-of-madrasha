@@ -1,3 +1,5 @@
+import { matchesSearch } from './utils/search';
+import { toBn } from './utils/bn';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
@@ -455,11 +457,11 @@ export default function App() {
   }, [availableBooks, selectedBookId]);
 
   const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim();
     if (!q) return [];
     return ENTRIES.filter((entry) => {
-      const haystack = `${entry.bookName} ${entry.arabicName} ${entry.jamatName} ${entry.year} ${entry.fileName}`.toLowerCase();
-      return haystack.includes(q);
+      const haystack = `${entry.bookName} ${entry.arabicName} ${entry.jamatName} ${entry.year} ${entry.fileName}`;
+      return matchesSearch(haystack, q);
     }).sort(
       (a, b) =>
         Number(b.year) - Number(a.year) ||
@@ -861,7 +863,7 @@ export default function App() {
     startZipDownload(
       entries,
       `মাখযানুল-আসইলাহ-নির্বাচিত-${entries.length}.zip`,
-      `নির্বাচিত ${entries.length}টি প্রশ্ন (ZIP)`
+      `নির্বাচিত ${toBn(entries.length)}টি প্রশ্ন (ZIP)`
     );
   };
 
@@ -944,7 +946,7 @@ export default function App() {
       headerTitle = activeFolderJamat.name;
       headerSubtitle =
         activeFolderEntries.length > 0
-          ? `${activeFolderJamatBooksCount}টি কিতাব · ${activeFolderEntries.length}টি প্রশ্ন`
+          ? `${toBn(activeFolderJamatBooksCount)}টি কিতাব · ${toBn(activeFolderEntries.length)}টি প্রশ্ন`
           : 'আলাদা প্রশ্নপত্র নেই';
       headerShowBack = true;
       if (activeFolderEntries.length > 0) {
@@ -967,6 +969,36 @@ export default function App() {
 
   const renderFilterControls = () => (
     <div className="space-y-5">
+      <div className="space-y-2 lg:hidden">
+        <p className="text-xs font-semibold text-[var(--ink-muted)]">সাজানো ও দেখার ধরন</p>
+        <select
+          aria-label="সাজানোর ক্রম"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as SortOption)}
+          className="min-h-[44px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-sm text-[var(--ink)]"
+        >
+          <option value="year-desc">সর্বশেষ সাল প্রথম</option>
+          <option value="year-asc">পুরোনো সাল প্রথম</option>
+          <option value="book-asc">কিতাব অনুযায়ী</option>
+        </select>
+        <div role="group" aria-label="ভিউ মোড" className="grid grid-cols-2 gap-2">
+          {(['cards', 'list'] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={viewMode === value}
+              onClick={() => setViewMode(value)}
+              className={`min-h-[44px] rounded-lg border text-sm font-semibold ${
+                viewMode === value
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)]'
+              }`}
+            >
+              {value === 'cards' ? 'কার্ড' : 'তালিকা'}
+            </button>
+          ))}
+        </div>
+      </div>
       <div>
         <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xs font-semibold text-[var(--ink-muted)]">জামাত</h3>
@@ -991,7 +1023,7 @@ export default function App() {
             }`}
           >
             <span>সকল জামাত</span>
-            <span className="font-mono text-xs tabular-nums">{ENTRIES.length}</span>
+            <span className="font-mono text-xs tabular-nums">{toBn(ENTRIES.length)}</span>
           </button>
           {JAMATS.map((jamat) => (
             <button
@@ -1005,7 +1037,7 @@ export default function App() {
               }`}
             >
               <span className="truncate">{jamat.shortName}</span>
-              <span className="font-mono text-xs tabular-nums">{jamat.entryCount}</span>
+              <span className="font-mono text-xs tabular-nums">{toBn(jamat.entryCount)}</span>
             </button>
           ))}
         </div>
@@ -1024,7 +1056,7 @@ export default function App() {
           onChange={(e) => setSelectedBookId(e.target.value)}
           className="h-10 w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
         >
-          <option value="all">সব কিতাব ({availableBooks.length})</option>
+          <option value="all">সব কিতাব ({toBn(availableBooks.length)})</option>
           {availableBooks.map((book) => (
             <option key={book.id} value={book.id}>
               {book.name} ({book.years.length})
@@ -1036,7 +1068,7 @@ export default function App() {
       <div className="border-t border-[var(--border)] pt-4">
         <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xs font-semibold text-[var(--ink-muted)]">
-            বছর ({selectedYears.size > 0 ? `${selectedYears.size}টি` : 'সব'})
+            বছর ({selectedYears.size > 0 ? `${toBn(selectedYears.size)}টি` : 'সব'})
           </h3>
           {selectedYears.size > 0 && (
             <button
@@ -1062,7 +1094,7 @@ export default function App() {
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                 }`}
               >
-                {year}
+                {toBn(year)}
               </button>
             );
           })}
@@ -1083,7 +1115,7 @@ export default function App() {
             <Bookmark className="h-4 w-4" fill={showBookmarksOnly ? 'currentColor' : 'none'} />
             <span>শুধু বুকমার্ক</span>
           </span>
-          <span className="font-mono text-xs tabular-nums">{bookmarks.size}</span>
+          <span className="font-mono text-xs tabular-nums">{toBn(bookmarks.size)}</span>
         </button>
 
         {hasActiveFilters && (
@@ -1130,7 +1162,7 @@ export default function App() {
                   “{searchQuery.trim()}” এর ফলাফল
                 </h1>
                 <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                  {searchResults.length}টি প্রশ্ন পাওয়া গেছে
+                  {toBn(searchResults.length)}টি প্রশ্ন পাওয়া গেছে
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -1153,7 +1185,7 @@ export default function App() {
                         startZipDownload(
                           searchResults,
                           'মাখযানুল-আসইলাহ-অনুসন্ধান.zip',
-                          `অনুসন্ধানের ${searchResults.length}টি প্রশ্ন (ZIP)`
+                          `অনুসন্ধানের ${toBn(searchResults.length)}টি প্রশ্ন (ZIP)`
                         )
                       }
                       className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
@@ -1214,7 +1246,7 @@ export default function App() {
                                         {entry.bookName}
                                       </span>
                                       <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                                        {entry.year}
+                                        {toBn(entry.year)}
                                       </span>
                                       {bookmarked && (
                                         <Bookmark
@@ -1245,7 +1277,7 @@ export default function App() {
                                       {entry.bookName}
                                     </span>
                                     <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                                      {entry.year}
+                                      {toBn(entry.year)}
                                     </span>
                                     {bookmarked && (
                                       <Bookmark
@@ -1326,7 +1358,7 @@ export default function App() {
           /* Enhanced "All Questions" Library Tab — Open editorial hairline layout */
           <section aria-labelledby="all-questions-heading" className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-5">
             <h1 id="all-questions-heading" className="sr-only">
-              সব প্রশ্ন — {filteredEntries.length}টি প্রশ্ন, {groupedByBook.length}টি কিতাব
+              সব প্রশ্ন — {toBn(filteredEntries.length)}টি প্রশ্ন, {toBn(groupedByBook.length)}টি কিতাব
             </h1>
 
             {/* Clean horizontal Jamat tabs */}
@@ -1346,7 +1378,7 @@ export default function App() {
                     : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                 }`}
               >
-                সব <span className="ml-1 font-mono text-xs text-[var(--ink-muted)] tabular-nums">{ENTRIES.length}</span>
+                সব <span className="ml-1 font-mono text-xs text-[var(--ink-muted)] tabular-nums">{toBn(ENTRIES.length)}</span>
               </button>
               {JAMATS.map((jamat) => {
                 const active = selectedJamat === jamat.slug;
@@ -1365,7 +1397,7 @@ export default function App() {
                   >
                     {jamat.shortName}{' '}
                     <span className="ml-1 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                      {jamat.entryCount}
+                      {toBn(jamat.entryCount)}
                     </span>
                   </button>
                 );
@@ -1407,14 +1439,14 @@ export default function App() {
                       aria-label="সাজানোর ক্রম"
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as SortOption)}
-                      className="min-h-[44px] cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--accent)] sm:min-h-[38px]"
+                      className="hidden lg:block min-h-[44px] cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink)] outline-none focus:border-[var(--accent)] sm:min-h-[38px]"
                     >
                       <option value="year-desc">সর্বশেষ সাল প্রথম</option>
                       <option value="year-asc">পুরোনো সাল প্রথম</option>
                       <option value="book-asc">কিতাব অনুযায়ী</option>
                     </select>
                     <span className="hidden font-mono text-xs text-[var(--ink-muted)] tabular-nums sm:inline">
-                      {filteredEntries.length}টি প্রশ্ন
+                      {toBn(filteredEntries.length)}টি প্রশ্ন
                     </span>
                   </div>
 
@@ -1422,7 +1454,7 @@ export default function App() {
                     <div
                       role="group"
                       aria-label="ভিউ মোড"
-                      className="inline-flex rounded-lg bg-[var(--surface-subtle)] p-0.5"
+                      className="hidden lg:inline-flex rounded-lg bg-[var(--surface-subtle)] p-0.5"
                     >
                       <button
                         type="button"
@@ -1473,7 +1505,7 @@ export default function App() {
                             startZipDownload(
                               filteredEntries,
                               'মাখযানুল-আসইলাহ-ফিল্টারকৃত-প্রশ্ন.zip',
-                              `বর্তমান তালিকার ${filteredEntries.length}টি প্রশ্ন (ZIP)`
+                              `বর্তমান তালিকার ${toBn(filteredEntries.length)}টি প্রশ্ন (ZIP)`
                             )
                           }
                           className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] sm:min-h-[36px]"
@@ -1501,7 +1533,7 @@ export default function App() {
                       {activeJamatMeta?.note
                         ? activeJamatMeta.note
                         : showBookmarksOnly && bookmarks.size === 0
-                          ? 'যেকোনো প্রশ্ন খুলে উপরের মেনু থেকে বুকমার্কে সংরক্ষণ করুন।'
+                          ? 'যেকোনো প্রশ্ন খুলে উপরের বুকমার্ক আইকনে চাপুন।'
                           : 'ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।'}
                     </p>
                     {activeJamatMeta?.slug === 'daura' ? (
@@ -1539,7 +1571,7 @@ export default function App() {
                                   <div className="min-w-0">
                                     <p className="text-xs text-[var(--ink-muted)]">
                                       {group.jamatName} ·{' '}
-                                      <span className="font-mono tabular-nums">{group.entries.length}টি</span>
+                                      <span className="font-mono tabular-nums">{toBn(group.entries.length)}টি</span>
                                     </p>
                                     <h2 className="mt-0.5 text-base font-bold text-[var(--ink)]">
                                       {group.bookName}
@@ -1611,7 +1643,7 @@ export default function App() {
                                                 className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent)]"
                                               />
                                               <span className="font-mono text-sm font-semibold text-[var(--ink)] tabular-nums">
-                                                {entry.year}
+                                                {toBn(entry.year)}
                                               </span>
                                               {bookmarked && (
                                                 <Bookmark
@@ -1633,7 +1665,7 @@ export default function App() {
                                           >
                                             <span className="flex min-w-0 items-center gap-2">
                                               <span className="font-mono text-[15px] font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
-                                                {entry.year}
+                                                {toBn(entry.year)}
                                               </span>
                                               {bookmarked && (
                                                 <Bookmark
@@ -1713,7 +1745,7 @@ export default function App() {
                                           type="checkbox"
                                           checked={selected}
                                           onChange={() => toggleSelectEntry(entry.id)}
-                                          aria-label={`${entry.bookName} ${entry.year} বাছাই`}
+                                          aria-label={`${entry.bookName} ${toBn(entry.year)} বাছাই`}
                                           className="h-4 w-4 cursor-pointer accent-[var(--accent)]"
                                         />
                                       </td>
@@ -1755,7 +1787,7 @@ export default function App() {
                                       </button>
                                     </td>
                                     <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)]">
-                                      {entry.year}
+                                      {toBn(entry.year)}
                                     </td>
                                     <td className="w-8 px-1 py-2.5 text-right">
                                       <ChevronRight className="inline-block h-4 w-4 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
@@ -1833,7 +1865,7 @@ export default function App() {
               onClick={handleCloseMobileFilter}
               className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-semibold text-[var(--accent-contrast)] active:scale-[0.99]"
             >
-              ফলাফল দেখুন ({filteredEntries.length})
+              ফলাফল দেখুন ({toBn(filteredEntries.length)})
             </button>
           </div>
         }
@@ -1846,7 +1878,7 @@ export default function App() {
         <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex justify-center px-3">
           <div className="flex w-full max-w-lg items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 shadow-lg">
             <span className="text-sm font-semibold text-[var(--ink)] tabular-nums">
-              {selectedIds.size}টি নির্বাচিত
+              {toBn(selectedIds.size)}টি নির্বাচিত
             </span>
             <div className="flex items-center gap-1.5">
               <button

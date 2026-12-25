@@ -1,3 +1,4 @@
+import { toBn } from '../utils/bn';
 import { useMemo, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 import {
@@ -107,7 +108,7 @@ export function DownloadsView({
           <div className="min-w-0">
             <h3 className="text-base font-bold text-[var(--ink)]">সব প্রশ্ন একসাথে</h3>
             <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums sm:text-sm">
-              {ACTIVE_JAMAT_COUNT}টি জামাত · {ENTRIES.length}টি প্রশ্ন · {YEAR_RANGE_LABEL}
+              {toBn(ACTIVE_JAMAT_COUNT)}টি জামাত · {toBn(ENTRIES.length)}টি প্রশ্ন · {toBn(YEAR_RANGE_LABEL)}
             </p>
           </div>
           <button
@@ -128,7 +129,7 @@ export function DownloadsView({
             <h3 className="text-base font-bold text-[var(--ink)]">বুকমার্ককৃত প্রশ্ন</h3>
             <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums sm:text-sm">
               {bookmarkedEntries.length > 0
-                ? `আপনার সংরক্ষিত ${bookmarkedEntries.length}টি প্রশ্ন।`
+                ? `আপনার সংরক্ষিত ${toBn(bookmarkedEntries.length)}টি প্রশ্ন।`
                 : 'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।'}
             </p>
           </div>
@@ -139,7 +140,7 @@ export function DownloadsView({
                 onZipDownload(
                   bookmarkedEntries,
                   `মাখযানুল-আসইলাহ-বুকমার্ক-${bookmarkedEntries.length}.zip`,
-                  `বুকমার্ককৃত ${bookmarkedEntries.length}টি প্রশ্ন (ZIP)`
+                  `বুকমার্ককৃত ${toBn(bookmarkedEntries.length)}টি প্রশ্ন (ZIP)`
                 )
               }
               className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10"
@@ -171,12 +172,12 @@ export function DownloadsView({
               >
                 {ALL_YEARS.map((year) => (
                   <option key={year} value={year}>
-                    {year} সাল
+                    {toBn(year)} সাল
                   </option>
                 ))}
               </select>
               <span className="shrink-0 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                {yearEntries.length}টি
+                {toBn(yearEntries.length)}টি
               </span>
             </div>
           </div>
@@ -186,13 +187,13 @@ export function DownloadsView({
               onZipDownload(
                 yearEntries,
                 `মাখযানুল-আসইলাহ-${selectedYear}.zip`,
-                `${selectedYear} সালের সব প্রশ্ন (ZIP)`
+                `${toBn(selectedYear)} সালের সব প্রশ্ন (ZIP)`
               )
             }
             className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10"
           >
             <Download className="h-4 w-4" />
-            <span>{selectedYear} সালের ZIP</span>
+            <span>{toBn(selectedYear)} সালের ZIP</span>
           </button>
         </div>
 
@@ -214,7 +215,7 @@ export function DownloadsView({
                 ))}
               </select>
               <span className="shrink-0 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                {jamatEntries.length}টি
+                {toBn(jamatEntries.length)}টি
               </span>
             </div>
           </div>
@@ -281,7 +282,7 @@ export function DownloadsView({
                   {pack.shortLabel}
                 </p>
                 <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                  {pack.recordCount}টি · {pack.sizeLabel}
+                  {toBn(pack.recordCount)}টি · {toBn(pack.sizeLabel)}
                 </p>
               </div>
               <button
