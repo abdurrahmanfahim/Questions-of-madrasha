@@ -1,4 +1,4 @@
-// মমতাহিনের প্রশ্নব্যাংক-ইনডেক্স থেকে src/data/mumtahinBankMap.json বানায়। মমতাহিনে ব্যাংক বদলালে আবার চালান।
+// মুমতাহিনের প্রশ্নব্যাংক-ইনডেক্স থেকে src/data/mumtahinBankMap.json বানায়। মুমতাহিনে ব্যাংক বদলালে আবার চালান।
 // ব্যবহার: node scripts/build-mumtahin-bank-map.mjs <mumtahin>/public/question-bank/index.json
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -16,7 +16,7 @@ const jsonMap = read(new URL('mumtahinJsonMap.json', dataDir));
 const nfc = (s) => s.normalize('NFC');
 const toYear = (s) => Number(s.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)));
 
-// মমতাহিনের ব্যাংক এই অ্যাপের mumtahin_json থেকেই বানানো: মারহালা-ফোল্ডার ও কিতাবের নাম একই
+// মুমতাহিনের ব্যাংক এই অ্যাপের mumtahin_json থেকেই বানানো: মারহালা-ফোল্ডার ও কিতাবের নাম একই
 const bank = new Map();
 for (const marhala of index.marhalas) {
   for (const book of marhala.books) {
@@ -32,7 +32,7 @@ for (const [entryId, path] of Object.entries(jsonMap)) {
   const name = file.replace(/\s*-\s*[০-৯\d]{4}\.json$/, '');
   const bookId = entryId.replace(/-\d{4}$/, '');
   const hit = bank.get(nfc(`${marhala}/${name}`));
-  if (!hit) problems.add(`${bookId}: মমতাহিনে "${marhala}/${name}" নেই`);
+  if (!hit) problems.add(`${bookId}: মুমতাহিনে "${marhala}/${name}" নেই`);
   else if (books[bookId] && books[bookId] !== hit) problems.add(`${bookId}: দুটি আলাদা কিতাবের সাথে মিলছে`);
   else books[bookId] = hit;
 }

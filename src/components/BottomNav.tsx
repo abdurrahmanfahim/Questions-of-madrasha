@@ -1,6 +1,7 @@
-import { Folder, Library, Download, Info } from 'lucide-react';
+import { Folder, Library, Download, Info, FilePlus2 } from 'lucide-react';
+import { ENABLE_MUMTAHIN_QUESTION_BANK } from '../utils/mumtahinQuestionBank';
 
-export type AppTab = 'home' | 'all' | 'downloads' | 'about';
+export type AppTab = 'home' | 'all' | 'bank' | 'downloads' | 'about';
 
 interface BottomNavProps {
   activeTab: AppTab;
@@ -10,6 +11,9 @@ interface BottomNavProps {
 const NAV_ITEMS: { id: AppTab; label: string; icon: typeof Folder }[] = [
   { id: 'home', label: 'হোম', icon: Folder },
   { id: 'all', label: 'সব প্রশ্ন', icon: Library },
+  ...(ENABLE_MUMTAHIN_QUESTION_BANK
+    ? [{ id: 'bank' as const, label: 'প্রশ্ন ব্যাংক', icon: FilePlus2 }]
+    : []),
   { id: 'downloads', label: 'ডাউনলোড', icon: Download },
   { id: 'about', label: 'পরিচিতি', icon: Info },
 ];
@@ -20,7 +24,7 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
       aria-label="প্রধান অ্যাপ নেভিগেশন"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--canvas)]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md"
     >
-      <div className="mx-auto grid h-14 max-w-xl grid-cols-4 items-stretch px-1">
+      <div className="mx-auto grid h-14 max-w-xl auto-cols-fr grid-flow-col items-stretch px-1">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -37,7 +41,7 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
             >
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-5 top-0 h-[2px] rounded-b-full transition-opacity duration-150 ${
+                className={`absolute inset-x-3 top-0 h-[2px] rounded-b-full transition-opacity duration-150 ${
                   active ? 'bg-[var(--accent)] opacity-100' : 'opacity-0'
                 }`}
               />

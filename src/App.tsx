@@ -50,6 +50,7 @@ import {
 } from './utils/mumtahinHandoff';
 import { ENABLE_MUMTAHIN_QUESTION_BANK } from './utils/mumtahinQuestionBank';
 import { QuestionBankSheet } from './components/QuestionBankSheet';
+import { QuestionBankView } from './components/QuestionBankView';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -68,7 +69,7 @@ interface NavSnapshot {
   appsOpen: boolean;
   submitOpen: boolean;
   filterOpen: boolean;
-  bankOpen: boolean;
+  bankBook: string | null;
   depth: number;
 }
 
@@ -156,7 +157,7 @@ export default function App() {
   const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
   const [openingMumtahinEntryId, setOpeningMumtahinEntryId] = useState<string | null>(null);
-  const [bankOpen, setBankOpen] = useState<boolean>(false);
+  const [bankBook, setBankBook] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     tone: 'info' | 'warning';
@@ -180,7 +181,7 @@ export default function App() {
     appsOpen: false,
     submitOpen: false,
     filterOpen: false,
-    bankOpen: false,
+    bankBook: null,
   });
 
   useEffect(() => {
@@ -242,7 +243,7 @@ export default function App() {
     appsOpen: appsModalOpen,
     submitOpen: submitModalOpen,
     filterOpen: mobileFilterOpen,
-    bankOpen,
+    bankBook,
   };
 
   const saveCurrentScroll = useCallback(() => {
@@ -284,7 +285,7 @@ export default function App() {
       setAppsModalOpen(next.appsOpen);
       setSubmitModalOpen(next.submitOpen);
       setMobileFilterOpen(next.filterOpen);
-      setBankOpen(next.bankOpen);
+      setBankBook(next.bankBook);
     },
     []
   );
@@ -323,7 +324,7 @@ export default function App() {
       setAppsModalOpen(next.appsOpen);
       setSubmitModalOpen(next.submitOpen);
       setMobileFilterOpen(next.filterOpen);
-      setBankOpen(next.bankOpen);
+      setBankBook(next.bankBook);
 
       if (canPop && historyDepthRef.current > 0) {
         historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
@@ -358,7 +359,7 @@ export default function App() {
       appsOpen: false,
       submitOpen: false,
       filterOpen: false,
-      bankOpen: false,
+      bankBook: null,
       depth: 0,
     };
     try {
@@ -396,7 +397,7 @@ export default function App() {
         appsOpen: snap.appsOpen,
         submitOpen: snap.submitOpen,
         filterOpen: snap.filterOpen,
-        bankOpen: Boolean(snap.bankOpen),
+        bankBook: snap.bankBook ?? null,
       };
 
       // Clear search query when hardware Back closes search mode
@@ -412,7 +413,7 @@ export default function App() {
       setAppsModalOpen(snap.appsOpen);
       setSubmitModalOpen(snap.submitOpen);
       setMobileFilterOpen(snap.filterOpen);
-      setBankOpen(Boolean(snap.bankOpen));
+      setBankBook(snap.bankBook ?? null);
 
       const nextKey = getViewKey(snap.tab, snap.jamat, snap.book, snap.searchOpen && prevSnap.searchOpen);
       if (nextKey !== prevKey) {
@@ -793,13 +794,13 @@ export default function App() {
     popOrReplaceClose({ filterOpen: false }, mobileFilterOpen);
   };
 
-  const handleOpenQuestionBank = () => {
-    if (bankOpen) return;
-    pushNavState({ bankOpen: true });
+  const handleOpenQuestionBank = (bookId: string | null) => {
+    if (bankBook || !bookId) return;
+    pushNavState({ bankBook: bookId });
   };
 
   const handleCloseQuestionBank = () => {
-    popOrReplaceClose({ bankOpen: false }, bankOpen);
+    popOrReplaceClose({ bankBook: null }, Boolean(bankBook));
   };
 
   const startZipDownload = useCallback(
@@ -942,6 +943,8 @@ export default function App() {
     return [];
   }, [activeFolderBook, activeFolderJamat]);
 
+  const bankSheetBook = bankBook ? BOOKS.find((b) => b.id === bankBook) : undefined;
+
   let headerTitle: string | null = null;
   let headerSubtitle: string | null = null;
   let headerShowBack = false;
@@ -981,6 +984,8 @@ export default function App() {
     }
   } else if (activeTab === 'all') {
     headerTitle = 'সব প্রশ্ন';
+  } else if (activeTab === 'bank') {
+    headerTitle = 'প্রশ্ন ব্যাংক';
   } else if (activeTab === 'downloads') {
     headerTitle = 'ডাউনলোড';
   } else if (activeTab === 'about') {
@@ -1357,8 +1362,10 @@ export default function App() {
             onOpenSubmitModal={handleOpenSubmitModal}
             onOpenAppBanner={handleOpenAppBanner}
             onNotify={showToast}
-            onOpenQuestionBank={handleOpenQuestionBank}
+            onOpenQuestionBank={() => handleOpenQuestionBank(folderBookId)}
           />
+        ) : activeTab === 'bank' ? (
+          <QuestionBankView onSelectBook={handleOpenQuestionBank} />
         ) : activeTab === 'downloads' ? (
           /* Dedicated Downloads Tab */
           <DownloadsView
@@ -1850,7 +1857,7 @@ export default function App() {
           appsModalOpen ||
           submitModalOpen ||
           mobileFilterOpen ||
-          bankOpen ||
+          Boolean(bankBook) ||
           Boolean(zipState) ||
           Boolean(toast) ||
           !isOnline
@@ -1983,13 +1990,13 @@ export default function App() {
         </div>
       )}
 
-      {ENABLE_MUMTAHIN_QUESTION_BANK && activeFolderBook && (
+      {ENABLE_MUMTAHIN_QUESTION_BANK && bankSheetBook && (
         <QuestionBankSheet
-          key={activeFolderBook.id}
-          isOpen={bankOpen}
+          key={bankSheetBook.id}
+          isOpen
           onClose={handleCloseQuestionBank}
-          bookId={activeFolderBook.id}
-          bookName={activeFolderBook.name}
+          bookId={bankSheetBook.id}
+          bookName={bankSheetBook.name}
         />
       )}
 

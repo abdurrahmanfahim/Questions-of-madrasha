@@ -1,4 +1,4 @@
-// মমতাহিনের প্রশ্নব্যাংকে পাঠানো: কিতাব + প্রশ্ন নম্বর → /question-bank লিংক। মমতাহিন সেখানে AI দিয়ে নতুন প্রশ্নপত্র
+// মুমতাহিনের প্রশ্নব্যাংকে পাঠানো: কিতাব + প্রশ্ন নম্বর → /question-bank লিংক। মুমতাহিন সেখানে AI দিয়ে নতুন প্রশ্নপত্র
 // বানায়; এই অ্যাপ কোনো প্রম্পট বা প্রশ্নের লেখা পাঠায় না। (পুরো পেপার হুবহু পাঠানো আলাদা: mumtahinHandoff.ts)
 // হ্যান্ডওভার: docs/HANDOVER-mumtahin-question-bank.md
 import bankMap from '../data/mumtahinBankMap.json';
@@ -10,15 +10,15 @@ export const ENABLE_MUMTAHIN_QUESTION_BANK =
 
 const BASE_URL = String(import.meta.env.VITE_MUMTAHIN_URL || MUMTAHIN_URL).replace(/\/+$/, '');
 
-/** মমতাহিন years না পেলে সর্বশেষ এই ক'টি সাল নেয়। */
+/** মুমতাহিন years না পেলে সর্বশেষ এই ক'টি সাল নেয়। */
 export const DEFAULT_YEAR_COUNT = 5;
 
 export type BankMode = 'mix' | 'new';
 
 export interface BankBook {
-  /** মমতাহিনের মারহালা id */
+  /** মুমতাহিনের মারহালা id */
   m: string;
-  /** মমতাহিনের কিতাব id */
+  /** মুমতাহিনের কিতাব id */
   b: string;
   /** প্রশ্ন নম্বর → যে যে সালে আছে */
   q: Record<string, number[]>;
@@ -44,7 +44,7 @@ export function yearsFor(bookId: string, nos: number[]): number[] {
   return [...new Set(nos.flatMap((no) => book.q[no] ?? []))].sort((a, b) => b - a);
 }
 
-/** যে নম্বরের কিছুই ওই সালগুলোতে নেই (মমতাহিন তখন "তৈরি করুন" আটকে রাখে)। */
+/** যে নম্বরের কিছুই ওই সালগুলোতে নেই (মুমতাহিন তখন "তৈরি করুন" আটকে রাখে)। */
 export function missingNumbers(
   bookId: string,
   nos: number[],

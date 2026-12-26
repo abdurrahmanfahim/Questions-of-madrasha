@@ -101,7 +101,7 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
               rel="noopener"
               className={`${actionClass} bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]`}
             >
-              মমতাহিনে খুলুন
+              মুমতাহিনে খুলুন
               <ExternalLink className="h-4 w-4" />
             </a>
           ) : (
@@ -110,11 +110,11 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
               disabled
               className={`${actionClass} bg-[var(--surface-subtle)] text-[var(--ink-muted)]`}
             >
-              মমতাহিনে খুলুন
+              মুমতাহিনে খুলুন
             </button>
           )}
           <p className="mt-2 text-center text-xs text-[var(--ink-muted)]">
-            মমতাহিনে গিয়ে ‘তৈরি করুন’ চাপুন
+            মুমতাহিনে গিয়ে ‘তৈরি করুন’ চাপুন
           </p>
         </div>
       }
