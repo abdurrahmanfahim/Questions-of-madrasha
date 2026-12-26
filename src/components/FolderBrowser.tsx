@@ -8,6 +8,7 @@ import {
   AlertCircle,
   BookOpen,
   FileText,
+  FilePlus2,
   Loader2,
 } from 'lucide-react';
 import {
@@ -16,6 +17,10 @@ import {
   ENTRIES,
   type QuestionEntry,
 } from '../data/catalog';
+import {
+  ENABLE_MUMTAHIN_QUESTION_BANK,
+  getBankBook,
+} from '../utils/mumtahinQuestionBank';
 import type { PromotedApp } from '../data/siteConfig';
 import { getMarkdownPackByJamat } from '../data/exportResources';
 import { downloadTextPack } from '../utils/markdownDownloader';
@@ -41,6 +46,7 @@ interface FolderBrowserProps {
   onOpenSubmitModal: () => void;
   onOpenAppBanner: (appId: PromotedApp['id']) => void;
   onNotify: (message: string, tone?: 'info' | 'warning') => void;
+  onOpenQuestionBank: () => void;
 }
 
 export function FolderBrowser({
@@ -58,6 +64,7 @@ export function FolderBrowser({
   onOpenSubmitModal,
   onOpenAppBanner,
   onNotify,
+  onOpenQuestionBank,
 }: FolderBrowserProps) {
   const [downloadingTxt, setDownloadingTxt] = useState(false);
   const activeJamat = selectedJamatSlug
@@ -317,6 +324,17 @@ export function FolderBrowser({
         >
           <span className="block text-left">{activeBook.arabicName}</span>
         </p>
+      )}
+
+      {ENABLE_MUMTAHIN_QUESTION_BANK && getBankBook(activeBook.id) && (
+        <button
+          type="button"
+          onClick={onOpenQuestionBank}
+          className="mb-3 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-5 text-sm font-semibold text-[var(--accent)] active:scale-[0.99] sm:w-auto"
+        >
+          <FilePlus2 className="h-4 w-4" />
+          <span>নতুন প্রশ্ন বানান</span>
+        </button>
       )}
 
       {/* Single toolbar row: count + clear bulk-ZIP action label */}

@@ -48,6 +48,8 @@ import {
   getMumtahinJsonPath,
   openInMumtahin,
 } from './utils/mumtahinHandoff';
+import { ENABLE_MUMTAHIN_QUESTION_BANK } from './utils/mumtahinQuestionBank';
+import { QuestionBankSheet } from './components/QuestionBankSheet';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -66,6 +68,7 @@ interface NavSnapshot {
   appsOpen: boolean;
   submitOpen: boolean;
   filterOpen: boolean;
+  bankOpen: boolean;
   depth: number;
 }
 
@@ -153,6 +156,7 @@ export default function App() {
   const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
   const [openingMumtahinEntryId, setOpeningMumtahinEntryId] = useState<string | null>(null);
+  const [bankOpen, setBankOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<{
     message: string;
     tone: 'info' | 'warning';
@@ -176,6 +180,7 @@ export default function App() {
     appsOpen: false,
     submitOpen: false,
     filterOpen: false,
+    bankOpen: false,
   });
 
   useEffect(() => {
@@ -237,6 +242,7 @@ export default function App() {
     appsOpen: appsModalOpen,
     submitOpen: submitModalOpen,
     filterOpen: mobileFilterOpen,
+    bankOpen,
   };
 
   const saveCurrentScroll = useCallback(() => {
@@ -278,6 +284,7 @@ export default function App() {
       setAppsModalOpen(next.appsOpen);
       setSubmitModalOpen(next.submitOpen);
       setMobileFilterOpen(next.filterOpen);
+      setBankOpen(next.bankOpen);
     },
     []
   );
@@ -316,6 +323,7 @@ export default function App() {
       setAppsModalOpen(next.appsOpen);
       setSubmitModalOpen(next.submitOpen);
       setMobileFilterOpen(next.filterOpen);
+      setBankOpen(next.bankOpen);
 
       if (canPop && historyDepthRef.current > 0) {
         historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
@@ -350,6 +358,7 @@ export default function App() {
       appsOpen: false,
       submitOpen: false,
       filterOpen: false,
+      bankOpen: false,
       depth: 0,
     };
     try {
@@ -387,6 +396,7 @@ export default function App() {
         appsOpen: snap.appsOpen,
         submitOpen: snap.submitOpen,
         filterOpen: snap.filterOpen,
+        bankOpen: Boolean(snap.bankOpen),
       };
 
       // Clear search query when hardware Back closes search mode
@@ -402,6 +412,7 @@ export default function App() {
       setAppsModalOpen(snap.appsOpen);
       setSubmitModalOpen(snap.submitOpen);
       setMobileFilterOpen(snap.filterOpen);
+      setBankOpen(Boolean(snap.bankOpen));
 
       const nextKey = getViewKey(snap.tab, snap.jamat, snap.book, snap.searchOpen && prevSnap.searchOpen);
       if (nextKey !== prevKey) {
@@ -780,6 +791,15 @@ export default function App() {
 
   const handleCloseMobileFilter = () => {
     popOrReplaceClose({ filterOpen: false }, mobileFilterOpen);
+  };
+
+  const handleOpenQuestionBank = () => {
+    if (bankOpen) return;
+    pushNavState({ bankOpen: true });
+  };
+
+  const handleCloseQuestionBank = () => {
+    popOrReplaceClose({ bankOpen: false }, bankOpen);
   };
 
   const startZipDownload = useCallback(
@@ -1337,6 +1357,7 @@ export default function App() {
             onOpenSubmitModal={handleOpenSubmitModal}
             onOpenAppBanner={handleOpenAppBanner}
             onNotify={showToast}
+            onOpenQuestionBank={handleOpenQuestionBank}
           />
         ) : activeTab === 'downloads' ? (
           /* Dedicated Downloads Tab */
@@ -1829,6 +1850,7 @@ export default function App() {
           appsModalOpen ||
           submitModalOpen ||
           mobileFilterOpen ||
+          bankOpen ||
           Boolean(zipState) ||
           Boolean(toast) ||
           !isOnline
@@ -1959,6 +1981,16 @@ export default function App() {
             <X className="h-4 w-4" />
           </button>
         </div>
+      )}
+
+      {ENABLE_MUMTAHIN_QUESTION_BANK && activeFolderBook && (
+        <QuestionBankSheet
+          key={activeFolderBook.id}
+          isOpen={bankOpen}
+          onClose={handleCloseQuestionBank}
+          bookId={activeFolderBook.id}
+          bookName={activeFolderBook.name}
+        />
       )}
 
       <PdfPreviewModal
