@@ -11,6 +11,13 @@ import {
   type BankMode,
 } from '../utils/mumtahinQuestionBank';
 import { BottomSheet } from './BottomSheet';
+import {
+  GeminiKeyField,
+  loadGeminiKey,
+  looksLikeGeminiKey,
+  saveGeminiKey,
+  type GeminiKeyState,
+} from './GeminiKeyField';
 
 interface QuestionBankSheetProps {
   isOpen: boolean;
@@ -41,6 +48,13 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
   const [pickedYears, setPickedYears] = useState<number[] | null>(null);
   const [mode, setMode] = useState<BankMode>('mix');
 
+  const [gemini, setGemini] = useState(loadGeminiKey);
+
+  const changeGemini = (next: GeminiKeyState) => {
+    setGemini(next);
+    saveGeminiKey(next);
+  };
+
   const availableYears = yearsFor(bookId, nos);
   const years = pickedYears
     ? availableYears.filter((y) => pickedYears.includes(y))
@@ -54,8 +68,12 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
   else if (missing.length) {
     const list = [...missing].sort((a, b) => a - b).map(toBn).join(', ');
     problem = `বাছাই করা সালে ${list} নম্বর প্রশ্ন নেই`;
+  } else if (!gemini.inMumtahin && !looksLikeGeminiKey(gemini.key)) {
+    problem = gemini.key ? 'API key সঠিক মনে হচ্ছে না' : 'জেমিনি API key দিন';
   }
-  const url = problem ? null : buildQuestionBankUrl(bookId, nos, { years, mode });
+  // key যায় # অংশে, যা সার্ভারে পাঠানো হয় না
+  const keyHash = gemini.inMumtahin ? '' : `#gk=${encodeURIComponent(gemini.key)}`;
+  const url = problem ? null : buildQuestionBankUrl(bookId, nos, { years, mode }) + keyHash;
 
   const actionClass =
     'flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold';
@@ -98,7 +116,7 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
             <a
               href={url}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className={`${actionClass} bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]`}
             >
               মুমতাহিনে খুলুন
@@ -174,6 +192,8 @@ export function QuestionBankSheet({ isOpen, onClose, bookId, bookName }: Questio
           ))}
         </div>
       </fieldset>
+
+      <GeminiKeyField value={gemini} onChange={changeGemini} />
 
       <p className="border-t border-[var(--border)] pt-3 text-xs text-[var(--ink-muted)]">
         ইবারত মূল কিতাবের সাথে মিলিয়ে নিন
