@@ -12,7 +12,7 @@ const NAV_ITEMS: { id: AppTab; label: string; icon: typeof Folder }[] = [
   { id: 'home', label: 'হোম', icon: Folder },
   { id: 'all', label: 'সব প্রশ্ন', icon: Library },
   ...(ENABLE_MUMTAHIN_QUESTION_BANK
-    ? [{ id: 'bank' as const, label: 'প্রশ্ন ব্যাংক', icon: FilePlus2 }]
+    ? [{ id: 'bank' as const, label: 'প্রশ্ন বানান', icon: FilePlus2 }]
     : []),
   { id: 'downloads', label: 'ডাউনলোড', icon: Download },
   { id: 'about', label: 'পরিচিতি', icon: Info },

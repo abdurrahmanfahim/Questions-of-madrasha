@@ -985,7 +985,7 @@ export default function App() {
   } else if (activeTab === 'all') {
     headerTitle = 'সব প্রশ্ন';
   } else if (activeTab === 'bank') {
-    headerTitle = 'প্রশ্ন ব্যাংক';
+    headerTitle = 'প্রশ্ন বানান';
   } else if (activeTab === 'downloads') {
     headerTitle = 'ডাউনলোড';
   } else if (activeTab === 'about') {

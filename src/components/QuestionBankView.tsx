@@ -17,7 +17,7 @@ export function QuestionBankView({ onSelectBook }: QuestionBankViewProps) {
   return (
     <section aria-labelledby="bank-heading" className="mx-auto max-w-3xl px-4 py-3 sm:px-6 sm:py-6">
       <h1 id="bank-heading" className="sr-only">
-        প্রশ্ন ব্যাংক
+        প্রশ্ন বানান
       </h1>
       <p className="mb-4 text-sm text-[var(--ink-secondary)]">
         কিতাব বেছে প্রশ্ন নম্বর দিন, মুমতাহিনে নতুন প্রশ্নপত্র বানান।
