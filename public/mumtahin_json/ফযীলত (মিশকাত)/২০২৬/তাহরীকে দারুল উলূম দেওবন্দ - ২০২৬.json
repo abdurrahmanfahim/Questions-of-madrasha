@@ -8,149 +8,412 @@
    ],
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরি/২০২৬ ঈসাব্দ",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "school-name",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "21px",
+      "fontWeight": "bold",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: তাহরীকে দারুল উলূম দেওবন্দ # তারিখ: ২ শা’বান/ ২২ জানুয়ারি</p><p class=\"paragraph\">পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # মারহালা: ফযীলাত # সময়: ৩ ঘন্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "মারহালা: ফযীলত # বিষয়: <strong>তাহরীকে দারুল উলূম দেওবন্দ</strong>",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
-     "type": "hr"
+     "type": "instruction",
+     "content": "তারিখ: ২ শা’বান/ ২২ জানুয়ারি # সময়: ৩ ঘন্টা ৩০ মিনিট",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত)",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "hr",
+     "blockFormat": {
+      "marginTop": "2px",
+      "marginBottom": "2px",
+      "strokeWidth": "1px"
+     }
     },
     {
      "type": "instruction",
      "content": "(যে কোন ৩টি প্রশ্নের উত্তর দাও)",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "4px",
+      "marginBottom": "4px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "heading",
-     "content": "প্রশ্নঃ ১।",
+     "content": "প্রশ্ন: ১।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ক) মুহাম্মদ বিন কাসিমের ভারত অভিযানের বিবরণ দাও।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "subheading",
-     "content": "(খ) বাদশাহ আকবরের প্রাথমিক ধর্ম বিশ্বাস কী ছিল? এবং তার ধর্ম বিশ্বাস পরিবর্তন ও দ্বীনে ইলাহী প্রতিষ্ঠার কারণসমূহ বিস্তারিত লিখ।",
+     "content": "(খ) বাদশাহ আকবরের প্রাথমিক ধর্ম বিশ্বাস কী ছিল? এবং তার ধর্ম বিশ্বাস পরিবর্তন ও দীনে ইলাহী প্রতিষ্ঠার কারণসমূহ বিস্তারিত লিখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "heading",
-     "content": "প্রশ্নঃ ২।",
+     "content": "প্রশ্ন: ২।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ক) ঐতিহাসিক ‘দারুল হারব’ ফাতওয়া কে দিয়েছিলেন? তার প্রেক্ষাপট কী ছিল এবং তার প্রতিক্রিয়া কী হয়েছিল? সাজিয়ে লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "subheading",
-     "content": "(খ) সাইয়্যিদ আহমদ শহীদ (রহ:)-এর কর্মতৎপরতার শিরোনামসমূহ লিখে তাঁর দাওয়াত ও ইসলাহী কার্যক্রম সম্পর্কে যা জান লিখ।",
+     "content": "(খ) সায়্যিদ আহমদ শহীদ (রহ:)-এর কর্মতৎপরতার শিরোনামসমূহ লিখে তাঁর দাওয়াত ও ইসলাহী কার্যক্রম সম্পর্কে যা জান লিখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "heading",
-     "content": "প্রশ্নঃ ৩।",
+     "content": "প্রশ্ন: ৩।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ক) হাজী শরীয়তউল্লাহ (রহ:) কে ছিলেন এবং তার আন্দোলন কী ছিল? বিস্তারিত লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "subheading",
      "content": "(খ) ভারতবর্ষে ইংরেজ কর্তৃক ধর্মান্তরিত করা ও মসজিদকে গির্জায় রূপান্তরিত করার অপচেষ্টা সম্পর্কে যা জান লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "heading",
-     "content": "প্রশ্নঃ ৪।",
+     "content": "প্রশ্ন: ৪।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ক) দারুল উলূম দেওবন্দের প্রতিষ্ঠাতা ছয় বুযুর্গের নাম লিখে মূলনীতি অষ্টক (উসূলে হাশ্তগানা) লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "subheading",
      "content": "(খ) শায়খুল হিন্দ (রহ:)-এর সংক্ষিপ্ত পরিচিতি লিখে তিনি কোথায় কীভাবে গ্রেফতার হয়েছিলেন এবং এর কারণ কী ছিল? উল্লেখ কর।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "40px"
+     },
      "marks": "১৬"
     },
     {
      "type": "heading",
-     "content": "প্রশ্নঃ ৫। যে কোন ৪টি প্রশ্নের উত্তর দাও: (৮×৪=৩২)",
+     "content": "প্রশ্ন: ৫। যে কোন ৪টি প্রশ্নের উত্তর দাও:",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "৮×৪=৩২"
     },
     {
      "type": "subheading",
      "content": "১. কাযী হাব্বানের অভিযান সম্পর্কে যা জান লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "২. দরসে নেজামী বলতে কী বুঝ এবং এর প্রতিষ্ঠাতা কে ছিলেন?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "৩. হিন্দু-মুসলিম দাঙ্গা ও পাকিস্তান প্রস্তাব সম্পর্কে যা জান লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "৪. উবায়দুল্লাহ সিন্ধি (রহ:) কে কাবুলে কে প্রেরণ করেছিলেন এবং প্রেরণের উদ্দেশ্য কী ছিল?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "৫. বাতিল ও কুসংস্কার প্রতিরোধে উলামায়ে দেওবন্দের অবদান কত প্রকার ও কী কী?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "৬. বেফাক কত সনে প্রতিষ্ঠিত হয় এবং প্রতিষ্ঠার লক্ষ্য-উদ্দেশ্য কী ছিল? লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "৭. ইসলামী সমাজ নির্মাণে কওমী মাদরাসার অবদানের ওপর আলোকপাত কর।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     },
+     "marks": ""
     }
-   ]
+   ],
+   "paperSize": "Letter",
+   "margins": {
+    "top": 8,
+    "right": 16,
+    "bottom": 8,
+    "left": 16
+   }
   }
  ]
 }
