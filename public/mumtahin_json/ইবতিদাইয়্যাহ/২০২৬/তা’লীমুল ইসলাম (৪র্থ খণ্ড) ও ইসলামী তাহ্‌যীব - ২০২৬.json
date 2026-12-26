@@ -8,134 +8,376 @@
    ],
    "blocks": [
     {
+     "type": "instruction",
+     "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরী/২০২৬ ঈসাব্দ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.2",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
      "type": "school-name",
-     "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরী/২০২৬ ঈসাব্দ",
-     "direction": "ltr"
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "22px",
+      "fontWeight": "normal",
+      "lineHeight": "1.2",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: দ্বীনিয়াত # কিতাব: তা'লীমুল ইসলাম (৪র্থ খণ্ড) ও ইসলামী তাহ্‌যীব # তারিখ: ২৭ রজব/ ১৭ জানুয়ারি</p><p class=\"paragraph\">পূর্ণমান: ১০০ # মারহালা: ইবতিদাইয়া # সময়: ৩ ঘণ্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "মারহালা: ইবতিদাইয়া # বিষয়: দ্বীনিয়াত",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
-     "type": "hr"
+     "type": "instruction",
+     "content": "<strong>কিতাব: তা‘লীমুল ইসলাম</strong> (৪র্থ খণ্ড) <strong>ও ইসলামী তাহ্‌যীব</strong>",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ২৭ রজব/ ১৭ জানুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "15px",
+      "fontWeight": "normal",
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "hr",
+     "blockFormat": {
+      "marginTop": "2px",
+      "marginBottom": "2px",
+      "strokeWidth": "1px"
+     }
     },
     {
      "type": "instruction",
      "content": "(তা'লীমুল ইসলাম থেকে ৯টি এবং ইসলামী তাহ্‌যীব থেকে ১টি প্রশ্নের উত্তর দাও: প্রত্যেক প্রশ্নের মান সমান)",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "15px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "2px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "তা'লীমুল ইসলাম (৪র্থ খণ্ড)",
-     "direction": "ltr"
+     "content": "<span style=\"border:1px solid #5b9bd5;border-radius:6px;padding:2px 12px;display:inline-block\">তা'লীমুল ইসলাম <span style=\"font-size:16.5px\">(৪র্থ খণ্ড)</span></span>",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "6px",
+      "marginBottom": "6px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ১। \"صفات کمالیہ\"-এর অর্থ কী?",
+     "content": "প্রশ্ন: ১। \"<strong>صفاتِ کمالیہ</strong>\"-এর অর্থ কী?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ২। \"ارادہ\"-এর অর্থ কী? বুঝিয়ে লেখ।",
+     "content": "প্রশ্ন: ২। \"<strong>ارادہ</strong>\"-এর অর্থ কী? বুঝিয়ে লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৩। হুযূর সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম সম্পর্কে যে সব আকীদা পোষণ করা উচিত সেগুলো থেকে যে কোন পাঁচটি লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৪। গোনাহগার ব্যক্তি মুসলমান থাকে কি না? বুঝিয়ে লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৫। নামায ভঙ্গের কারণসমূহ হতে যে কোন পাঁচটি লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৬। মুদরিক, মাসবূক ও লাহিক কাকে বলে?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৭। কত দূরের সফরের ইচ্ছা করলে মানুষ মুসাফির হয়? তোমার কিতাব অনুযায়ী লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৮। খুতবা পাঠের সময় কী কী কাজ নাজায়েয?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৯। মায়্যিত যদি নাবালেগ ছেলে হয়, তখন জানাযায় যে দু'আ পড়তে হয় তা আরবীতে লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১০। রোযার নিয়্যত কখন করা জরুরী? বিস্তারিত লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১১। ই'তিকাফ সহীহ হওয়ার জন্য কী কী শর্ত?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১২। যাকাত ফরজ হওয়ার জন্য কী কী শর্ত? বিস্তারিত লেখ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "instruction",
-     "content": "ইসলামী তাহ্‌যীব",
-     "direction": "ltr"
+     "content": "<span style=\"border:1px solid #5b9bd5;border-radius:6px;padding:2px 12px;display:inline-block\">ইসলামী তাহ্‌যীব</span>",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.6",
+      "marginTop": "6px",
+      "marginBottom": "6px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১৩। তোমার পাঠ্য বইয়ের সাধারণ উপদেশ থেকে নিচে বর্ণিত উপদেশ দু'টির বর্ণনা দাও।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
-     "type": "subheading",
-     "content": "(ক) নিয়ম-শৃঙ্খলা। (খ) কাউকে কষ্ট না দেওয়া।",
+     "type": "paragraph",
+     "content": "(ক) নিয়ম-শৃঙ্খলা।      (খ) কাউকে কষ্ট না দেওয়া।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "60px"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১৪। নিচের আয়াত ও হাদীসের অর্থ লেখ:",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.7",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": ""
     },
     {
      "type": "paragraph",
-     "content": "(١) وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا (٢) سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ",
-     "direction": "rtl"
+     "content": "(١) وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا    (٢) سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ",
+     "direction": "rtl",
+     "blockFormat": {
+      "fontSize": "18.5px",
+      "fontWeight": "bold",
+      "lineHeight": "2",
+      "marginTop": "6px",
+      "marginBottom": "0px",
+      "textAlign": "center",
+      "paddingLeft": "0px"
+     }
     }
-   ]
+   ],
+   "paperSize": "A4",
+   "margins": {
+    "top": 10,
+    "right": 12,
+    "bottom": 10,
+    "left": 12
+   }
   }
  ]
 }

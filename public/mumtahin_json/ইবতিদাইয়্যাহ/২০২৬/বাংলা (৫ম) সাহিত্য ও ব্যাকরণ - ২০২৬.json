@@ -8,236 +8,629 @@
    ],
    "blocks": [
     {
+     "type": "instruction",
+     "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরি/২০২৬ ঈসাব্দ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.2",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
      "type": "school-name",
-     "content": "৪৯তম কেন্দ্রীয় পরীক্ষা ১৪৪৭ হিজরি/২০২৬ ঈসাব্দ",
-     "direction": "ltr"
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "22px",
+      "fontWeight": "normal",
+      "lineHeight": "1.2",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "17.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.25",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ # তারিখ: ২ শা'বান/ ২২ জানুয়ারি</p><p class=\"paragraph\">পূর্ণমান: ১০০ # মারহালা: ইবতিদাইয়া # সময়: ৩ ঘণ্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "মারহালা: ইবতিদাইয়া # বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "bold",
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
-     "type": "hr"
+     "type": "instruction",
+     "content": "তারিখ: ২ শা‘বান/ ২২ জানুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "15px",
+      "fontWeight": "normal",
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
+    },
+    {
+     "type": "hr",
+     "blockFormat": {
+      "marginTop": "2px",
+      "marginBottom": "2px",
+      "strokeWidth": "1px"
+     }
     },
     {
      "type": "instruction",
      "content": "[সাহিত্য: মান - ৬০]",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "bold",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১। কবির নামসহ 'মুনাজাত' অথবা 'সোনার কিশোর' কবিতার প্রথম ৮ লাইন মুখস্থ লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
      "marks": "১০"
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ২। শব্দার্থ লেখ: (যে কোন ১০টি) [১×১০=১০]",
+     "content": "প্রশ্ন: ২। শব্দার্থ লেখ: (যে কোন ১০টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "১×১০=১০"
     },
     {
      "type": "paragraph",
      "content": "তেজোদীপ্ত, অভিশাপ, সম্বল, আবেশ, মুহূর্ত, আনত, কৌতূহল, অধম, পাশবিক, অন্ন, ভীষণ, ঈর্ষা।",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     }
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ৩। বাক্য রচনা কর: (যে কোন ৫টি) [১×৫=৫]",
+     "content": "প্রশ্ন: ৩। বাক্য রচনা কর: (যে কোন ৫টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "১×৫=৫"
     },
     {
      "type": "paragraph",
      "content": "নিরীহ, রগচটা, একাকার, মানুষখেকো, ডংকা, বণিক, অতল।",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     }
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ৪। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি) [৬×৩=১৮]",
+     "content": "প্রশ্ন: ৪। রচনামূলক প্রশ্নের উত্তর দাও: (যে কোন ৩টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "৬×৩=১৮"
     },
     {
      "type": "subheading",
      "content": "(ক) 'নদীর সঙ্গে এদেশের মানুষের গভীর মিতালি'- কথাটির অর্থ কী?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(খ) মুসলমানদের ঐতিহ্য কী ছিল? 'নয়া যমানা' কবিতা অবলম্বনে আলোচনা কর।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(গ) 'তুই মানুষ, না ফেরেশতা।' কে কাকে বললেন? কেন বললেন?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ঘ) আদর্শ সমাজ গঠনে তারাবী নামাজের ভূমিকা আলোচনা কর।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ঙ) মুফতী ফয়জুল্লাহ (রহ:) উস্তাদগণের নিকট কেন প্রিয় ছিলেন?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি) [২×৫=১০]",
+     "content": "প্রশ্ন: ৫। সংক্ষেপে উত্তর দাও: (যে কোন ৫টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "২×৫=১০"
     },
     {
      "type": "subheading",
      "content": "(ক) বাদশাহ আলমগীরের কথা শুনে শিক্ষক কী বললেন?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(খ) মহাশূন্যে যেতে সবচেয়ে বড় বাধা কী?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(গ) পল্লীসাহিত্য বলতে কী বুঝায়?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ঘ) আকাশ ও বায়ু আমাদের কী শিক্ষা দেয়?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(ঙ) তুলার বীজ কীভাবে ছড়ায়?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(চ) দীনে ইলাহীর বিরোধিতার কারণে ফাঁসি বরণকারী দু'জন আলেমের নাম উল্লেখ কর।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
-     "type": "paragraph",
+     "type": "subheading",
      "content": "(ছ) কবি কাদের মুখপানে চেয়ে বুকে শক্তি ফিরে পান?",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ: (যে কোন ১টি) [১×৭=৭]",
+     "content": "প্রশ্ন: ৬। প্রসঙ্গ উল্লেখ করে ব্যাখ্যা লেখ: (যে কোন ১টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "১×৭=৭"
     },
     {
      "type": "subheading",
      "content": "(ক) গাছের জীবন মানুষের জীবনের ছায়ামাত্র।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "subheading",
      "content": "(খ) দাঁত আছে বলে কুকুরের পায়ে * দংশি কেমন করে?",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     },
+     "marks": ""
     },
     {
      "type": "instruction",
      "content": "[ব্যাকরণ: মান - ৪০]",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "bold",
+      "lineHeight": "1.35",
+      "marginTop": "10px",
+      "marginBottom": "0px",
+      "textAlign": "center"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৭। বিশেষ্য পদ কাকে বলে? তা কত প্রকার ও কী কী?",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
      "marks": "৬"
     },
     {
      "type": "paragraph",
-     "content": "অথবা, ক্রিয়াপদ কাকে বলে? ভাব প্রকাশ অনুযায়ী তা কত প্রকার ও কী কী? উদাহরণসহ লেখ।",
-     "direction": "ltr"
+     "content": "<strong>অথবা,</strong> ক্রিয়াপদ কাকে বলে? ভাব প্রকাশ অনুযায়ী তা কত প্রকার ও কী কী? উদাহরণসহ লেখ।",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     }
     },
     {
      "type": "heading",
-     "content": "প্রশ্ন: ৮। যে কোন ২টি প্রশ্নের উত্তর দাও: [৬×২=১২]",
+     "content": "প্রশ্ন: ৮। যে কোন ২টি প্রশ্নের উত্তর দাও:",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
+     "marks": "৬×২=১২"
     },
     {
      "type": "subheading",
      "content": "(ক) সন্ধি বিচ্ছেদ কর: (যে কোন ৬টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "50px"
+     },
+     "marks": ""
     },
     {
      "type": "paragraph",
      "content": "সিংহাসন, কারাগার, জনৈক, পরিচ্ছন্ন, তুষ্ট, শিরচ্ছেদ, পুরস্কার, সংবাদ।",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "78px"
+     }
     },
     {
      "type": "subheading",
      "content": "(খ) এক কথায় প্রকাশ কর: (যে কোন ৬টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "50px"
+     },
+     "marks": ""
     },
     {
      "type": "paragraph",
      "content": "দিবসের প্রথম ভাগ। পা থেকে মাথা পর্যন্ত। বলার যোগ্য নয়। গরুর ডাক। উপকারীর উপকার স্বীকার করে না যে। কম কথা বলে যে। খাবার যোগ্য। লজ্জা বেশি যার।",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "78px"
+     }
     },
     {
      "type": "subheading",
      "content": "(গ) বিপরীত শব্দ লেখ: (যে কোন ৬টি)",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "50px"
+     },
+     "marks": ""
     },
     {
      "type": "paragraph",
      "content": "আকর্ষণ, অন্ধকার, কোমল, দাতা, মূর্খ, লঘিষ্ঠ, ব্যর্থ, দুরন্ত।",
-     "direction": "ltr"
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "78px"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ৯। কিতাব ক্রয়ের জন্য টাকা চেয়ে তোমার পিতার নিকট একটি পত্র লেখ।",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
      "marks": "১০"
     },
     {
      "type": "paragraph",
-     "content": "অথবা, একটি মাদরাসা সাময়িকী প্রকাশের অনুমতি চেয়ে তোমাদের মুহতামিম বরাবর একটি আবেদনপত্র রচনা কর।",
-     "direction": "ltr"
+     "content": "<strong>অথবা,</strong> একটি মাদরাসা সাময়িকী প্রকাশের অনুমতি চেয়ে তোমাদের মুহতামিম বরাবর একটি আবেদনপত্র রচনা কর।",
+     "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "46px"
+     }
     },
     {
      "type": "heading",
      "content": "প্রশ্ন: ১০। যে কোন একটি বিষয় অবলম্বনে রচনা লেখ:",
      "direction": "ltr",
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "0px"
+     },
      "marks": "১২"
     },
     {
-     "type": "subheading",
-     "content": "(ক) তোমার প্রিয় ব্যক্তিত্ব। (খ) পিতা-মাতার প্রতি কর্তব্য। (গ) বাংলাদেশের পাখি। (ঘ) চরিত্র। (ঙ) নৌকা ভ্রমণ।",
+     "type": "paragraph",
+     "content": "(ক) তোমার প্রিয় ব্যক্তিত্ব।      (খ) পিতা-মাতার প্রতি কর্তব্য।  (গ) বাংলাদেশের পাখি।<br>(ঘ) চরিত্র।              (ঙ) নৌকা ভ্রমণ।",
      "direction": "ltr",
-     "marks": null
+     "blockFormat": {
+      "fontSize": "16.5px",
+      "fontWeight": "normal",
+      "lineHeight": "1.35",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "textAlign": "left",
+      "paddingLeft": "52px"
+     }
     }
-   ]
+   ],
+   "paperSize": "A4",
+   "margins": {
+    "top": 8,
+    "right": 11,
+    "bottom": 8,
+    "left": 11
+   }
   }
  ]
 }
