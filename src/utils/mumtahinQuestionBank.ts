@@ -4,9 +4,9 @@
 import bankMap from '../data/mumtahinBankMap.json';
 import { MUMTAHIN_URL } from './mumtahinHandoff';
 
-/** মমতাহিনে /question-bank রুট লাইভ না হওয়া পর্যন্ত বন্ধ। */
+/** ডিফল্ট চালু। VITE_ENABLE_MUMTAHIN_QUESTION_BANK=false দিলে বন্ধ। */
 export const ENABLE_MUMTAHIN_QUESTION_BANK =
-  import.meta.env.VITE_ENABLE_MUMTAHIN_QUESTION_BANK === 'true';
+  import.meta.env.VITE_ENABLE_MUMTAHIN_QUESTION_BANK !== 'false';
 
 const BASE_URL = String(import.meta.env.VITE_MUMTAHIN_URL || MUMTAHIN_URL).replace(/\/+$/, '');
 

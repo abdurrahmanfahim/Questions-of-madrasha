@@ -8,13 +8,13 @@
 ## অবস্থা
 - ব্রাঞ্চ: `feat/mumtahin-question-bank` (`main` থেকে)
 - হয়েছে: লিংক বানানোর কোড, কিতাব-ম্যাপ (৫৬টি), ম্যাপ-স্ক্রিপ্ট, env flag
-- বাকি: UI/UX
-- আটকে: মমতাহিনের `/question-bank` রুট `kasibatuljannah/mumtahin`-এর `feat/question-bank` ব্রাঞ্চে আছে। merge ও deploy না হওয়া পর্যন্ত flag `false` থাকবে।
+- হয়েছে: UI/UX
+- আটকে: মমতাহিনের `/question-bank` রুট `kasibatuljannah/mumtahin`-এর `feat/question-bank` ব্রাঞ্চে আছে। flag ডিফল্ট `true`।
 
 ## বেস API: `src/utils/mumtahinQuestionBank.ts`
 
 ```ts
-ENABLE_MUMTAHIN_QUESTION_BANK                 // VITE_ENABLE_MUMTAHIN_QUESTION_BANK === 'true'
+ENABLE_MUMTAHIN_QUESTION_BANK                 // VITE_ENABLE_MUMTAHIN_QUESTION_BANK !== 'false' (ডিফল্ট true)
 getBankBook(bookId)                           // bookId = ক্যাটালগের Book.id; null হলে বাটন নয়
 questionNumbers(bookId)                       // [1, 2, 3, 4, 5]
 yearsFor(bookId, nos)                         // নতুন সাল আগে; default = প্রথম DEFAULT_YEAR_COUNT টি
