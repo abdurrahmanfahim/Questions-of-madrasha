@@ -1,4 +1,5 @@
 import { toBn } from '../utils/bn';
+import { entryPath } from '../utils/routes';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   X,
@@ -18,6 +19,7 @@ import {
   Copy,
   Check,
   MoreVertical,
+  Share2,
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -580,6 +582,21 @@ export function PdfPreviewModal({
     onToggleBookmark(entry.id);
   };
 
+  const handleShare = async () => {
+    const url = `${window.location.origin}${entryPath(entry.id)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${entry.bookName} ${toBn(entry.year)}`, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        setBookmarkToast('লিংক কপি হয়েছে');
+      }
+    } catch (err) {
+      // Closing the share sheet is not an error.
+      if ((err as Error).name !== 'AbortError') setBookmarkToast('লিংক শেয়ার করা যায়নি');
+    }
+  };
+
   const hasMumtahin = canOpenInMumtahin(entry.id);
   const hasMenu = Boolean(onToggleSelect) || (mode === 'pdf' && status === 'ready');
   const secondaryAction =
@@ -654,6 +671,16 @@ export function PdfPreviewModal({
                 />
               )}
             </div>
+
+            <button
+              type="button"
+              onClick={handleShare}
+              aria-label="লিংক শেয়ার করুন"
+              title="লিংক শেয়ার করুন"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] active:scale-95 sm:h-9 sm:w-9"
+            >
+              <Share2 className="h-5 w-5" />
+            </button>
 
             <button
               type="button"

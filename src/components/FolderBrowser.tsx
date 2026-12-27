@@ -1,4 +1,5 @@
 import { toBn } from '../utils/bn';
+import { bookPath, entryPath, jamatPath, linkClick } from '../utils/routes';
 import { Fragment, useState } from 'react';
 import {
   ChevronRight,
@@ -90,9 +91,9 @@ export function FolderBrowser({
               <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)] sm:grid sm:grid-cols-2 sm:gap-x-10 sm:divide-y-0 lg:grid-cols-3">
                 {chunk.map((jamat) => (
                   <li key={jamat.slug} className="sm:border-b sm:border-[var(--border)]">
-                    <button
-                      type="button"
-                      onClick={() => onSelectJamat(jamat.slug)}
+                    <a
+                      href={jamatPath(jamat.slug)}
+                      onClick={linkClick(() => onSelectJamat(jamat.slug))}
                       className="group flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-subtle)]/45 active:bg-[var(--surface-subtle)]/70 sm:px-2 sm:py-4"
                     >
                       <div className="min-w-0 flex-1">
@@ -112,7 +113,7 @@ export function FolderBrowser({
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -242,9 +243,9 @@ export function FolderBrowser({
                         : 'ফাঁকা';
                     return (
                       <li key={book.id} className="sm:border-b sm:border-[var(--border)]">
-                        <button
-                          type="button"
-                          onClick={() => onSelectBook(book.id)}
+                        <a
+                          href={bookPath(book.id)}
+                          onClick={linkClick(() => onSelectBook(book.id))}
                           className="group flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-[var(--surface-subtle)]/45 active:bg-[var(--surface-subtle)]/70 sm:px-2"
                         >
                           <div className="min-w-0 flex-1">
@@ -264,7 +265,7 @@ export function FolderBrowser({
                             </p>
                           </div>
                           <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                        </button>
+                        </a>
                       </li>
                     );
                   })}
@@ -416,9 +417,9 @@ export function FolderBrowser({
                         </span>
                       </label>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => onPreviewEntry(entry.id, 'pdf')}
+                      <a
+                        href={entryPath(entry.id)}
+                        onClick={linkClick(() => onPreviewEntry(entry.id, 'pdf'))}
                         className="group flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-3 px-1 text-left sm:px-2"
                       >
                         <span className="flex min-w-0 items-center gap-3">
@@ -435,7 +436,7 @@ export function FolderBrowser({
                           )}
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                      </button>
+                      </a>
                     )}
                   </li>
                 );

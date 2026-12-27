@@ -1,5 +1,6 @@
 import { matchesSearch } from './utils/search';
 import { toBn } from './utils/bn';
+import { parsePath, routeTitle, routeToPath } from './utils/routes';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
@@ -128,9 +129,10 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState<Set<string>>(readInitialBookmarks);
 
   // Navigation state: Folder-first Home is default
-  const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [folderJamatSlug, setFolderJamatSlug] = useState<string | null>(null);
-  const [folderBookId, setFolderBookId] = useState<string | null>(null);
+  const [initialRoute] = useState(() => parsePath(window.location.pathname));
+  const [activeTab, setActiveTab] = useState<AppTab>(initialRoute.tab);
+  const [folderJamatSlug, setFolderJamatSlug] = useState<string | null>(initialRoute.jamat);
+  const [folderBookId, setFolderBookId] = useState<string | null>(initialRoute.book);
 
   // Global search
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
@@ -151,7 +153,7 @@ export default function App() {
   // Selection, preview, modals & feedback
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectionMode, setSelectionMode] = useState<boolean>(false);
-  const [previewEntryId, setPreviewEntryId] = useState<string | null>(null);
+  const [previewEntryId, setPreviewEntryId] = useState<string | null>(initialRoute.previewEntryId);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('pdf');
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
   const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
@@ -272,7 +274,7 @@ export default function App() {
       }
       const snap: NavSnapshot = { __makhzanNav: true, ...next, depth: nextDepth };
       try {
-        window.history.pushState(snap, '');
+        window.history.pushState(snap, '', routeToPath(next));
       } catch {
         // ignore history errors in restricted sandboxes
       }
@@ -298,7 +300,7 @@ export default function App() {
       };
       const snap: NavSnapshot = { __makhzanNav: true, ...next, depth: historyDepthRef.current };
       try {
-        window.history.replaceState(snap, '');
+        window.history.replaceState(snap, '', routeToPath(next));
       } catch {
         // ignore history errors
       }
@@ -349,21 +351,22 @@ export default function App() {
 
   // Initialize history snapshot and listen for hardware/browser Back & Forward
   useEffect(() => {
+    // A reload keeps the browser's history stack, so keep its depth too.
+    const previous = window.history.state;
+    const depth = isNavSnapshot(previous) ? previous.depth : 0;
+    historyDepthRef.current = depth;
     const initialSnap: NavSnapshot = {
       __makhzanNav: true,
-      tab: 'home',
-      jamat: null,
-      book: null,
+      ...initialRoute,
       searchOpen: false,
-      previewEntryId: null,
       appsOpen: false,
       submitOpen: false,
       filterOpen: false,
       bankBook: null,
-      depth: 0,
+      depth,
     };
     try {
-      window.history.replaceState(initialSnap, '');
+      window.history.replaceState(initialSnap, '', routeToPath(initialRoute));
     } catch {
       // ignore history errors
     }
@@ -376,6 +379,12 @@ export default function App() {
           window.clearTimeout(ignorePopTimerRef.current);
           ignorePopTimerRef.current = null;
         }
+        // The entry we landed on may be older than the UI, so bring its URL up to date.
+        window.history.replaceState(
+          { __makhzanNav: true, ...currentSnapRef.current, depth: historyDepthRef.current },
+          '',
+          routeToPath(currentSnapRef.current)
+        );
         return;
       }
 
@@ -383,7 +392,9 @@ export default function App() {
       scrollMapRef.current.set(prevKey, window.scrollY);
 
       const raw = event.state;
-      const snap: NavSnapshot = isNavSnapshot(raw) ? raw : initialSnap;
+      const snap: NavSnapshot = isNavSnapshot(raw)
+        ? raw
+        : { ...initialSnap, ...parsePath(window.location.pathname), depth: 0 };
       const prevDepth = historyDepthRef.current;
       historyDepthRef.current = snap.depth;
 
@@ -430,7 +441,16 @@ export default function App() {
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [restoreScrollForKey]);
+  }, [restoreScrollForKey, initialRoute]);
+
+  useEffect(() => {
+    document.title = routeTitle({
+      tab: activeTab,
+      jamat: folderJamatSlug,
+      book: folderBookId,
+      previewEntryId,
+    });
+  }, [activeTab, folderJamatSlug, folderBookId, previewEntryId]);
 
   // Allow Escape key to exit search bar on desktop when no modal is open
   useEffect(() => {
@@ -562,13 +582,17 @@ export default function App() {
   // Sequence used by PDF preview prev/next arrows
   const activePreviewList = useMemo(() => {
     if (isSearching) return searchResults;
-    if (activeTab === 'home' && folderBookId) {
-      return ENTRIES.filter((e) => e.bookId === folderBookId).sort(
+    const homeBookId =
+      activeTab === 'home'
+        ? folderBookId ?? ENTRIES.find((e) => e.id === previewEntryId)?.bookId
+        : null;
+    if (homeBookId) {
+      return ENTRIES.filter((e) => e.bookId === homeBookId).sort(
         (a, b) => Number(b.year) - Number(a.year)
       );
     }
     return filteredEntries;
-  }, [isSearching, searchResults, activeTab, folderBookId, filteredEntries]);
+  }, [isSearching, searchResults, activeTab, folderBookId, previewEntryId, filteredEntries]);
 
   const hasActiveFilters =
     selectedJamat !== 'all' ||
