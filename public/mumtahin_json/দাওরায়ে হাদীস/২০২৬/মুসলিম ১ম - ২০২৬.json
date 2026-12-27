@@ -4,19 +4,50 @@
    "title": "মুসলিম ১ম - ২০২৬",
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "الامتحان النهائى لدورة الحديث الشريف (التكميل) عام ١٤٤٧هـ/٢٠٢٦م",
-     "direction": "rtl"
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "fontSize": "18px"
+     }
     },
     {
-     "type": "instruction",
+     "type": "school-name",
      "content": "تحت إشراف الهيئة العليا للجامعات القومية بنغلاديش",
      "direction": "rtl"
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة : الحديث الشريف # الكتاب : الصحيح للإمام مسلم رح (الجزء الأول) # التأريخ : ٨ شعبان ١٤٤٧ هـ/ ٢٨ يناير ٢٠٢٦ م</p><p class=\"paragraph\">الدرجات : مائة # (والأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب) # الوقت : ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>المادة</strong> : <strong>الحديث الشريف</strong> # <strong>الكتاب</strong> : الصحيح للإمام مسلم رح (الجزء الأول)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>التأريخ</strong> : ٨ شعبان ١٤٤٧ هـ/ ٢٨ يناير ٢٠٢٦ م # <strong>الوقت</strong> : ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>الدرجات</strong> : مائة (والأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

@@ -8,19 +8,49 @@
    ],
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "৪৭তম কেন্দ্রীয় পরীক্ষা ১৪৪৫ হিজরী/২০২৪ ঈসাব্দ",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "school-name",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
      "direction": "ltr"
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ # তারিখ: ৮ শা'বান/ ১৯ফেব্রুয়ারি</p><p class=\"paragraph\">পূর্ণমান: ১০০ # মারহালা: ইবতিদাইয়্যাহ # সময়: ৩ ঘণ্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "<strong>মারহালা: ইবতিদাইয়্যাহ</strong> # <strong>বিষয়: বাংলা (৫ম) সাহিত্য ও ব্যাকরণ</strong>",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ৮ শা'বান/ ১৯ফেব্রুয়ারি # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

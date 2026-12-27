@@ -8,19 +8,49 @@
    ],
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "৪৬তম কেন্দ্রীয় পরীক্ষা ১৪৪৪ হিজরী/২০২৩ ঈসাব্দ",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "school-name",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
      "direction": "ltr"
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: উর্দূ সাহিত্য # কিতাব: উর্দূ কী তেসরী কিতাব # তারিখ: ২শা'বান/ ২৩ফেব্রুয়ারি</p><p class=\"paragraph\">পূর্ণমান: ১০০ # মারহালা: ইবতিদাইয়্যাহ # সময়: ৩ ঘণ্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "মারহালা: ইবতিদাইয়্যাহ # বিষয়: <strong>উর্দূ সাহিত্য</strong> # <strong>কিতাব: উর্দূ কী তেসরী কিতাব</strong>",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>তারিখ</strong>: ২শা'বান/ ২৩ফেব্রুয়ারি # <strong>সময়</strong>: ৩ ঘণ্টা ৩০ মিনিট # <strong>পূর্ণমান</strong>: ১০০",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

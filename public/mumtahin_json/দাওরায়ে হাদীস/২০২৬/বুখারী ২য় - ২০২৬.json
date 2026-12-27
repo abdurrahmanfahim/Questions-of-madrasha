@@ -4,19 +4,50 @@
    "title": "বুখারী ২য় - ২০২৬",
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "الامتحان النهائى لدورة الحديث الشريف (التكميل) عام ١٤٤٧هـ/٢٠٢٦م",
-     "direction": "rtl"
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "fontSize": "18px"
+     }
     },
     {
-     "type": "instruction",
+     "type": "school-name",
      "content": "تحت إشراف الهيئة العليا للجامعات القومية بنغلاديش",
      "direction": "rtl"
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة : الحديث الشريف # الكتاب : الصحيح للإمام البخارى رح (الجزء الثانى) # التأريخ : ١١ شعبان المعظم/ ٣١ يناير</p><p class=\"paragraph\">الدرجات : مائة # (والأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب) # الوقت : ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>المادة</strong> : <strong>الحديث الشريف</strong> # <strong>الكتاب</strong> : الصحيح للإمام البخارى رح (الجزء الثانى)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>التأريخ</strong> : ١١ شعبان المعظم/ ٣١ يناير # <strong>الوقت</strong> : ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>الدرجات</strong> : مائة (والأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

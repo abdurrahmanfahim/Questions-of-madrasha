@@ -31,7 +31,7 @@
     },
     {
      "type": "instruction",
-     "content": "<strong>المادة</strong> : الحديث الشريف  #<strong>الكتاب</strong> : الصحيح للإمام البخارىؒ (الجزء الأول)",
+     "content": "<strong>المادة</strong> : <strong>الحديث الشريف</strong>  #<strong>الكتاب</strong> : الصحيح للإمام البخارىؒ (الجزء الأول)",
      "direction": "rtl",
      "blockFormat": {
       "fontSize": "14.5px",

@@ -4,19 +4,50 @@
    "title": "নাসাঈ ও ইবনে মাজাহ - ২০২৪",
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "الامتحان النهائى لدورة الحديث الشريف (التكميل) عام ١٤٤٥هـ/٢٠٢٤م",
-     "direction": "rtl"
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "fontSize": "18px"
+     }
     },
     {
-     "type": "instruction",
+     "type": "school-name",
      "content": "تحت إشراف الهيئة العليا للجامعات القومية بنغلاديش",
      "direction": "rtl"
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة : الحديث الشريف # الكتاب : سنن الإمام النسائى رح وسنن الإمام ابن ماجه رح # التاريخ : ١٩ شعبان المعظم/ ١ مارس</p><p class=\"paragraph\">الدرجات : مائة # (الأربع منها للإجابة بالعربية والأربع لجودة الأسلوب) # الوقت : ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>المادة</strong> : <strong>الحديث الشريف</strong> # <strong>الكتاب</strong> : سنن الإمام النسائى رح وسنن الإمام ابن ماجه رح",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>التاريخ</strong> : ١٩ شعبان المعظم/ ١ مارس # <strong>الوقت</strong> : ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>الدرجات</strong> : مائة (الأربع منها للإجابة بالعربية والأربع لجودة الأسلوب)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"
