@@ -67,7 +67,6 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
-    touch-action: pan-x pan-y;
   }
 
   body {
@@ -78,7 +77,6 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    touch-action: pan-x pan-y;
   }
 
   .dark body {
@@ -172,4 +170,13 @@
 /* The header draws its own clear button. */
 input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
+}
+
+/* iOS zooms the whole page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

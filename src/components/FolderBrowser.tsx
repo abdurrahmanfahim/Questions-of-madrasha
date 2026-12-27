@@ -106,7 +106,9 @@ export function FolderBrowser({
                           <span className="block text-left">{jamat.arabicName}</span>
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                          {toBn(jamat.bookCount)}টি কিতাব · {toBn(jamat.entryCount)}টি প্রশ্ন
+                          {jamat.entryCount > 0
+                            ? `${toBn(jamat.bookCount)}টি কিতাব · ${toBn(jamat.entryCount)}টি প্রশ্ন`
+                            : 'আলাদা প্রশ্নপত্র নেই · আল-হাইআতুল উলয়ায় দেখুন'}
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />

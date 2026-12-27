@@ -618,7 +618,7 @@ export function PdfPreviewModal({
                 id="pdf-preview-title"
                 className="truncate text-[15px] font-bold text-[var(--ink)] sm:text-lg"
               >
-                {entry.bookName} — {entry.year}
+                {entry.bookName} — {toBn(entry.year)}
               </h2>
               <p className="truncate text-xs leading-relaxed text-[var(--ink-muted)]">
                 {entry.jamatName}
@@ -852,7 +852,7 @@ export function PdfPreviewModal({
         {/* Scrollable Viewer Body */}
         <div
           ref={scrollContainerRef}
-          className="relative flex-1 overflow-auto bg-[var(--surface-subtle)] touch-pan-x touch-pan-y"
+          className={`relative flex-1 overflow-auto bg-[var(--surface-subtle)] ${mode === 'pdf' ? 'touch-pan-x touch-pan-y' : ''}`}
         >
           {mode === 'pdf' ? (
             <>

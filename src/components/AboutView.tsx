@@ -65,7 +65,7 @@ export function AboutView({ onOpenAppBanner, onOpenSubmitModal }: AboutViewProps
         <p className="mt-4 text-sm text-[var(--ink-muted)] tabular-nums">
           <strong className="font-semibold text-[var(--ink)]">{toBn(ACTIVE_JAMAT_COUNT)}টি</strong> জামাত
           {' · '}
-          <strong className="font-semibold text-[var(--ink)]">{TOTAL_BOOKS_WITH_ENTRIES}টি</strong> কিতাব
+          <strong className="font-semibold text-[var(--ink)]">{toBn(TOTAL_BOOKS_WITH_ENTRIES)}টি</strong> কিতাব
           {' · '}
           <strong className="font-semibold text-[var(--ink)]">{toBn(ENTRIES.length)}টি</strong> প্রশ্ন
           {' · '}
