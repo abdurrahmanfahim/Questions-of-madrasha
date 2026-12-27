@@ -3,7 +3,7 @@ import { buildEncodedFileUrl } from '../data/catalog';
 
 export const MUMTAHIN_URL = 'https://mumtahin.pages.dev';
 export const MUMTAHIN_IMPORT_BASE_URL = `${MUMTAHIN_URL}/import/paper`;
-export const MUMTAHIN_LOGO_PATH = '/assets/aistudio/android-chrome-192x192_a8c08193.png';
+export const MUMTAHIN_LOGO_PATH = '/assets/logos/mumtahin.png';
 
 /**
  * Feature flag: on by default. Set VITE_ENABLE_MUMTAHIN_HANDOFF=false to hide the buttons.

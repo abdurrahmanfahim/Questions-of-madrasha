@@ -83,7 +83,7 @@ export const PROMOTED_APPS: PromotedApp[] = [
     accessNote: 'প্লে-স্টোরে নেই; ব্রাউজার থেকে ইনস্টল করা যায় (PWA)',
     url: 'https://mumtahin.pages.dev',
     domainLabel: 'mumtahin.pages.dev',
-    logoPath: '/assets/aistudio/android-chrome-192x192_a8c08193.png',
+    logoPath: '/assets/logos/mumtahin.png',
     needsLightBackdrop: true,
     features: [
       'আরবি, উর্দু, বাংলা ও ইংরেজি ভাষা; গণিত/বিজ্ঞানের সূত্র, ছবি, টেবিল ও ২ কলাম',
@@ -106,7 +106,7 @@ export const PROMOTED_APPS: PromotedApp[] = [
     accessNote: 'অফলাইনে সেভ করা বয়ান পড়ার সুবিধা',
     url: 'https://khateeb.pages.dev',
     domainLabel: 'khateeb.pages.dev',
-    logoPath: '/assets/aistudio/khateeb_c2413bf8.png',
+    logoPath: '/assets/logos/khateeb.png',
     needsLightBackdrop: false,
     features: [
       'বিষয়ভিত্তিক আয়াত ও হাদিসের রেফারেন্স দ্রুত খোঁজা',
@@ -129,7 +129,7 @@ export const PROMOTED_APPS: PromotedApp[] = [
     accessNote: 'রোল সিস্টেম ছাড়া সহজ ব্যবহার ও অফলাইন ব্যাকআপ',
     url: 'https://munshee.pages.dev',
     domainLabel: 'munshee.pages.dev',
-    logoPath: '/assets/aistudio/munshee_af310f8c.png',
+    logoPath: '/assets/logos/munshee.png',
     needsLightBackdrop: true,
     features: [
       'পরীক্ষার ফল, মেধাক্রম, নম্বরপত্র, প্রবেশপত্র, সিট প্ল্যান ও সনদপত্র',
