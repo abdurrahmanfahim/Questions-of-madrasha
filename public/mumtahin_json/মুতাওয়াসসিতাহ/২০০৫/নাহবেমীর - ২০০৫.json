@@ -8,19 +8,49 @@
    ],
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "২৮তম কেন্দ্রীয় পরীক্ষা-১৪২৬ হি./২০০৫ঈ.",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "school-name",
+     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ",
      "direction": "ltr"
     },
     {
      "type": "instruction",
-     "content": "বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ (বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
-     "direction": "ltr"
+     "content": "(বাংলাদেশ কওমী মাদরাসা শিক্ষা বোর্ড)",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">বিষয়: ইলমুন নাহব # কিতাব: নাহবেমীর # তারিখ: ............ /............</p><p class=\"paragraph\">পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত) # মারহালা: মুতাওয়াসসিতাহ # সময়: ৩ ঘণ্টা ৩০ মিনিট</p>",
-     "direction": "ltr"
+     "content": "মারহালা: মুতাওয়াসসিতাহ # বিষয়: <strong>ইলমুন নাহব</strong> # কিতাব: নাহবেমীর",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "তারিখ: ............ /............ # সময়: ৩ ঘণ্টা ৩০ মিনিট # পূর্ণমান: ১০০ (সুন্দর উপস্থাপনা ও লেখার জন্য ৪ নম্বর নির্ধারিত)",
+     "direction": "ltr",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

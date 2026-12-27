@@ -9,18 +9,42 @@
    "blocks": [
     {
      "type": "school-name",
-     "content": "الامتحان المركزي الخامس والأربعون عام ١٤٤٣هـ/ ٢٠٢٢م",
-     "direction": "rtl"
+     "content": "الامتحان المركزي الخامس والأربعون عام ١٤٤٣هـ/ ٢٠٢٢م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl",
+     "blockFormat": {
+      "fontSize": "19px",
+      "lineHeight": "1.4"
+     }
     },
     {
      "type": "instruction",
-     "content": "تحت إشراف وفاق المدارس العربية بنغلاديش",
-     "direction": "rtl"
+     "content": "المرحلة: الثانوية العليا # المادة : <strong>علم الإنشاء</strong> # التاريخ: ١١ شعبان / ١٥ مارس # الوقت: ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة : علم الإنشاء # الكتاب: الطريق إلى الإنشاء (الجزء الثالث) # التاريخ: ١١ شعبان / ١٥ مارس</p><p class=\"paragraph\">الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب # المرحلة: الثانوية العليا # الوقت: ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>الكتاب: الطريق إلى الإنشاء (الجزء الثالث)</strong>",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

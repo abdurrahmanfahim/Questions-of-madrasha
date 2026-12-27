@@ -9,18 +9,32 @@
    "blocks": [
     {
      "type": "school-name",
-     "content": "الامتحان المركزي الثامن والأربعون عام ١٤٤٦هـ/ ٢٠٢٥م",
-     "direction": "rtl"
+     "content": "الامتحان المركزي الثامن والأربعون عام ١٤٤٦هـ/ ٢٠٢٥م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl",
+     "blockFormat": {
+      "fontSize": "19px",
+      "lineHeight": "1.4"
+     }
     },
     {
      "type": "instruction",
-     "content": "تحت إشراف وفاق المدارس العربية بنغلاديش",
-     "direction": "rtl"
+     "content": "المرحلة: الثانوية العليا # المادة: <strong>الأدب العربي</strong> # <strong>الكتاب: المقامات الحريرية</strong> # التاريخ: ٦ شعبان/ ٦ فبراير",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة: الأدب العربي # الكتاب: المقامات الحريرية # التاريخ: ٦ شعبان/ ٦ فبراير</p><p class=\"paragraph\">الدرجات: مائة والأربعة منها على حسن الكتابة وجودة الأسلوب # المرحلة: الثانوية العليا # الوقت: ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "الوقت: ثلاث ساعات ونصف # الدرجات: مائة والأربعة منها على حسن الكتابة وجودة الأسلوب",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

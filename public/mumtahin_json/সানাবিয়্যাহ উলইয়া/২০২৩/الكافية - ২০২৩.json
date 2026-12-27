@@ -9,18 +9,42 @@
    "blocks": [
     {
      "type": "school-name",
-     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/ ٢٠٢٣م",
-     "direction": "rtl"
+     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/ ٢٠٢٣م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl",
+     "blockFormat": {
+      "fontSize": "19px",
+      "lineHeight": "1.4"
+     }
     },
     {
      "type": "instruction",
-     "content": "تحت إشراف وفاق المدارس العربية بنغلاديش",
-     "direction": "rtl"
+     "content": "المرحلة: الثانوية العليا # المادة: <strong>علم النحو</strong> # التاريخ: ٨ شعبان/ ١ مارس # الوقت: ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة: علم النحو # الكتاب : كافية # التاريخ: ٨ شعبان/ ١ مارس</p><p class=\"paragraph\">الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب # المرحلة: الثانوية العليا # الوقت: ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>الكتاب : كافية</strong>",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "الدرجات: مأة والأربعة منها على حسن الكتابة وجودة الأسلوب",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

@@ -9,18 +9,32 @@
    "blocks": [
     {
      "type": "school-name",
-     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/٢٠٢٣م",
-     "direction": "rtl"
+     "content": "الامتحان المركزي السادس والأربعون عام ١٤٤٤هـ/٢٠٢٣م تحت إشراف وفاق المدارس العربية بنغلاديش",
+     "direction": "rtl",
+     "blockFormat": {
+      "fontSize": "19px",
+      "lineHeight": "1.4"
+     }
     },
     {
      "type": "instruction",
-     "content": "تحت إشراف وفاق المدارس العربية بنغلاديش",
-     "direction": "rtl"
+     "content": "المرحلة: الفضيلة # المادة: <strong>تفسير القرآن الكريم</strong> # التاريخ: ٦ شعبان / ٢٧ فبراير # الوقت: ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة: تفسير القرآن الكريم # الكتاب: تفسير الجلالين (الجزء الثاني) # التاريخ: ٦ شعبان / ٢٧ فبراير</p><p class=\"paragraph\">الدرجات: مأة والأربعة منها على الإجابة بالعربية والثلاثة على حسن الكتابة وجودة الأسلوب # المرحلة: الفضيلة # الوقت: ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>الكتاب: تفسير الجلالين (الجزء الثاني)</strong> # الدرجات: مأة والأربعة منها على الإجابة بالعربية والثلاثة على حسن الكتابة وجودة الأسلوب",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"

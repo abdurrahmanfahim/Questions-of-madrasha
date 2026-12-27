@@ -4,19 +4,50 @@
    "title": "মুয়াত্তা - ২০২৪",
    "blocks": [
     {
-     "type": "school-name",
+     "type": "instruction",
      "content": "الامتحان النهائى لدورة الحديث الشريف (التكميل) عام ١٤٤٥هـ/٢٠٢٤م",
-     "direction": "rtl"
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px",
+      "fontSize": "18px"
+     }
     },
     {
-     "type": "instruction",
+     "type": "school-name",
      "content": "تحت إشراف الهيئة العليا للجامعات القومية بنغلاديش",
      "direction": "rtl"
     },
     {
      "type": "instruction",
-     "content": "<p class=\"paragraph\">المادة : الحديث الشريف # الكتاب : الموطأن (للإمام مالك رح والإمام محمد رح) # التاريخ : ٢١ شعبان المعظم/ ٣ مارس</p><p class=\"paragraph\">الدرجات : ١٠٠ # (الأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب) # الوقت : ثلاث ساعات ونصف</p>",
-     "direction": "rtl"
+     "content": "<strong>المادة</strong> : <strong>الحديث الشريف</strong> # <strong>الكتاب</strong> : الموطأن (للإمام مالك رح والإمام محمد رح)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>التاريخ</strong> : ٢١ شعبان المعظم/ ٣ مارس # <strong>الوقت</strong> : ثلاث ساعات ونصف",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
+    },
+    {
+     "type": "instruction",
+     "content": "<strong>الدرجات</strong> : ١٠٠ (الأربع منها للإجابة بالعربية والثلاث لجودة الأسلوب)",
+     "direction": "rtl",
+     "blockFormat": {
+      "lineHeight": "1.3",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     }
     },
     {
      "type": "hr"
