@@ -6,6 +6,14 @@ import { allPaths } from './src/utils/routes';
 
 const SITE_URL = 'https://makhzanulasilah.pages.dev';
 
+// A missing file comes back as the app's HTML with status 200; never cache that as a paper.
+const onlyRealFiles = {
+  cacheWillUpdate: async ({ response }: { response: Response }) =>
+    response.status === 200 && !response.headers.get('content-type')?.includes('text/html')
+      ? response
+      : null,
+};
+
 function sitemap(): Plugin {
   return {
     name: 'makhzan-sitemap',
@@ -68,11 +76,31 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
         globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
         navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /\.(xml|txt)$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          // Every paper that was opened or saved stays readable without a network.
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.pdf'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'paper-pdf',
+              matchOptions: { ignoreVary: true },
+              plugins: [onlyRealFiles],
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith('/markdown/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'paper-text',
+              matchOptions: { ignoreVary: true },
+              plugins: [onlyRealFiles],
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',

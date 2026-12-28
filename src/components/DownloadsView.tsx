@@ -19,6 +19,7 @@ import {
 import { downloadAllTextZip, downloadTextPack } from '../utils/markdownDownloader';
 import { AppBannerCarousel } from './AppBannerCarousel';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
+import { OfflineSaveRow } from './OfflineSaveRow';
 
 interface DownloadsViewProps {
   bookmarks: Set<string>;
@@ -122,6 +123,8 @@ export function DownloadsView({
             <span>সব প্রশ্ন (ZIP)</span>
           </button>
         </div>
+
+        <OfflineSaveRow entries={bookmarkedEntries} className="py-2" />
 
         {/* Bookmarked Questions */}
         <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">

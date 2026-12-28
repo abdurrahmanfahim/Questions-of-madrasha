@@ -26,6 +26,7 @@ import type { PromotedApp } from '../data/siteConfig';
 import { getMarkdownPackByJamat } from '../data/exportResources';
 import { downloadTextPack } from '../utils/markdownDownloader';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
+import { OfflineSaveRow } from './OfflineSaveRow';
 import {
   AppBannerCarousel,
   chunkItems,
@@ -204,6 +205,11 @@ export function FolderBrowser({
           </div>
         )}
 
+        <OfflineSaveRow
+          entries={jamatEntries}
+          className="mb-2 border-b border-[var(--border)] pb-3.5"
+        />
+
         {jamatEntries.length === 0 ? (
           <>
             <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
@@ -339,6 +345,8 @@ export function FolderBrowser({
           <span>নতুন প্রশ্ন বানান</span>
         </button>
       )}
+
+      <OfflineSaveRow entries={bookEntries} className="mb-2" />
 
       {/* Single toolbar row: count + clear bulk-ZIP action label */}
       <div className="flex min-h-[44px] items-center justify-between gap-2 border-b border-[var(--border-strong)] pb-2 text-xs text-[var(--ink-muted)]">
