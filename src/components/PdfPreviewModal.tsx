@@ -338,7 +338,11 @@ export function PdfPreviewModal({
         if (cancelled) return;
         if ((err as { name?: string })?.name === 'AbortError') return;
         setStatus('error');
-        setErrorMsg('PDF ফাইলটি পড়া যায়নি। অনুগ্রহ করে ডাউনলোড বাটনে ট্যাপ করে দেখুন।');
+        setErrorMsg(
+          navigator.onLine
+            ? 'PDF ফাইলটি পড়া যায়নি। অনুগ্রহ করে ডাউনলোড বাটনে ট্যাপ করে দেখুন।'
+            : 'ইন্টারনেট সংযোগ নেই, আর এই প্রশ্নটি অফলাইনে রাখা হয়নি।'
+        );
       }
     })();
 
