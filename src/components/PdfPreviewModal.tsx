@@ -159,6 +159,18 @@ function PdfPageCanvas({ pdfDoc, pageNumber, containerWidth, zoom }: PdfPageCanv
   );
 }
 
+const TEXT_SCALES = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+const TEXT_SCALE_KEY = 'makhzanul-text-scale';
+
+function readTextStep(): number {
+  try {
+    const saved = TEXT_SCALES.indexOf(Number(localStorage.getItem(TEXT_SCALE_KEY)));
+    return saved >= 0 ? saved : 1;
+  } catch {
+    return 1;
+  }
+}
+
 export function PdfPreviewModal({
   entry,
   initialMode = 'pdf',
@@ -191,6 +203,7 @@ export function PdfPreviewModal({
   const [mdCopied, setMdCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookmarkToast, setBookmarkToast] = useState<string | null>(null);
+  const [textStep, setTextStep] = useState<number>(readTextStep);
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const pdfPagesWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -570,6 +583,16 @@ export function PdfPreviewModal({
     }
   };
 
+  const changeTextStep = (delta: number) => {
+    const next = Math.min(TEXT_SCALES.length - 1, Math.max(0, textStep + delta));
+    setTextStep(next);
+    try {
+      localStorage.setItem(TEXT_SCALE_KEY, String(TEXT_SCALES[next]));
+    } catch {
+      // storage may be unavailable
+    }
+  };
+
   const handleCopyText = async () => {
     if (!mdText) return;
     try {
@@ -637,7 +660,7 @@ export function PdfPreviewModal({
             <div className="min-w-0 py-0.5">
               <h2
                 id="pdf-preview-title"
-                className="truncate text-[15px] font-bold text-[var(--ink)] sm:text-lg"
+                className="line-clamp-2 text-[15px] font-bold leading-snug text-[var(--ink)] sm:text-lg"
               >
                 {entry.bookName} — {toBn(entry.year)}
               </h2>
@@ -796,8 +819,8 @@ export function PdfPreviewModal({
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
               }`}
             >
-              <FileText className="h-3.5 w-3.5" />
-              <span>লিখিত প্রশ্ন</span>
+              <FileText className="hidden h-3.5 w-3.5 sm:block" />
+              <span className="whitespace-nowrap">লিখিত প্রশ্ন</span>
             </button>
           </div>
 
@@ -844,11 +867,25 @@ export function PdfPreviewModal({
           )}
 
           {mode === 'markdown' && mdStatus === 'ready' && mdText && (
+            <div className="ml-auto flex items-center">
+              {[-1, 1].map((delta) => (
+                <button
+                  key={delta}
+                  type="button"
+                  onClick={() => changeTextStep(delta)}
+                  disabled={delta < 0 ? textStep === 0 : textStep === TEXT_SCALES.length - 1}
+                  aria-label={delta < 0 ? 'লেখা ছোট করুন' : 'লেখা বড় করুন'}
+                  title={delta < 0 ? 'লেখা ছোট করুন' : 'লেখা বড় করুন'}
+                  className="inline-flex h-10 w-9 cursor-pointer items-center justify-center rounded-lg text-sm font-bold text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-35 sm:h-8 sm:w-8"
+                >
+                  {delta < 0 ? 'অ−' : 'অ+'}
+                </button>
+              ))}
             <button
               type="button"
               onClick={handleCopyText}
               aria-label="লেখা কপি করুন"
-              className="ml-auto inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:min-h-[32px]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)] sm:min-h-[32px]"
             >
               {mdCopied ? (
                 <>
@@ -862,6 +899,7 @@ export function PdfPreviewModal({
                 </>
               )}
             </button>
+            </div>
           )}
 
           <div className="flex shrink-0 items-center sm:hidden">
@@ -964,7 +1002,9 @@ export function PdfPreviewModal({
                     <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[var(--bronze)]" />
                     <span>ব্যবহারের আগে মূল কপির (PDF) সাথে মিলিয়ে নিন।</span>
                   </div>
-                  <MarkdownViewer markdown={mdText} />
+                  <div style={{ zoom: TEXT_SCALES[textStep] }}>
+                    <MarkdownViewer markdown={mdText} />
+                  </div>
                 </div>
               )}
 
