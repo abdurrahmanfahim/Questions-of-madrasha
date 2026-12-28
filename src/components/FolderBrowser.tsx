@@ -27,6 +27,7 @@ import { getMarkdownPackByJamat } from '../data/exportResources';
 import { downloadTextPack } from '../utils/markdownDownloader';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
 import { OfflineSaveRow } from './OfflineSaveRow';
+import { HomeShortcuts } from './HomeShortcuts';
 import {
   AppBannerCarousel,
   chunkItems,
@@ -49,6 +50,8 @@ interface FolderBrowserProps {
   onOpenAppBanner: (appId: PromotedApp['id']) => void;
   onNotify: (message: string, tone?: 'info' | 'warning') => void;
   onOpenQuestionBank: () => void;
+  lastViewedId: string | null;
+  onShowBookmarks: () => void;
 }
 
 export function FolderBrowser({
@@ -67,6 +70,8 @@ export function FolderBrowser({
   onOpenAppBanner,
   onNotify,
   onOpenQuestionBank,
+  lastViewedId,
+  onShowBookmarks,
 }: FolderBrowserProps) {
   const [downloadingTxt, setDownloadingTxt] = useState(false);
   const activeJamat = selectedJamatSlug
@@ -85,6 +90,13 @@ export function FolderBrowser({
         <h1 id="folders-heading" className="sr-only">
           জামাত তালিকা — {toBn(JAMATS.length)}টি ফোল্ডার, {toBn(ENTRIES.length)}টি প্রশ্ন
         </h1>
+
+        <HomeShortcuts
+          lastViewedId={lastViewedId}
+          bookmarks={bookmarks}
+          onPreviewEntry={onPreviewEntry}
+          onShowBookmarks={onShowBookmarks}
+        />
 
         <div className="space-y-4">
           {jamatChunks.map((chunk, chunkIndex) => (

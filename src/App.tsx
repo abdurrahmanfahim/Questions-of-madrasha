@@ -55,6 +55,7 @@ import { QuestionBankView } from './components/QuestionBankView';
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
+const LAST_VIEWED_STORAGE_KEY = 'makhzanul-last-viewed';
 
 type SortOption = 'year-desc' | 'year-asc' | 'book-asc';
 type ViewMode = 'cards' | 'list';
@@ -442,6 +443,24 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [restoreScrollForKey, initialRoute]);
+
+  const [lastViewedId, setLastViewedId] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LAST_VIEWED_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    if (!previewEntryId) return;
+    setLastViewedId(previewEntryId);
+    try {
+      localStorage.setItem(LAST_VIEWED_STORAGE_KEY, previewEntryId);
+    } catch {
+      // storage may be unavailable
+    }
+  }, [previewEntryId]);
 
   useEffect(() => {
     document.title = routeTitle({
@@ -1387,6 +1406,12 @@ export default function App() {
             onOpenAppBanner={handleOpenAppBanner}
             onNotify={showToast}
             onOpenQuestionBank={() => handleOpenQuestionBank(folderBookId)}
+            lastViewedId={lastViewedId}
+            onShowBookmarks={() => {
+              resetAllFilters();
+              setShowBookmarksOnly(true);
+              handleSelectTab('all');
+            }}
           />
         ) : activeTab === 'bank' ? (
           <QuestionBankView onSelectBook={handleOpenQuestionBank} />
@@ -1487,6 +1512,17 @@ export default function App() {
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                       <span>ফিল্টার</span>
                     </button>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={resetAllFilters}
+                        aria-label="ফিল্টার মুছুন"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent)] lg:hidden"
+                      >
+                        <span>{showBookmarksOnly ? 'শুধু বুকমার্ক' : 'ফিল্টার চালু'}</span>
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                     <select
                       aria-label="সাজানোর ক্রম"
                       value={sortBy}
