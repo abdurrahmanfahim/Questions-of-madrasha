@@ -1,7 +1,7 @@
 import { matchesSearch } from './utils/search';
 import { toBn } from './utils/bn';
 import { parsePath, routeTitle, routeToPath } from './utils/routes';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
   Bookmark,
@@ -34,7 +34,7 @@ import { BottomNav, type AppTab } from './components/BottomNav';
 import { FolderBrowser } from './components/FolderBrowser';
 import { DownloadsView } from './components/DownloadsView';
 import { AboutView } from './components/AboutView';
-import { PdfPreviewModal, type PreviewMode } from './components/PdfPreviewModal';
+import type { PreviewMode } from './components/PdfPreviewModal';
 import { ZipProgressModal } from './components/ZipProgressModal';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
 import { InstallPromptBanner } from './components/PWAInstallButton';
@@ -52,6 +52,11 @@ import {
 import { ENABLE_MUMTAHIN_QUESTION_BANK } from './utils/mumtahinQuestionBank';
 import { QuestionBankSheet } from './components/QuestionBankSheet';
 import { QuestionBankView } from './components/QuestionBankView';
+
+// The paper viewer brings in pdf.js, so it loads on first use.
+const PdfPreviewModal = lazy(() =>
+  import('./components/PdfPreviewModal').then((m) => ({ default: m.PdfPreviewModal }))
+);
 
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
@@ -171,6 +176,9 @@ export default function App() {
   const zipAbortRef = useRef<AbortController | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const scrollMapRef = useRef<Map<string, number>>(new Map());
+  // Stays true after the first paper so the viewer is not remounted each time.
+  const viewerNeeded = useRef(false);
+  if (previewEntryId) viewerNeeded.current = true;
   const historyDepthRef = useRef<number>(0);
   const ignoreNextPopRef = useRef<boolean>(false);
   const ignorePopTimerRef = useRef<number | null>(null);
@@ -2060,20 +2068,30 @@ export default function App() {
         />
       )}
 
-      <PdfPreviewModal
-        entry={previewEntry}
-        initialMode={previewMode}
-        onClose={handleClosePreview}
-        onNavigate={handlePreviewNavigate}
-        canPrev={previewIndex > 0}
-        canNext={previewIndex >= 0 && previewIndex < activePreviewList.length - 1}
-        isBookmarked={previewEntry ? bookmarks.has(previewEntry.id) : false}
-        onToggleBookmark={toggleBookmark}
-        isSelected={previewEntry ? selectedIds.has(previewEntry.id) : false}
-        onToggleSelect={toggleSelectEntry}
-        onOpenInMumtahin={handleOpenInMumtahin}
-        openingMumtahinEntryId={openingMumtahinEntryId}
-      />
+      {viewerNeeded.current && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--canvas)] text-sm text-[var(--ink-muted)]">
+              প্রশ্নপত্র খোলা হচ্ছে...
+            </div>
+          }
+        >
+          <PdfPreviewModal
+            entry={previewEntry}
+            initialMode={previewMode}
+            onClose={handleClosePreview}
+            onNavigate={handlePreviewNavigate}
+            canPrev={previewIndex > 0}
+            canNext={previewIndex >= 0 && previewIndex < activePreviewList.length - 1}
+            isBookmarked={previewEntry ? bookmarks.has(previewEntry.id) : false}
+            onToggleBookmark={toggleBookmark}
+            isSelected={previewEntry ? selectedIds.has(previewEntry.id) : false}
+            onToggleSelect={toggleSelectEntry}
+            onOpenInMumtahin={handleOpenInMumtahin}
+            openingMumtahinEntryId={openingMumtahinEntryId}
+          />
+        </Suspense>
+      )}
 
       <ZipProgressModal
         state={zipState}
