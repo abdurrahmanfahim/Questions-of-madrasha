@@ -14,6 +14,29 @@ const onlyRealFiles = {
       : null,
 };
 
+// Chat apps read Open Graph tags without running the app, so /submit gets its own HTML file.
+function submitPage(): Plugin {
+  const title = 'পুরোনো প্রশ্নপত্র আছে? জমা দিন';
+  const description =
+    'বেফাক ও হাইআতুল উলয়ার পুরোনো প্রশ্নপত্রের ছবি বা PDF জমা দিন। ছাত্র-শিক্ষক সবাই উপকৃত হবেন।';
+  return {
+    name: 'makhzan-submit-page',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const index = bundle['index.html'];
+      if (!index || index.type !== 'asset') return;
+      const html = String(index.source)
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replace(/(property="og:title"\s+content=")[^"]*/, `$1${title}`)
+        .replace(/(property="og:description"\s+content=")[^"]*/, `$1${description}`)
+        .replace(/(name="description"\s+content=")[^"]*/, `$1${description}`)
+        .replace(/(property="og:url"\s+content=")[^"]*/, `$1${SITE_URL}/submit`);
+      this.emitFile({ type: 'asset', fileName: 'submit.html', source: html });
+    },
+  };
+}
+
 function sitemap(): Plugin {
   return {
     name: 'makhzan-sitemap',
@@ -36,6 +59,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     sitemap(),
+    submitPage(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
@@ -77,7 +101,7 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
-        globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
+        globIgnores: ['**/submit.html', '**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
         navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /\.(xml|txt)$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [

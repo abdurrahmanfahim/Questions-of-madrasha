@@ -14,8 +14,13 @@ import {
 import { BOOKS, JAMATS } from '../data/catalog';
 import { DEVELOPER_PROFILE, UPLOAD_CONFIG } from '../data/siteConfig';
 import { BottomSheet } from './BottomSheet';
+import { ShareSubmitButton } from './ShareSubmitButton';
+import { toBn } from '../utils/bn';
 
 const CUSTOM_VALUE = '__custom__';
+
+// boards[1] is Al-Haiatul Ulya; every other listed jamat sits under Befaq.
+const boardFor = (jamatSlug?: string) => UPLOAD_CONFIG.boards[jamatSlug === 'hiea' ? 1 : 0];
 
 const YEAR_OPTIONS = Array.from({ length: 27 }, (_, i) => String(2026 - i)); // 2026..2000
 
@@ -72,6 +77,8 @@ function inferMimeType(file: File): string {
 interface SubmitQuestionModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Fills in jamat and book when the form is opened from a book's page. */
+  presetBookId?: string | null;
 }
 
 interface UploadSuccessInfo {
@@ -79,17 +86,19 @@ interface UploadSuccessInfo {
   fileName: string;
 }
 
-export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProps) {
-  const [boardChoice, setBoardChoice] = useState<string>(UPLOAD_CONFIG.boards[0]);
+export function SubmitQuestionModal({ isOpen, onClose, presetBookId }: SubmitQuestionModalProps) {
+  const [boardChoice, setBoardChoice] = useState<string>(boardFor(JAMATS[0]?.slug));
   const [customBoard, setCustomBoard] = useState<string>('');
 
   const [jamatChoice, setJamatChoice] = useState<string>(JAMATS[0]?.name || CUSTOM_VALUE);
   const [customJamat, setCustomJamat] = useState<string>('');
 
-  const [bookChoice, setBookChoice] = useState<string>('');
+  const [bookChoice, setBookChoice] = useState<string>(
+    () => BOOKS.find((b) => b.jamatSlug === JAMATS[0]?.slug)?.name ?? CUSTOM_VALUE
+  );
   const [customBook, setCustomBook] = useState<string>('');
 
-  const [yearChoice, setYearChoice] = useState<string>('2026');
+  const [yearChoice, setYearChoice] = useState<string>('');
   const [customYear, setCustomYear] = useState<string>('');
 
   const [contributorName, setContributorName] = useState<string>('');
@@ -114,15 +123,27 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
     return BOOKS.filter((b) => b.jamatSlug === matchedJamat.slug);
   }, [jamatChoice]);
 
-  // Reset book dropdown whenever Jamat changes
+  const changeJamat = (name: string) => {
+    setJamatChoice(name);
+    const jamat = JAMATS.find((j) => j.name === name);
+    setBookChoice(BOOKS.find((b) => b.jamatSlug === jamat?.slug)?.name ?? CUSTOM_VALUE);
+    setCustomBook('');
+    if (jamat) setBoardChoice(boardFor(jamat.slug));
+  };
+
   useEffect(() => {
-    if (jamatChoice === CUSTOM_VALUE || availableBooks.length === 0) {
-      setBookChoice(CUSTOM_VALUE);
-    } else {
-      setBookChoice(availableBooks[0].name);
-      setCustomBook('');
-    }
-  }, [jamatChoice, availableBooks]);
+    if (!isOpen) return;
+    const book = BOOKS.find((b) => b.id === presetBookId);
+    const jamat = JAMATS.find((j) => j.slug === book?.jamatSlug);
+    if (!book || !jamat) return;
+    setBoardChoice(boardFor(jamat.slug));
+    setJamatChoice(jamat.name);
+    setBookChoice(book.name);
+    setCustomBook('');
+    setYearChoice('');
+    setErrorMsg(null);
+    setSuccessInfo(null);
+  }, [isOpen, presetBookId]);
 
   // Cleanup image preview object URL
   useEffect(() => {
@@ -144,6 +165,7 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
     setCustomJamat('');
     setCustomBook('');
     setCustomYear('');
+    setYearChoice('');
     setContributorName('');
     setContributorContact('');
     setNotes('');
@@ -300,6 +322,7 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
                 ? 'বোর্ড, জামাত, কিতাব ও সাল দিয়ে PDF বা স্পষ্ট ছবি আপলোড করুন।'
                 : 'আপনার সংগ্রহের প্রশ্নপত্র দিয়ে ভান্ডার সমৃদ্ধ করুন।'}
             </p>
+            <ShareSubmitButton className="-ml-3" />
           </div>
           <button
             type="button"
@@ -415,7 +438,7 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
                   <select
                     id="sq-jamat"
                     value={jamatChoice}
-                    onChange={(e) => setJamatChoice(e.target.value)}
+                    onChange={(e) => changeJamat(e.target.value)}
                     className="h-11 w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                   >
                     {JAMATS.map((jamat) => (
@@ -446,9 +469,12 @@ export function SubmitQuestionModal({ isOpen, onClose }: SubmitQuestionModalProp
                     onChange={(e) => setYearChoice(e.target.value)}
                     className="h-11 w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--canvas)] px-3 font-mono text-sm text-[var(--ink)] tabular-nums outline-none focus:border-[var(--accent)]"
                   >
+                    <option value="" disabled>
+                      সাল বেছে নিন
+                    </option>
                     {YEAR_OPTIONS.map((yr) => (
                       <option key={yr} value={yr}>
-                        {yr}
+                        {toBn(yr)}
                       </option>
                     ))}
                     <option value={CUSTOM_VALUE}>অন্য সাল...</option>

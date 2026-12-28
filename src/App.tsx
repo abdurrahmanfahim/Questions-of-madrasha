@@ -163,7 +163,8 @@ export default function App() {
   const [previewMode, setPreviewMode] = useState<PreviewMode>('pdf');
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
   const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
-  const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(false);
+  const [submitModalOpen, setSubmitModalOpen] = useState<boolean>(initialRoute.submitOpen ?? false);
+  const [submitBookId, setSubmitBookId] = useState<string | null>(null);
   const [openingMumtahinEntryId, setOpeningMumtahinEntryId] = useState<string | null>(null);
   const [bankBook, setBankBook] = useState<string | null>(null);
   const [toast, setToast] = useState<{
@@ -369,7 +370,7 @@ export default function App() {
       ...initialRoute,
       searchOpen: false,
       appsOpen: false,
-      submitOpen: false,
+      submitOpen: initialRoute.submitOpen ?? false,
       filterOpen: false,
       bankBook: null,
       depth,
@@ -476,8 +477,9 @@ export default function App() {
       jamat: folderJamatSlug,
       book: folderBookId,
       previewEntryId,
+      submitOpen: submitModalOpen,
     });
-  }, [activeTab, folderJamatSlug, folderBookId, previewEntryId]);
+  }, [activeTab, folderJamatSlug, folderBookId, previewEntryId, submitModalOpen]);
 
   // Allow Escape key to exit search bar on desktop when no modal is open
   useEffect(() => {
@@ -827,8 +829,9 @@ export default function App() {
     popOrReplaceClose({ appsOpen: false }, canPop);
   };
 
-  const handleOpenSubmitModal = () => {
+  const handleOpenSubmitModal = (bookId?: string) => {
     if (submitModalOpen) return;
+    setSubmitBookId(bookId ?? null);
     pushNavState({ submitOpen: true });
   };
 
@@ -2108,6 +2111,7 @@ export default function App() {
       <SubmitQuestionModal
         isOpen={submitModalOpen}
         onClose={handleCloseSubmitModal}
+        presetBookId={submitBookId}
       />
     </div>
   );

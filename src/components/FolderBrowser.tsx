@@ -11,6 +11,7 @@ import {
   FileText,
   FilePlus2,
   Loader2,
+  UploadCloud,
 } from 'lucide-react';
 import {
   JAMATS,
@@ -46,7 +47,7 @@ interface FolderBrowserProps {
   onToggleSelectEntry: (entryId: string) => void;
   onToggleSelectGroup: (entries: QuestionEntry[]) => void;
   onPreviewEntry: (entryId: string, mode?: 'pdf' | 'markdown') => void;
-  onOpenSubmitModal: () => void;
+  onOpenSubmitModal: (bookId?: string) => void;
   onOpenAppBanner: (appId: PromotedApp['id']) => void;
   onNotify: (message: string, tone?: 'info' | 'warning') => void;
   onOpenQuestionBank: () => void;
@@ -98,6 +99,8 @@ export function FolderBrowser({
           onShowBookmarks={onShowBookmarks}
         />
 
+        <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mb-3" />
+
         <div className="space-y-4">
           {jamatChunks.map((chunk, chunkIndex) => (
             <Fragment key={`jamat-chunk-${chunkIndex}`}>
@@ -141,8 +144,6 @@ export function FolderBrowser({
             </Fragment>
           ))}
         </div>
-
-        <SubmitQuestionBanner onOpen={onOpenSubmitModal} className="mt-5" />
       </section>
     );
   }
@@ -311,6 +312,26 @@ export function FolderBrowser({
   const allSelected =
     bookEntries.length > 0 && bookEntries.every((e) => selectedIds.has(e.id));
   const entryChunks = chunkItems(bookEntries, 8);
+  const oldestYear = bookEntries[bookEntries.length - 1]?.year;
+  const askForOlder = !selectionMode && (
+    <button
+      type="button"
+      onClick={() => onOpenSubmitModal(activeBook.id)}
+      className="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[var(--accent)]/60 px-3.5 py-3 text-left transition-colors hover:bg-[var(--accent-soft)]"
+    >
+      <UploadCloud className="h-5 w-5 shrink-0 text-[var(--accent)]" />
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold text-[var(--ink)]">
+          {oldestYear
+            ? `${toBn(oldestYear)}-এর আগের প্রশ্ন আমাদের কাছে নেই`
+            : 'এই কিতাবের কোনো প্রশ্ন আমাদের কাছে নেই'}
+        </span>
+        <span className="mt-0.5 block text-xs font-semibold text-[var(--accent)]">
+          আপনার কাছে থাকলে জমা দিন
+        </span>
+      </span>
+    </button>
+  );
 
   return (
     <section aria-label={activeBook.name} className="mx-auto max-w-3xl px-4 py-3 sm:px-6 sm:py-6">
@@ -463,6 +484,8 @@ export function FolderBrowser({
               })}
             </ul>
 
+            {chunkIndex === entryChunks.length - 1 && askForOlder}
+
             {shouldShowBannerAfterChunk(chunkIndex, chunk.length, bookEntries.length, 8) && (
               <AppBannerCarousel
                 slotIndex={chunkIndex}
@@ -473,6 +496,7 @@ export function FolderBrowser({
           </Fragment>
         ))}
       </div>
+
     </section>
   );
 }

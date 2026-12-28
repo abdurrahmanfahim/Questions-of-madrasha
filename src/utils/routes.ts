@@ -8,6 +8,7 @@ export interface Route {
   jamat: string | null;
   book: string | null;
   previewEntryId: string | null;
+  submitOpen?: boolean;
 }
 
 const SITE_NAME = 'মাখযানুল আসইলাহ';
@@ -33,6 +34,7 @@ export function entryPath(entryId: string): string {
 }
 
 export function routeToPath(route: Route): string {
+  if (route.submitOpen) return '/submit';
   if (route.previewEntryId) return entryPath(route.previewEntryId);
   if (route.tab !== 'home') return `/${route.tab}`;
   if (route.book) return bookPath(route.book);
@@ -43,6 +45,7 @@ export function routeToPath(route: Route): string {
 export function parsePath(pathname: string): Route {
   const [first, second, third] = pathname.split('/').filter(Boolean);
   if (!first) return HOME;
+  if (first === 'submit' && !second) return { ...HOME, submitOpen: true };
   if (!second && Object.prototype.hasOwnProperty.call(TAB_TITLES, first)) return { ...HOME, tab: first as AppTab };
   const jamat = JAMATS.find((j) => j.slug === first);
   if (!jamat) return HOME;
@@ -54,6 +57,7 @@ export function parsePath(pathname: string): Route {
 }
 
 export function routeTitle(route: Route): string {
+  if (route.submitOpen) return `পুরোনো প্রশ্নপত্র জমা দিন — ${SITE_NAME}`;
   const entry = ENTRIES.find((e) => e.id === route.previewEntryId);
   if (entry) return `${entry.bookName} ${toBn(entry.year)} (${entry.jamatName}) — ${SITE_NAME}`;
   if (route.tab !== 'home') return `${TAB_TITLES[route.tab]} — ${SITE_NAME}`;
@@ -68,6 +72,7 @@ export function allPaths(): string[] {
     '/',
     '/all',
     '/about',
+    '/submit',
     ...JAMATS.map((j) => jamatPath(j.slug)),
     ...BOOKS.filter((b) => b.years.length > 0).map((b) => bookPath(b.id)),
     ...ENTRIES.map((e) => entryPath(e.id)),

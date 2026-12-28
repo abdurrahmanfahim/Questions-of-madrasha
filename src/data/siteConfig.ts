@@ -184,8 +184,7 @@ export const UPLOAD_CONFIG = {
 };
 
 export const CONTRIBUTE_BANNER_COPY = {
-  title: 'পুরোনো প্রশ্নপত্র আছে?',
-  subtitle: 'PDF বা স্পষ্ট ছবি জমা দিয়ে সবার উপকারে অংশ নিন',
+  title: 'পুরোনো প্রশ্নপত্র আছে আপনার কাছে?',
   cta: 'প্রশ্ন জমা দিন',
 };
 
