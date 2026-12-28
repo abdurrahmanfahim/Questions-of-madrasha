@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import { buildEncodedFileUrl, type QuestionEntry } from '../data/catalog';
 import type { MarkdownPack } from '../data/exportResources';
 
@@ -133,6 +132,8 @@ export async function downloadAllTextZip(
   packs: MarkdownPack[],
   zipFileName = 'মাখযানুল-আসইলাহ-লিখিত-প্রশ্ন-সব.zip'
 ): Promise<{ added: number; missing: number }> {
+  // Loaded on first use so it does not slow down the first screen.
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   let added = 0;
   let missing = 0;

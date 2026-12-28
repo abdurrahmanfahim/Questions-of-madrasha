@@ -1,6 +1,7 @@
 import { matchesSearch } from './utils/search';
 import { toBn } from './utils/bn';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { parsePath, routeTitle, routeToPath } from './utils/routes';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
   Bookmark,
@@ -33,7 +34,7 @@ import { BottomNav, type AppTab } from './components/BottomNav';
 import { FolderBrowser } from './components/FolderBrowser';
 import { DownloadsView } from './components/DownloadsView';
 import { AboutView } from './components/AboutView';
-import { PdfPreviewModal, type PreviewMode } from './components/PdfPreviewModal';
+import type { PreviewMode } from './components/PdfPreviewModal';
 import { ZipProgressModal } from './components/ZipProgressModal';
 import { AppsShowcaseModal } from './components/AppsShowcaseModal';
 import { InstallPromptBanner } from './components/PWAInstallButton';
@@ -52,8 +53,14 @@ import { ENABLE_MUMTAHIN_QUESTION_BANK } from './utils/mumtahinQuestionBank';
 import { QuestionBankSheet } from './components/QuestionBankSheet';
 import { QuestionBankView } from './components/QuestionBankView';
 
+// The paper viewer brings in pdf.js, so it loads on first use.
+const PdfPreviewModal = lazy(() =>
+  import('./components/PdfPreviewModal').then((m) => ({ default: m.PdfPreviewModal }))
+);
+
 const THEME_STORAGE_KEY = 'makhzanul-theme';
 const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
+const LAST_VIEWED_STORAGE_KEY = 'makhzanul-last-viewed';
 
 type SortOption = 'year-desc' | 'year-asc' | 'book-asc';
 type ViewMode = 'cards' | 'list';
@@ -128,9 +135,10 @@ export default function App() {
   const [bookmarks, setBookmarks] = useState<Set<string>>(readInitialBookmarks);
 
   // Navigation state: Folder-first Home is default
-  const [activeTab, setActiveTab] = useState<AppTab>('home');
-  const [folderJamatSlug, setFolderJamatSlug] = useState<string | null>(null);
-  const [folderBookId, setFolderBookId] = useState<string | null>(null);
+  const [initialRoute] = useState(() => parsePath(window.location.pathname));
+  const [activeTab, setActiveTab] = useState<AppTab>(initialRoute.tab);
+  const [folderJamatSlug, setFolderJamatSlug] = useState<string | null>(initialRoute.jamat);
+  const [folderBookId, setFolderBookId] = useState<string | null>(initialRoute.book);
 
   // Global search
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
@@ -151,7 +159,7 @@ export default function App() {
   // Selection, preview, modals & feedback
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectionMode, setSelectionMode] = useState<boolean>(false);
-  const [previewEntryId, setPreviewEntryId] = useState<string | null>(null);
+  const [previewEntryId, setPreviewEntryId] = useState<string | null>(initialRoute.previewEntryId);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('pdf');
   const [appsModalOpen, setAppsModalOpen] = useState<boolean>(false);
   const [appsInitialAppId, setAppsInitialAppId] = useState<PromotedApp['id'] | null>(null);
@@ -168,6 +176,9 @@ export default function App() {
   const zipAbortRef = useRef<AbortController | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const scrollMapRef = useRef<Map<string, number>>(new Map());
+  // Stays true after the first paper so the viewer is not remounted each time.
+  const viewerNeeded = useRef(false);
+  if (previewEntryId) viewerNeeded.current = true;
   const historyDepthRef = useRef<number>(0);
   const ignoreNextPopRef = useRef<boolean>(false);
   const ignorePopTimerRef = useRef<number | null>(null);
@@ -272,7 +283,7 @@ export default function App() {
       }
       const snap: NavSnapshot = { __makhzanNav: true, ...next, depth: nextDepth };
       try {
-        window.history.pushState(snap, '');
+        window.history.pushState(snap, '', routeToPath(next));
       } catch {
         // ignore history errors in restricted sandboxes
       }
@@ -298,7 +309,7 @@ export default function App() {
       };
       const snap: NavSnapshot = { __makhzanNav: true, ...next, depth: historyDepthRef.current };
       try {
-        window.history.replaceState(snap, '');
+        window.history.replaceState(snap, '', routeToPath(next));
       } catch {
         // ignore history errors
       }
@@ -349,21 +360,22 @@ export default function App() {
 
   // Initialize history snapshot and listen for hardware/browser Back & Forward
   useEffect(() => {
+    // A reload keeps the browser's history stack, so keep its depth too.
+    const previous = window.history.state;
+    const depth = isNavSnapshot(previous) ? previous.depth : 0;
+    historyDepthRef.current = depth;
     const initialSnap: NavSnapshot = {
       __makhzanNav: true,
-      tab: 'home',
-      jamat: null,
-      book: null,
+      ...initialRoute,
       searchOpen: false,
-      previewEntryId: null,
       appsOpen: false,
       submitOpen: false,
       filterOpen: false,
       bankBook: null,
-      depth: 0,
+      depth,
     };
     try {
-      window.history.replaceState(initialSnap, '');
+      window.history.replaceState(initialSnap, '', routeToPath(initialRoute));
     } catch {
       // ignore history errors
     }
@@ -376,6 +388,12 @@ export default function App() {
           window.clearTimeout(ignorePopTimerRef.current);
           ignorePopTimerRef.current = null;
         }
+        // The entry we landed on may be older than the UI, so bring its URL up to date.
+        window.history.replaceState(
+          { __makhzanNav: true, ...currentSnapRef.current, depth: historyDepthRef.current },
+          '',
+          routeToPath(currentSnapRef.current)
+        );
         return;
       }
 
@@ -383,7 +401,9 @@ export default function App() {
       scrollMapRef.current.set(prevKey, window.scrollY);
 
       const raw = event.state;
-      const snap: NavSnapshot = isNavSnapshot(raw) ? raw : initialSnap;
+      const snap: NavSnapshot = isNavSnapshot(raw)
+        ? raw
+        : { ...initialSnap, ...parsePath(window.location.pathname), depth: 0 };
       const prevDepth = historyDepthRef.current;
       historyDepthRef.current = snap.depth;
 
@@ -430,7 +450,34 @@ export default function App() {
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [restoreScrollForKey]);
+  }, [restoreScrollForKey, initialRoute]);
+
+  const [lastViewedId, setLastViewedId] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LAST_VIEWED_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    if (!previewEntryId) return;
+    setLastViewedId(previewEntryId);
+    try {
+      localStorage.setItem(LAST_VIEWED_STORAGE_KEY, previewEntryId);
+    } catch {
+      // storage may be unavailable
+    }
+  }, [previewEntryId]);
+
+  useEffect(() => {
+    document.title = routeTitle({
+      tab: activeTab,
+      jamat: folderJamatSlug,
+      book: folderBookId,
+      previewEntryId,
+    });
+  }, [activeTab, folderJamatSlug, folderBookId, previewEntryId]);
 
   // Allow Escape key to exit search bar on desktop when no modal is open
   useEffect(() => {
@@ -562,13 +609,17 @@ export default function App() {
   // Sequence used by PDF preview prev/next arrows
   const activePreviewList = useMemo(() => {
     if (isSearching) return searchResults;
-    if (activeTab === 'home' && folderBookId) {
-      return ENTRIES.filter((e) => e.bookId === folderBookId).sort(
+    const homeBookId =
+      activeTab === 'home'
+        ? folderBookId ?? ENTRIES.find((e) => e.id === previewEntryId)?.bookId
+        : null;
+    if (homeBookId) {
+      return ENTRIES.filter((e) => e.bookId === homeBookId).sort(
         (a, b) => Number(b.year) - Number(a.year)
       );
     }
     return filteredEntries;
-  }, [isSearching, searchResults, activeTab, folderBookId, filteredEntries]);
+  }, [isSearching, searchResults, activeTab, folderBookId, previewEntryId, filteredEntries]);
 
   const hasActiveFilters =
     selectedJamat !== 'all' ||
@@ -1363,6 +1414,12 @@ export default function App() {
             onOpenAppBanner={handleOpenAppBanner}
             onNotify={showToast}
             onOpenQuestionBank={() => handleOpenQuestionBank(folderBookId)}
+            lastViewedId={lastViewedId}
+            onShowBookmarks={() => {
+              resetAllFilters();
+              setShowBookmarksOnly(true);
+              handleSelectTab('all');
+            }}
           />
         ) : activeTab === 'bank' ? (
           <QuestionBankView onSelectBook={handleOpenQuestionBank} />
@@ -1463,6 +1520,17 @@ export default function App() {
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                       <span>ফিল্টার</span>
                     </button>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={resetAllFilters}
+                        aria-label="ফিল্টার মুছুন"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent)] lg:hidden"
+                      >
+                        <span>{showBookmarksOnly ? 'শুধু বুকমার্ক' : 'ফিল্টার চালু'}</span>
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                     <select
                       aria-label="সাজানোর ক্রম"
                       value={sortBy}
@@ -2000,20 +2068,30 @@ export default function App() {
         />
       )}
 
-      <PdfPreviewModal
-        entry={previewEntry}
-        initialMode={previewMode}
-        onClose={handleClosePreview}
-        onNavigate={handlePreviewNavigate}
-        canPrev={previewIndex > 0}
-        canNext={previewIndex >= 0 && previewIndex < activePreviewList.length - 1}
-        isBookmarked={previewEntry ? bookmarks.has(previewEntry.id) : false}
-        onToggleBookmark={toggleBookmark}
-        isSelected={previewEntry ? selectedIds.has(previewEntry.id) : false}
-        onToggleSelect={toggleSelectEntry}
-        onOpenInMumtahin={handleOpenInMumtahin}
-        openingMumtahinEntryId={openingMumtahinEntryId}
-      />
+      {viewerNeeded.current && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--canvas)] text-sm text-[var(--ink-muted)]">
+              প্রশ্নপত্র খোলা হচ্ছে...
+            </div>
+          }
+        >
+          <PdfPreviewModal
+            entry={previewEntry}
+            initialMode={previewMode}
+            onClose={handleClosePreview}
+            onNavigate={handlePreviewNavigate}
+            canPrev={previewIndex > 0}
+            canNext={previewIndex >= 0 && previewIndex < activePreviewList.length - 1}
+            isBookmarked={previewEntry ? bookmarks.has(previewEntry.id) : false}
+            onToggleBookmark={toggleBookmark}
+            isSelected={previewEntry ? selectedIds.has(previewEntry.id) : false}
+            onToggleSelect={toggleSelectEntry}
+            onOpenInMumtahin={handleOpenInMumtahin}
+            openingMumtahinEntryId={openingMumtahinEntryId}
+          />
+        </Suspense>
+      )}
 
       <ZipProgressModal
         state={zipState}

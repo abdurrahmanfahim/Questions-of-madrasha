@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import { buildEncodedFileUrl, toZipPath, type QuestionEntry } from '../data/catalog';
 
 export interface ZipProgressState {
@@ -37,6 +36,8 @@ export async function downloadEntriesAsZip(
   onProgress: (state: ZipProgressState) => void,
   signal: AbortSignal
 ): Promise<ZipBuildResult> {
+  // Loaded on first use so it does not slow down the first screen.
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const missing: string[] = [];
   let added = 0;

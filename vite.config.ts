@@ -1,12 +1,41 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { allPaths } from './src/utils/routes';
+
+const SITE_URL = 'https://makhzanulasilah.pages.dev';
+
+// A missing file comes back as the app's HTML with status 200; never cache that as a paper.
+const onlyRealFiles = {
+  cacheWillUpdate: async ({ response }: { response: Response }) =>
+    response.status === 200 && !response.headers.get('content-type')?.includes('text/html')
+      ? response
+      : null,
+};
+
+function sitemap(): Plugin {
+  return {
+    name: 'makhzan-sitemap',
+    apply: 'build',
+    generateBundle() {
+      const urls = allPaths()
+        .map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`)
+        .join('\n');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      });
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    sitemap(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
@@ -47,11 +76,31 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
         globIgnores: ['**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
-        navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
+        navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /\.(xml|txt)$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          // Every paper that was opened or saved stays readable without a network.
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.pdf'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'paper-pdf',
+              matchOptions: { ignoreVary: true },
+              plugins: [onlyRealFiles],
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith('/markdown/'),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'paper-text',
+              matchOptions: { ignoreVary: true },
+              plugins: [onlyRealFiles],
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',

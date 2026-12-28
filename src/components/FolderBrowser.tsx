@@ -1,4 +1,5 @@
 import { toBn } from '../utils/bn';
+import { bookPath, entryPath, jamatPath, linkClick } from '../utils/routes';
 import { Fragment, useState } from 'react';
 import {
   ChevronRight,
@@ -25,6 +26,8 @@ import type { PromotedApp } from '../data/siteConfig';
 import { getMarkdownPackByJamat } from '../data/exportResources';
 import { downloadTextPack } from '../utils/markdownDownloader';
 import { SubmitQuestionBanner } from './SubmitQuestionBanner';
+import { OfflineSaveRow } from './OfflineSaveRow';
+import { HomeShortcuts } from './HomeShortcuts';
 import {
   AppBannerCarousel,
   chunkItems,
@@ -47,6 +50,8 @@ interface FolderBrowserProps {
   onOpenAppBanner: (appId: PromotedApp['id']) => void;
   onNotify: (message: string, tone?: 'info' | 'warning') => void;
   onOpenQuestionBank: () => void;
+  lastViewedId: string | null;
+  onShowBookmarks: () => void;
 }
 
 export function FolderBrowser({
@@ -65,6 +70,8 @@ export function FolderBrowser({
   onOpenAppBanner,
   onNotify,
   onOpenQuestionBank,
+  lastViewedId,
+  onShowBookmarks,
 }: FolderBrowserProps) {
   const [downloadingTxt, setDownloadingTxt] = useState(false);
   const activeJamat = selectedJamatSlug
@@ -84,15 +91,22 @@ export function FolderBrowser({
           জামাত তালিকা — {toBn(JAMATS.length)}টি ফোল্ডার, {toBn(ENTRIES.length)}টি প্রশ্ন
         </h1>
 
+        <HomeShortcuts
+          lastViewedId={lastViewedId}
+          bookmarks={bookmarks}
+          onPreviewEntry={onPreviewEntry}
+          onShowBookmarks={onShowBookmarks}
+        />
+
         <div className="space-y-4">
           {jamatChunks.map((chunk, chunkIndex) => (
             <Fragment key={`jamat-chunk-${chunkIndex}`}>
               <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)] sm:grid sm:grid-cols-2 sm:gap-x-10 sm:divide-y-0 lg:grid-cols-3">
                 {chunk.map((jamat) => (
                   <li key={jamat.slug} className="sm:border-b sm:border-[var(--border)]">
-                    <button
-                      type="button"
-                      onClick={() => onSelectJamat(jamat.slug)}
+                    <a
+                      href={jamatPath(jamat.slug)}
+                      onClick={linkClick(() => onSelectJamat(jamat.slug))}
                       className="group flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-subtle)]/45 active:bg-[var(--surface-subtle)]/70 sm:px-2 sm:py-4"
                     >
                       <div className="min-w-0 flex-1">
@@ -106,11 +120,13 @@ export function FolderBrowser({
                           <span className="block text-left">{jamat.arabicName}</span>
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                          {toBn(jamat.bookCount)}টি কিতাব · {toBn(jamat.entryCount)}টি প্রশ্ন
+                          {jamat.entryCount > 0
+                            ? `${toBn(jamat.bookCount)}টি কিতাব · ${toBn(jamat.entryCount)}টি প্রশ্ন`
+                            : 'আলাদা প্রশ্নপত্র নেই · আল-হাইআতুল উলয়ায় দেখুন'}
                         </p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -201,6 +217,11 @@ export function FolderBrowser({
           </div>
         )}
 
+        <OfflineSaveRow
+          entries={jamatEntries}
+          className="mb-2 border-b border-[var(--border)] pb-3.5"
+        />
+
         {jamatEntries.length === 0 ? (
           <>
             <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
@@ -240,9 +261,9 @@ export function FolderBrowser({
                         : 'ফাঁকা';
                     return (
                       <li key={book.id} className="sm:border-b sm:border-[var(--border)]">
-                        <button
-                          type="button"
-                          onClick={() => onSelectBook(book.id)}
+                        <a
+                          href={bookPath(book.id)}
+                          onClick={linkClick(() => onSelectBook(book.id))}
                           className="group flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-[var(--surface-subtle)]/45 active:bg-[var(--surface-subtle)]/70 sm:px-2"
                         >
                           <div className="min-w-0 flex-1">
@@ -262,7 +283,7 @@ export function FolderBrowser({
                             </p>
                           </div>
                           <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                        </button>
+                        </a>
                       </li>
                     );
                   })}
@@ -336,6 +357,8 @@ export function FolderBrowser({
           <span>নতুন প্রশ্ন বানান</span>
         </button>
       )}
+
+      <OfflineSaveRow entries={bookEntries} className="mb-2" />
 
       {/* Single toolbar row: count + clear bulk-ZIP action label */}
       <div className="flex min-h-[44px] items-center justify-between gap-2 border-b border-[var(--border-strong)] pb-2 text-xs text-[var(--ink-muted)]">
@@ -414,9 +437,9 @@ export function FolderBrowser({
                         </span>
                       </label>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => onPreviewEntry(entry.id, 'pdf')}
+                      <a
+                        href={entryPath(entry.id)}
+                        onClick={linkClick(() => onPreviewEntry(entry.id, 'pdf'))}
                         className="group flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-3 px-1 text-left sm:px-2"
                       >
                         <span className="flex min-w-0 items-center gap-3">
@@ -433,7 +456,7 @@ export function FolderBrowser({
                           )}
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                      </button>
+                      </a>
                     )}
                   </li>
                 );
