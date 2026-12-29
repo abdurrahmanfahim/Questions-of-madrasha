@@ -1,6 +1,7 @@
 /** Explicit "keep for offline" saving. */
 import { buildEncodedFileUrl, type QuestionEntry } from '../data/catalog';
 import { getEntryMarkdownUrl } from './markdownDownloader';
+import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 // Same cache names as the service worker's runtimeCaching rules in vite.config.ts.
 const PDF_CACHE = 'paper-pdf';
@@ -34,6 +35,8 @@ export async function saveForOffline(
 ): Promise<number> {
   // Ask the browser not to evict these when storage runs low.
   navigator.storage?.persist?.().catch(() => {});
+  // অফলাইনে PDF দেখতে ইঞ্জিনটাও লাগবে
+  await store('pdf-engine', pdfWorkerUrl).catch(() => false);
   let next = 0;
   let done = 0;
   let failed = 0;
