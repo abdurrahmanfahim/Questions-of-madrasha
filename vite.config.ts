@@ -101,10 +101,16 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2}'],
-        globIgnores: ['**/submit.html', '**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
+        globIgnores: ['**/pdf.worker*', '**/submit.html', '**/মখযানুল আসইলাহ প্রশ্নভান্ডার/**', '**/markdown/**', '**/mumtahin_json/**'],
         navigateFallbackDenylist: [/\.pdf$/i, /\.md$/i, /\.json$/i, /\.(xml|txt)$/i, /মখযানুল/, /^\/markdown\//, /^\/mumtahin_json\//],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          // The PDF engine is large, so it is fetched only when first needed.
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/pdf.worker'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pdf-engine', expiration: { maxEntries: 2 } },
+          },
           // Every paper that was opened or saved stays readable without a network.
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.pdf'),

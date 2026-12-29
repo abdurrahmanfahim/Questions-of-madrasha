@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { reloadWhenSafe } from './utils/reloadGuard';
 import './index.css';
 
 const UPDATE_CHECK_INTERVAL_MS = 15 * 60 * 1000;
@@ -15,7 +17,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || isRefreshing) return;
     isRefreshing = true;
-    window.location.reload();
+    reloadWhenSafe(() => window.location.reload());
   });
 
   // Recover smoothly if an open tab requests a chunk from a superseded deployment
@@ -74,6 +76,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </React.StrictMode>
 );

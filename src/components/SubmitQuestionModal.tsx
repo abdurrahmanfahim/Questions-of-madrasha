@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { holdReload } from '../utils/reloadGuard';
 import {
   X,
   UploadCloud,
@@ -130,6 +131,11 @@ export function SubmitQuestionModal({ isOpen, onClose, presetBookId }: SubmitQue
     setCustomBook('');
     if (jamat) setBoardChoice(boardFor(jamat.slug));
   };
+
+  useEffect(() => {
+    holdReload(isOpen);
+    return () => holdReload(false);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;

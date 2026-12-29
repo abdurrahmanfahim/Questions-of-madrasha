@@ -90,7 +90,8 @@ function Demo() {
 }
 
 export function InAppBrowserGuide() {
-  const [open, setOpen] = useState(() => {
+  const [open, setOpen] = useState(false);
+  const [banner, setBanner] = useState(() => {
     if (!isInAppBrowser) return false;
     try {
       return sessionStorage.getItem(SEEN_KEY) !== '1';
@@ -106,16 +107,16 @@ export function InAppBrowserGuide() {
     return () => window.removeEventListener(GUIDE_EVENT, show);
   }, []);
 
-  if (!open) return null;
-
-  const close = () => {
+  const dismissBanner = () => {
     try {
       sessionStorage.setItem(SEEN_KEY, '1');
     } catch {
       // ignore storage errors
     }
-    setOpen(false);
+    setBanner(false);
   };
+
+  const close = () => setOpen(false);
 
   const copy = async () => {
     try {
@@ -127,6 +128,19 @@ export function InAppBrowserGuide() {
   };
 
   const secondary = 'flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border-strong)] text-sm font-medium';
+
+  if (!open) {
+    if (!banner) return null;
+    return (
+      <div className="fixed inset-x-2 bottom-20 z-40 mx-auto flex max-w-sm items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-2 pl-3 text-[var(--ink)] shadow-xl">
+        <p className="flex-1 text-sm">ডাউনলোড করতে ব্রাউজারে খুলুন</p>
+        <button type="button" onClick={() => setOpen(true)} className="min-h-[40px] cursor-pointer rounded-lg bg-[var(--accent)] px-3 text-sm font-semibold text-[var(--accent-contrast)]">
+          কীভাবে?
+        </button>
+        <button type="button" aria-label="বন্ধ করুন" onClick={dismissBanner} className="h-10 w-8 cursor-pointer text-lg">✕</button>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 sm:items-center">

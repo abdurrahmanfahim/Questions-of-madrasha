@@ -19,6 +19,33 @@ const ALLOWED_MIME = {
   'image/png': 'png',
 };
 
+// সবার মিলিয়ে সর্বোচ্চ কতটি আপলোড (স্প্যামে Drive ভরে যাওয়া ঠেকাতে)
+const HOURLY_LIMIT = 30;
+const DAILY_LIMIT = 100;
+
+function takeUploadSlot() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const now = new Date().toISOString();
+    const read = (key, period) => {
+      const [saved, count] = String(props.getProperty(key) || '').split('|');
+      return saved === period ? Number(count) : 0;
+    };
+    const day = now.slice(0, 10);
+    const hour = now.slice(0, 13);
+    const daily = read('daily', day);
+    const hourly = read('hourly', hour);
+    if (daily >= DAILY_LIMIT || hourly >= HOURLY_LIMIT) return false;
+    props.setProperty('daily', day + '|' + (daily + 1));
+    props.setProperty('hourly', hour + '|' + (hourly + 1));
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function sanitizeSegment(raw, fallback) {
   const cleaned = String(raw || '')
     .replace(/\.\./g, '')
@@ -158,6 +185,10 @@ function doPost(e) {
         ok: false,
         error: 'ফাইলটির ভেতরের ফরম্যাট সঠিক PDF/JPG/PNG নয়।',
       });
+    }
+
+    if (!takeUploadSlot()) {
+      return jsonResponse({ ok: false, error: 'এই মুহূর্তে অনেক ফাইল জমা পড়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।' });
     }
 
     // Create structured Drive folders: ROOT / বোর্ড / জামাত / কিতাব
