@@ -1,3 +1,4 @@
+import { blockInAppDownload } from '../utils/inApp';
 import { toBn } from '../utils/bn';
 import { bookPath, entryPath, jamatPath, linkClick } from '../utils/routes';
 import { Fragment, useState } from 'react';
@@ -156,6 +157,7 @@ export function FolderBrowser({
     const bookChunks = chunkItems(jamatBooks, 8);
 
     const handleDownloadJamatTxt = async () => {
+      if (blockInAppDownload()) return;
       if (!textPack || downloadingTxt) return;
       setDownloadingTxt(true);
       const res = await downloadTextPack(textPack);

@@ -1,3 +1,4 @@
+import { blockInAppDownload } from '../utils/inApp';
 import { toBn } from '../utils/bn';
 import { useMemo, useState } from 'react';
 import { Download, Loader2 } from 'lucide-react';
@@ -65,6 +66,7 @@ export function DownloadsView({
   );
 
   const handleDownloadTxtPack = async (pack: MarkdownPack) => {
+    if (blockInAppDownload()) return;
     setBusyTxtId(pack.id);
     const result = await downloadTextPack(pack);
     setBusyTxtId(null);
@@ -76,6 +78,7 @@ export function DownloadsView({
   };
 
   const handleDownloadAllTxtZip = async () => {
+    if (blockInAppDownload()) return;
     setBusyTxtId('all-txt-zip');
     const result = await downloadAllTextZip(MARKDOWN_PACKS);
     setBusyTxtId(null);
