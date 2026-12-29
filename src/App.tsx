@@ -1,3 +1,4 @@
+import { usePreferences } from './hooks/usePreferences';
 import { InAppBrowserGuide } from './components/InAppBrowserGuide';
 import { blockInAppDownload } from './utils/inApp';
 import { matchesSearch } from './utils/search';
@@ -60,8 +61,6 @@ const PdfPreviewModal = lazy(() =>
   import('./components/PdfPreviewModal').then((m) => ({ default: m.PdfPreviewModal }))
 );
 
-const THEME_STORAGE_KEY = 'makhzanul-theme';
-const BOOKMARKS_STORAGE_KEY = 'makhzanul-bookmarks';
 const LAST_VIEWED_STORAGE_KEY = 'makhzanul-last-viewed';
 
 type SortOption = 'year-desc' | 'year-asc' | 'book-asc';
@@ -106,35 +105,11 @@ function isNavSnapshot(value: unknown): value is NavSnapshot {
   );
 }
 
-function readInitialTheme(): boolean {
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark') return true;
-    if (saved === 'light') return false;
-  } catch {
-    // ignore storage errors
-  }
-  return false;
-}
 
-function readInitialBookmarks(): Set<string> {
-  try {
-    const raw = localStorage.getItem(BOOKMARKS_STORAGE_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      return new Set(parsed.filter((v): v is string => typeof v === 'string'));
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return new Set();
-}
 
 export default function App() {
   const isOnline = useOnlineStatus();
-  const [isDark, setIsDark] = useState<boolean>(readInitialTheme);
-  const [bookmarks, setBookmarks] = useState<Set<string>>(readInitialBookmarks);
+  const { isDark, setIsDark, bookmarks, setBookmarks } = usePreferences();
 
   // Navigation state: Folder-first Home is default
   const [initialRoute] = useState(() => parsePath(window.location.pathname));
@@ -198,27 +173,7 @@ export default function App() {
     bankBook: null,
   });
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-    } catch {
-      // ignore storage errors
-    }
-  }, [isDark]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(Array.from(bookmarks)));
-    } catch {
-      // ignore storage errors
-    }
-  }, [bookmarks]);
 
   useEffect(() => {
     return () => {
