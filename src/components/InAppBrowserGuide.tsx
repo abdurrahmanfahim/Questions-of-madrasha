@@ -8,7 +8,7 @@ const SEEN_KEY = 'makhzanul-inapp-guide-seen';
 const SCENES = isAndroid
   ? [
       { id: 'open', hand: [62, 66], text: 'নিচের “ব্রাউজারে খুলুন” বাটনে চাপ দিন' },
-      { id: 'continue', hand: [66, 86], text: 'নিচ থেকে বার্তা এলে লাল “Continue” বাটনে চাপ দিন' },
+      { id: 'continue', hand: [87, 81], text: 'বার্তা এলে ডান পাশের “CONTINUE” লেখায় চাপ দিন' },
       { id: 'download', hand: [62, 66], text: 'ব্রাউজারে খুলে গেলে “ডাউনলোড” চাপুন' },
     ]
   : [
@@ -47,10 +47,15 @@ function Demo() {
           )}
 
           {id === 'continue' && (
-            <div className="guide-rise absolute inset-x-0 bottom-0 rounded-t-2xl border-t border-[var(--border-strong)] bg-white px-4 pb-3 pt-3 text-center text-neutral-900 shadow-2xl">
-              <p className="text-sm font-bold">You’re leaving our app</p>
-              <p className="mb-6 text-[11px] text-neutral-500">Continue to open this link</p>
-              <div className="rounded-lg bg-red-600 py-2 text-xs font-bold text-white">Continue</div>
+            <div className="absolute inset-x-0 bottom-0 top-8 flex items-center bg-black/55 px-2">
+              <div className="guide-rise w-full bg-[#3b3c3e] px-4 py-3 text-left text-white shadow-2xl">
+                <p className="text-sm">You’re leaving our app</p>
+                <p className="mt-1 text-[11px] leading-snug">The website you’re viewing is attempting to open an external app. Would you like to continue?</p>
+                <div className="mt-3 flex justify-end gap-5 text-xs font-bold">
+                  <span>GO BACK</span>
+                  <span>CONTINUE</span>
+                </div>
+              </div>
             </div>
           )}
 
