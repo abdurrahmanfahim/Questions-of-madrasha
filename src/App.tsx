@@ -1,3 +1,5 @@
+import { InAppBrowserGuide } from './components/InAppBrowserGuide';
+import { blockInAppDownload } from './utils/inApp';
 import { matchesSearch } from './utils/search';
 import { toBn } from './utils/bn';
 import { parsePath, routeTitle, routeToPath } from './utils/routes';
@@ -859,6 +861,7 @@ export default function App() {
 
   const startZipDownload = useCallback(
     async (entries: QuestionEntry[], fileName: string, title: string) => {
+      if (blockInAppDownload()) return;
       if (entries.length === 0) {
         showToast('ডাউনলোডের জন্য কোনো প্রশ্ন পাওয়া যায়নি।', 'warning');
         return;
@@ -2095,6 +2098,8 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      <InAppBrowserGuide />
 
       <ZipProgressModal
         state={zipState}

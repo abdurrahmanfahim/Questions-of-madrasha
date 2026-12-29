@@ -1,3 +1,4 @@
+import { blockInAppDownload } from '../utils/inApp';
 import { toBn } from '../utils/bn';
 import { entryPath } from '../utils/routes';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -568,6 +569,7 @@ export function PdfPreviewModal({
   const txtFileName = getEntryTextFileName(entry);
 
   const handleDownloadPdf = async () => {
+    if (blockInAppDownload()) return;
     setDownloadNotice(null);
     const result = await downloadSinglePdf(entry);
     if (result === 'missing') {
@@ -576,6 +578,7 @@ export function PdfPreviewModal({
   };
 
   const handleDownloadText = async () => {
+    if (blockInAppDownload()) return;
     setDownloadNotice(null);
     const result = await downloadEntryText(entry, markdownCache.get(entry.id) ?? null);
     if (result === 'missing') {

@@ -180,3 +180,12 @@ input[type="search"]::-webkit-search-cancel-button {
     font-size: 16px;
   }
 }
+
+/* ইন-অ্যাপ ব্রাউজার গাইডের অ্যানিমেশন (components/InAppBrowserGuide.tsx) */
+@keyframes guide-rise { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes guide-press { 0%, 100% { transform: none; } 50% { transform: translateY(2px) scale(0.82); } }
+@keyframes guide-ripple { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.guide-rise { animation: guide-rise 0.35s ease-out both; }
+.guide-press { animation: guide-press 0.45s ease-in-out 0.8s 2 both; }
+.guide-ripple { animation: guide-ripple 0.5s ease-out 1s 2 both; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .guide-rise { animation: none; } }
