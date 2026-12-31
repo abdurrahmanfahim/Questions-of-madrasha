@@ -42,7 +42,7 @@ export const MARKDOWN_PACKS: MarkdownPack[] = [
     downloadFileName: 'মেশকাত-জামাত-প্রশ্নভান্ডার.txt',
     relativePath: 'markdown/meskat.md',
     recordCount: 54,
-    sizeBytes: 327933,
+    sizeBytes: 327847,
     sizeLabel: '320 KB',
   },
   {
