@@ -41,9 +41,9 @@ export const MARKDOWN_PACKS: MarkdownPack[] = [
     shortLabel: 'মেশকাত (ফযীলাত)',
     downloadFileName: 'মেশকাত-জামাত-প্রশ্নভান্ডার.txt',
     relativePath: 'markdown/meskat.md',
-    recordCount: 53,
-    sizeBytes: 321710,
-    sizeLabel: '314 KB',
+    recordCount: 54,
+    sizeBytes: 327933,
+    sizeLabel: '320 KB',
   },
   {
     id: 'md-sorhe-bekaea',
